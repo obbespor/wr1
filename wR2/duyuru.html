@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haberler ve Duyurular | WE ARE ONE</title>
+
+    <meta name="description" content="We Are One dünyasındaki en güncel turnuva duyuruları, kural kitapçığı, ödül havuzu ve kayıt rehberleri.">
+    <meta name="keywords" content="we are one haberler, e-spor duyurular, valorant turnuva kuralları, wao esports">
+    <meta name="author" content="WE ARE ONE">
+    <meta name="theme-color" content="#392667">
+
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        /* =========================================================
+           DUYURU.HTML — WAO MEDYA MERKEZİ & KURAL KİTAPÇIĞI HUD
+           ========================================================= */
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(44px, 6vw, 76px) clamp(16px, 5vw, 48px) clamp(56px, 7vw, 88px);
+            min-height: 70vh;
+        }
+
+        .page-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto clamp(36px, 5vw, 56px);
+        }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            background: rgba(9, 6, 20, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+            font-weight: 900;
+            color: var(--wao-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.15;
+            margin: 0 0 12px;
+        }
+
+        .page-title span {
+            background: linear-gradient(135deg, #ffffff 10%, var(--wao-accent-bright) 55%, var(--wao-cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle { color: var(--wao-muted); font-size: clamp(0.95rem, 1.3vw, 1.06rem); margin: 0; }
+
+        /* --- HUD HABER KARTLARI --- */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .news-card-horizontal {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(260px, 340px) 1fr;
+            gap: clamp(22px, 3.5vw, 38px);
+            align-items: start;
+            background: linear-gradient(145deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            padding: clamp(22px, 3.5vw, 34px);
+            transition: var(--transition-smooth);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .news-card-horizontal::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), transparent);
+        }
+
+        .news-card-horizontal:hover {
+            border-color: var(--wao-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68), 0 0 28px rgba(0, 240, 255, 0.14);
+        }
+
+        .card-img {
+            width: 100%;
+            clip-path: var(--hud-cut-sm);
+            overflow: hidden;
+            background: rgba(5, 3, 10, 0.72);
+            border: 1px solid var(--wao-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .news-card-horizontal:hover .card-img img { transform: scale(1.04); }
+
+        .card-content { min-width: 0; }
+
+        .news-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .card-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+            color: var(--wao-white);
+            font-weight: 800;
+            margin: 0 0 16px;
+            line-height: 1.3;
+            transition: color 0.25s ease;
+        }
+
+        .news-card-horizontal:hover .card-content h2 { color: var(--wao-cyan); }
+        .card-content p { color: var(--wao-silver); font-size: 14.5px; line-height: 1.75; margin-bottom: 14px; }
+        .card-content p:last-child { margin-bottom: 0; }
+
+        .schedule-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 0;
+        }
+
+        .schedule-list li {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--wao-border);
+            border-left: 2px solid var(--wao-cyan);
+            color: var(--wao-silver);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .schedule-list li strong { color: var(--wao-white); }
+
+        /* --- AKSİYON BUTONLARI --- */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            font-family: var(--font-display);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .rules-btn {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            box-shadow: 0 8px 24px rgba(116, 86, 241, 0.42);
+        }
+
+        .rules-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 240, 255, 0.35);
+        }
+
+        .yt-btn {
+            background: rgba(255, 30, 86, 0.16);
+            border-color: rgba(255, 30, 86, 0.5);
+            color: var(--wao-white);
+        }
+
+        .yt-btn i { color: #ff4b72; font-size: 16px; }
+        .yt-btn:hover { background: #dc2626; border-color: #dc2626; transform: translateY(-2px); }
+        .yt-btn:hover i { color: #fff; }
+
+        /* --- KURAL KİTAPÇIĞI MODALI --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            inset: 0;
+            background: rgba(3, 1, 7, 0.86);
+            backdrop-filter: blur(12px);
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.is-open { display: flex; }
+
+        .modal-content {
+            background: linear-gradient(180deg, #130e26 0%, #070510 100%);
+            color: var(--wao-white);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            width: 100%;
+            max-width: 820px;
+            max-height: min(86vh, 86dvh);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+        }
+
+        .modal-header {
+            padding: 20px 26px;
+            border-bottom: 1px solid var(--wao-border);
+            background: rgba(57, 38, 103, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            color: var(--wao-white);
+            margin: 0;
+            font-size: clamp(0.95rem, 2vw, 1.25rem);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .close-btn:hover { background: rgba(255, 30, 86, 0.2); color: #ff6b8b; }
+
+        .modal-body {
+            overflow-y: auto;
+            padding: 24px 28px 30px;
+            line-height: 1.7;
+        }
+
+        .modal-body h3 {
+            font-family: var(--font-display);
+            color: var(--wao-cyan);
+            margin: 24px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--wao-border);
+            font-size: 0.92rem;
+            letter-spacing: 0.8px;
+        }
+
+        .modal-body h3:first-child { margin-top: 0; }
+        .modal-body p { color: var(--wao-silver); margin-bottom: 12px; font-size: 0.92rem; }
+        .modal-body p strong { color: var(--wao-white); }
+
+        @media (max-width: 900px) {
+            .news-card-horizontal { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .news-card-horizontal { padding: 20px 18px; }
+            .action-btn { width: 100%; }
+            .modal-header, .modal-body { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-alani"></div>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-eyebrow">
+                <i class="fas fa-newspaper"></i>
+                <span>WAO MEDYA MERKEZİ</span>
+            </div>
+            <h1 class="page-title">HABERLER &amp; <span>DUYURULAR</span></h1>
+            <p class="page-subtitle">We Are One lansman duyuruları, turnuva formatları, ödül havuzu ve resmi kural kitapçığı.</p>
+        </div>
+
+        <div class="news-list">
+            <article class="news-card-horizontal">
+                <div class="card-img">
+                    <img src="img/obb9.webp" alt="We Are One Lansman">
+                </div>
+                <div class="card-content">
+                    <span class="news-tag">VİZYON &amp; LANSMAN</span>
+                    <h2>We Are One Bağımsız E-Spor Organizasyonu Sahneye Çıkıyor!</h2>
+                    <p>Birlik, beraberlik ve profesyonel rekabet vizyonuyla doğan <strong>We Are One</strong>, bağımsız bir e-spor markası olarak yeni dönemine başlıyor. Amacımız; yetenekli oyuncuları ve iddialı takımları şeffaf, disiplinli ve yüksek prodüksiyon kalitesine sahip bir arenada buluşturmak.</p>
+                    <p>Yeni sezonla birlikte düzenli topluluk turnuvaları, canlı yayın stüdyosu, anlık istatistik takibi ve WAO Akademi çatısı altında genç yeteneklere kariyer desteği sunuyoruz.</p>
+                </div>
+            </article>
+
+            <article class="news-card-horizontal">
+                <div class="card-img">
+                    <img src="img/2002.webp" alt="Turnuva Tarihleri">
+                </div>
+                <div class="card-content">
+                    <span class="news-tag">TAKVİM &amp; FORMAT</span>
+                    <h2>Turnuva Detayları ve Maç Takvimi</h2>
+                    <p>We Are One Topluluk Turnuvası heyecanı başlıyor! Başvurusunu tamamlayan takımlar büyük ödüller için kıyasıya mücadele edecek.</p>
+                    <ul class="schedule-list">
+                        <li><strong>• Başvuru Tarihleri:</strong> Kayıt dönemleri ve kapanış saatleri resmi kanallarımızdan anlık duyurulur.</li>
+                        <li><strong>• Grup Aşaması:</strong> Tek maç üzerinden (BO1) oynanacak eleme turuyla üst tura yükselen takımlar belirlenir.</li>
+                        <li><strong>• Final Aşaması:</strong> Yarı Final karşılaşmaları (BO3) ve Büyük Final (BO5) canlı yayın eşliğinde oynanır.</li>
+                        <li><strong>• Organizasyon Formatı:</strong> Resmi hakem gözetiminde, belirlenen online/LAN turnuva protokolüne uygun olarak gerçekleştirilir.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="news-card-horizontal">
+                <div class="card-img">
+                    <img src="img/obb15.webp" alt="Ödül Havuzu">
+                </div>
+                <div class="card-content">
+                    <span class="news-tag">ÖDÜL HAVUZU</span>
+                    <h2>Büyük Ödül Havuzu!</h2>
+                    <p>Sadece şampiyonluk unvanının prestiji değil, dereceye giren takımları bekleyen özel bir ödül havuzu da sizlerle! Arenaya çık, stratejini konuştur ve en iyi olduğunu tüm topluluğa kanıtla.</p>
+                </div>
+            </article>
+
+            <article class="news-card-horizontal">
+                <div class="card-img">
+                    <img src="img/obb8.webp" alt="Turnuva Kuralları">
+                </div>
+                <div class="card-content">
+                    <span class="news-tag">FAIR PLAY</span>
+                    <h2>Resmi Turnuva Kuralları ve Politikalarımız</h2>
+                    <p>Gerçek e-spor ruhu, eşit şartlarda adil bir mücadele gerektirir. Oyuncu davranışları, kadro kilidi, teknik molalar, bağlantı sorunları ve yayın gecikmesi gibi tüm kurallara buradan ulaşabilirsiniz.</p>
+                    <button id="openRulesBtn" class="action-btn rules-btn" type="button">
+                        <i class="fas fa-book-open"></i>
+                        <span>Kuralları Oku</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="news-card-horizontal">
+                <div class="card-img">
+                    <img src="img/2001.webp" alt="Kayıt Rehberi">
+                </div>
+                <div class="card-content">
+                    <span class="news-tag">REHBER</span>
+                    <h2>Turnuvaya Nasıl Kayıt Olurum?</h2>
+                    <p>Takımın hazır ama başvuru adımlarından emin değil misin? Adım adım hesap oluşturma, takım kurma, form doldurma ve onay süreçleri için hazırladığımız rehber videoyu izleyebilirsin.</p>
+                    <a href="https://youtu.be/6Kg4azfui8Q?si=A8GPIqZTHtwjYEDB" target="_blank" rel="noopener" class="action-btn yt-btn">
+                        <i class="fab fa-youtube"></i>
+                        <span>Videoyu İzle</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <div id="footer-alani"></div>
+
+    <div id="rulesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="rulesModalTitle">WE ARE ONE — RESMİ TURNUVA KURAL KİTAPÇIĞI</h2>
+                <button class="close-btn" id="closeRulesBtn" type="button" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>BÖLÜM 1: KATILIM ŞARTLARI VE HESAP BÜTÜNLÜĞÜ</h3>
+                <p><strong>1.1. Yaş Sınırı:</strong> Turnuvalara katılım için yaş sınırı 15 olarak belirlenmiştir. 15-18 yaş arası oyuncuların ödül kazanabilmeleri için yasal velilerinden onay belgesi sunmaları zorunludur.</p>
+                <p><strong>1.2. Hesap Paylaşımı:</strong> Oyuncular yalnızca kayıtlı orijinal hesaplarıyla katılabilirler. Smurfing veya account sharing/boosting derhal men nedenidir.</p>
+                <p><strong>1.3. Çoklu Takım Yasağı:</strong> Bir oyuncu aynı turnuva fikstüründe birden fazla takımın kadrosunda yer alamaz.</p>
+
+                <h3>BÖLÜM 2: TAKIM KADROSU VE OYUNCU DEĞİŞİKLİĞİ</h3>
+                <p><strong>2.1. Kadro Bildirimi:</strong> Takımlar turnuvaya maksimum 5 asil ve 2 yedek oyuncu ile kayıt yaptırabilirler.</p>
+                <p><strong>2.2. Yedek Oyuncu Kullanımı:</strong> Yalnızca başvuru anında dondurulan kadro listesinde yer alan yedek oyuncular oyuna dâhil olabilir.</p>
+                <p><strong>2.3. Maç İçi Değişiklik Yasağı:</strong> Harita başladıktan sonra oyuncu değişikliği yapılamaz.</p>
+                <p><strong>2.4. Kadro Kilidi (Roster Lock):</strong> Başvuru onaylandığında ilgili turnuvanın kadrosu kilitlenir; dışarıdan yeni oyuncu eklenemez.</p>
+
+                <h3>BÖLÜM 3: MÜSABAKA İŞLEYİŞİ VE ZAMAN YÖNETİMİ</h3>
+                <p><strong>3.1. Maç Öncesi Hazırlık:</strong> Takım kaptanları maç saatinden 15 dakika önce resmi iletişim kanallarında hazır bulunmakla yükümlüdür.</p>
+                <p><strong>3.2. Lobi Kuralları:</strong> Onaylı oyuncular ve koç dışında izleyici (Spectator) alınamaz.</p>
+                <p><strong>3.3. Gecikme ve Hükmen Mağlubiyet:</strong> Maksimum bekleme süresi 10 dakikadır; süre sonunda hazır olmayan takım hükmen mağlup (WO) sayılır.</p>
+                <p><strong>3.4. Maç Sonucu Bildirimi:</strong> Kazanan takımın kaptanı oyun sonu skor tablosunu resmi bildirim kanalına iletmekle yükümlüdür.</p>
+
+                <h3>BÖLÜM 4: OYUN İÇİ İLETİŞİM VE TEKNİK MOLALAR</h3>
+                <p><strong>4.1. Genel Sohbet (All Chat) Yasağı:</strong> Rakip takımla genel sohbet kullanımı yasaktır; 3 uyarı alan takım diskalifiye edilir.</p>
+                <p><strong>4.2. Teknik Molalar:</strong> Pause hakkı yalnızca gerçek donanım/bağlantı sorunları için kullanılabilir.</p>
+                <p><strong>4.3. Oyun Açıkları (Bug Exploit):</strong> Kasıtlı oyun açığı kullanımı yasaktır.</p>
+
+                <h3>BÖLÜM 5: ADİL OYUN (FAIR PLAY) VE DİSİPLİN</h3>
+                <p><strong>5.1. Toksik Davranışlar:</strong> Nefret söylemi, siber zorbalık, aşırı küfür ve doxxing toleranssız diskalifiye sebebidir.</p>
+                <p><strong>5.2. Hile (Cheating) ve Şike:</strong> Üçüncü parti hile yazılımı veya şike tespiti kalıcı men ve HWID kara liste yaptırımı doğurur.</p>
+                <p><strong>5.3. Kişisel Yayın (Stream) Kuralları:</strong> POV yayınlarda en az 3 dakika gecikme (delay) zorunludur.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById("rulesModal");
+            const btn = document.getElementById("openRulesBtn");
+            const span = document.getElementById("closeRulesBtn");
+
+            function openModal(e) {
+                if (e) e.preventDefault();
+                modal.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeModal() {
+                modal.classList.remove("is-open");
+                document.body.style.overflow = "";
+            }
+
+            if (btn && modal) btn.addEventListener('click', openModal);
+            if (span && modal) span.addEventListener('click', closeModal);
+
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) closeModal();
+            });
+
+            window.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal && modal.classList.contains('is-open')) closeModal();
+            });
+        });
+    </script>
+</body>
+</html>

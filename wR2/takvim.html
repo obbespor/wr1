@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maç Takvimi | WE ARE ONE ADMIN</title>
+    <meta name="theme-color" content="#392667">
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        .admin-badge {
+            font-size: 9.5px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 3px 9px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: var(--wao-cyan);
+            margin-left: 6px;
+        }
+
+        header.main-nav nav ul li a.active-admin-tab { color: var(--wao-white) !important; }
+        header.main-nav nav ul li a.active-admin-tab::after { transform: scaleX(1); }
+
+        .admin-container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: clamp(32px, 5vw, 60px) clamp(14px, 4vw, 36px) clamp(56px, 7vw, 84px);
+            flex: 1;
+            animation: fadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-with-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--wao-border);
+        }
+
+        .header-with-btn .section-title { margin-bottom: 0; }
+
+        .format-indicator {
+            padding: 6px 14px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .planla-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            padding: clamp(22px, 4vw, 42px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .planla-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), var(--wao-red));
+        }
+
+        .planla-note {
+            color: var(--wao-silver);
+            font-size: 13px;
+            line-height: 1.65;
+            max-width: 640px;
+            margin: 0 auto 26px;
+            padding: 12px 16px;
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            border-left: 3px solid var(--wao-cyan);
+            text-align: left;
+        }
+
+        .planla-note b { color: var(--wao-white); }
+
+        .selectors-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .form-control {
+            background: rgba(5, 3, 10, 0.92);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            padding: 13px 15px;
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            font-weight: 600;
+            width: 100%;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control option { background: #0d0a1a; color: var(--wao-white); }
+        .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
+
+        .planla-teams-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin: 0 0 28px;
+            padding: 24px 20px;
+            background: rgba(5, 3, 10, 0.56);
+            border: 1px solid var(--wao-border);
+        }
+
+        .planla-team-box { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+
+        .planla-team-box img {
+            width: 88px;
+            height: 88px;
+            object-fit: cover;
+            background: var(--wao-bg-void);
+            border: 2px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut-sm);
+            margin-bottom: 14px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        }
+
+        .planla-team-box input {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            background: rgba(5, 3, 10, 0.88);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-white);
+            padding: 11px 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .planla-team-box input:focus { border-color: var(--wao-cyan); }
+        .planla-team-box input::placeholder { color: var(--wao-muted); font-family: var(--font-body); font-size: 12.5px; font-weight: 500; }
+
+        .planla-vs {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(116, 86, 241, 0.22);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--wao-cyan);
+            flex-shrink: 0;
+        }
+
+        .date-wrapper { margin-bottom: 28px; }
+
+        .planla-date-input {
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: var(--wao-cyan);
+            padding: 14px 20px;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            outline: none;
+        }
+
+        .planla-date-input::placeholder { color: rgba(0, 240, 255, 0.5); font-family: var(--font-body); font-weight: 500; }
+        .planla-date-input:focus { border-color: var(--wao-cyan); color: var(--wao-white); }
+
+        .planla-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        .btn-schedule, .btn-reject-env {
+            min-height: 48px;
+            padding: 15px 32px;
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .btn-schedule {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            box-shadow: 0 10px 28px rgba(116, 86, 241, 0.42);
+        }
+
+        .btn-schedule:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--wao-cyan); box-shadow: 0 14px 36px rgba(0, 240, 255, 0.32); }
+
+        .btn-reject-env {
+            color: #ff6b8b;
+            background: rgba(255, 30, 86, 0.12);
+            border: 1px solid rgba(255, 30, 86, 0.45);
+        }
+
+        .btn-reject-env:hover:not(:disabled) { background: var(--wao-red); border-color: var(--wao-red); color: #fff; transform: translateY(-2px); }
+
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--wao-bg-void);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 9999;
+            color: var(--wao-cyan);
+        }
+
+        #loadingScreen h2 { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--wao-white); }
+
+        @media (max-width: 768px) {
+            header.main-nav nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            header.main-nav nav::-webkit-scrollbar { display: none; }
+            header.main-nav nav ul { width: max-content; min-width: 100%; gap: 6px; }
+            header.main-nav nav ul li a.active-admin-tab { background: rgba(116, 86, 241, 0.25); }
+
+            .planla-card { clip-path: var(--hud-cut-sm); }
+            .selectors-grid { grid-template-columns: 1fr; }
+            .form-control, .planla-team-box input, .planla-date-input { font-size: 16px; }
+            .planla-teams-wrapper { flex-direction: column; gap: 18px; padding: 20px 14px; }
+            .planla-team-box { width: 100%; }
+            .planla-actions { flex-direction: column; }
+            .btn-schedule, .btn-reject-env { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <i class="fas fa-circle-notch fa-spin fa-3x"></i>
+        <h2>Güvenlik Kontrolü Yapılıyor...</h2>
+    </div>
+
+    <header class="main-nav" id="mainHeader">
+        <a href="index.html" class="logo">
+            <img src="img/wao-logo.png" alt="We Are One Logo" class="header-logo">
+            <div class="logo-text">WE ARE <span>ONE</span> <span class="admin-badge">ADMIN</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="turnuva-yonetim.html">TURNUVALAR</a></li>
+                <li><a href="onay.html">ONAY</a></li>
+                <li><a href="onayli.html">ONAYLI</a></li>
+                <li><a href="takvim.html" class="active-admin-tab">TAKVİM</a></li>
+                <li><a href="admin.html">FİKSTÜR</a></li>
+                <li><a href="mac-yonetim.html">DÜZENLE</a></li>
+                <li id="authAction"><a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <main class="admin-container" id="takvimSection">
+        <div class="header-with-btn">
+            <h1 class="section-title">GELECEK MAÇ <span>TAKVİMİ</span></h1>
+            <span class="format-indicator" id="takvimFormatBadge">FORMAT</span>
+        </div>
+
+        <div class="planla-card">
+            <p class="planla-note">Takım isimleri henüz belli değilse (kura bekleniyorsa) kutuları boş bırakabilirsiniz. Fikstürde otomatik olarak <b>"Belirlenmedi"</b> olarak görünecektir. Turlar seçtiğiniz turnuvanın formatına göre otomatik ayarlanır.</p>
+
+            <div class="selectors-grid">
+                <select id="takvimTourney" class="form-control" onchange="populateTakvimStages()">
+                    <option value="">Turnuva Yükleniyor...</option>
+                </select>
+                <select id="takvimStage" class="form-control" onchange="updateTakvimSelectors()"></select>
+                <select id="takvimMatchOrder" class="form-control"></select>
+            </div>
+
+            <div class="planla-teams-wrapper">
+                <div class="planla-team-box">
+                    <img id="takvimLogoA" src="img/unknown.webp" alt="Sol Takım">
+                    <input type="text" id="takvimTeamA" placeholder="Boş = Kura Bekleniyor" onblur="resolveTakvimTeam('A')">
+                </div>
+                <div class="planla-vs">VS</div>
+                <div class="planla-team-box">
+                    <img id="takvimLogoB" src="img/unknown.webp" alt="Sağ Takım">
+                    <input type="text" id="takvimTeamB" placeholder="Boş = Kura Bekleniyor" onblur="resolveTakvimTeam('B')">
+                </div>
+            </div>
+
+            <div class="date-wrapper">
+                <input type="text" id="takvimDate" class="planla-date-input" placeholder="Tarih Girin (Örn: Cmt 21:00)">
+            </div>
+
+            <div class="planla-actions">
+                <button class="btn-schedule" id="btnExecuteTakvim" onclick="executeScheduleMatch()" type="button">
+                    <i class="far fa-calendar-check"></i> MAÇI PLANLA
+                </button>
+                <button class="btn-reject-env" id="btnDeleteTakvim" onclick="deleteScheduleMatch()" type="button">
+                    <i class="fas fa-calendar-times"></i> PLANI SİL
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const STAGE_DEFS_BY_TYPE = {
+            group: {
+                label: 'GRUPLU (A & B)',
+                stages: [
+                    { value: 'A Grubu', label: 'A GRUBU (BO1)', format: 'BO1', maxMatch: 3 },
+                    { value: 'B Grubu', label: 'B GRUBU (BO1)', format: 'BO1', maxMatch: 3 },
+                    { value: 'Yarı Final', label: 'YARI FİNAL (BO3)', format: 'BO3', maxMatch: 2 },
+                    { value: 'Final', label: 'BÜYÜK FİNAL (BO5)', format: 'BO5', maxMatch: 1 }
+                ]
+            },
+            single_16: {
+                label: '16 TAKIM • ELEME',
+                stages: [
+                    { value: 'Son 16', label: 'SON 16 (BO1)', format: 'BO1', maxMatch: 8 },
+                    { value: 'Çeyrek Final', label: 'ÇEYREK FİNAL (BO3)', format: 'BO3', maxMatch: 4 },
+                    { value: 'Yarı Final', label: 'YARI FİNAL (BO3)', format: 'BO3', maxMatch: 2 },
+                    { value: 'Final', label: 'BÜYÜK FİNAL (BO5)', format: 'BO5', maxMatch: 1 }
+                ]
+            },
+            single_32: {
+                label: '32 TAKIM • ELEME',
+                stages: [
+                    { value: 'Son 32', label: 'SON 32 (BO1)', format: 'BO1', maxMatch: 16 },
+                    { value: 'Son 16', label: 'SON 16 (BO1)', format: 'BO1', maxMatch: 8 },
+                    { value: 'Çeyrek Final', label: 'ÇEYREK FİNAL (BO3)', format: 'BO3', maxMatch: 4 },
+                    { value: 'Yarı Final', label: 'YARI FİNAL (BO3)', format: 'BO3', maxMatch: 2 },
+                    { value: 'Final', label: 'BÜYÜK FİNAL (BO5)', format: 'BO5', maxMatch: 1 }
+                ]
+            },
+            single_64: {
+                label: '64 TAKIM • DEV ELEME',
+                stages: [
+                    { value: 'Son 64', label: 'SON 64 (BO1)', format: 'BO1', maxMatch: 32 },
+                    { value: 'Son 32', label: 'SON 32 (BO1)', format: 'BO1', maxMatch: 16 },
+                    { value: 'Son 16', label: 'SON 16 (BO1)', format: 'BO1', maxMatch: 8 },
+                    { value: 'Çeyrek Final', label: 'ÇEYREK FİNAL (BO3)', format: 'BO3', maxMatch: 4 },
+                    { value: 'Yarı Final', label: 'YARI FİNAL (BO3)', format: 'BO3', maxMatch: 2 },
+                    { value: 'Final', label: 'BÜYÜK FİNAL (BO5)', format: 'BO5', maxMatch: 1 }
+                ]
+            }
+        };
+
+        let allTournaments = [];
+        let takvimTeamAId = null;
+        let takvimTeamBId = null;
+        let currentUser = null;
+
+        function getCurrentTakvimStageCfg() {
+            const tourneyId = document.getElementById('takvimTourney').value;
+            const tObj = allTournaments.find(t => t.id === tourneyId);
+            const typeDef = STAGE_DEFS_BY_TYPE[tObj?.bracket_type] || STAGE_DEFS_BY_TYPE.group;
+            const val = document.getElementById('takvimStage').value;
+            return typeDef.stages.find(s => s.value === val) || typeDef.stages[0];
+        }
+
+        async function initPage() {
+            try {
+                const response = await fetch("components/footer.html");
+                if (response.ok) document.getElementById("footer-alani").innerHTML = await response.text();
+            } catch (e) {}
+
+            if (typeof checkUserStatus === "function") await checkUserStatus();
+            await checkAdminAccess();
+        }
+
+        async function checkAdminAccess() {
+            try {
+                if (!window.supabaseClient) throw new Error("Supabase bağlantısı yok.");
+                const { data: { user }, error: authError } = await window.supabaseClient.auth.getUser();
+                if (authError || !user) throw new Error("Giriş yapılmadı.");
+                currentUser = user;
+
+                const { data: profile, error: profileError } = await window.supabaseClient.from('profiles').select('role').eq('id', user.id).single();
+                if (profileError || profile.role !== 'admin') throw new Error("Yetkisiz erişim.");
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                await loadTournamentsToSelect();
+            } catch (err) {
+                window.location.replace("index.html");
+            }
+        }
+
+        async function loadTournamentsToSelect() {
+            const { data: tournaments } = await window.supabaseClient
+                .from('tournaments')
+                .select('id, name, bracket_type')
+                .order('created_at', { ascending: false });
+
+            allTournaments = tournaments || [];
+            const selectTk = document.getElementById('takvimTourney');
+            selectTk.innerHTML = '';
+
+            if (allTournaments.length > 0) {
+                allTournaments.forEach(t => {
+                    selectTk.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+                });
+                populateTakvimStages();
+            } else {
+                selectTk.innerHTML = `<option value="">Önce Turnuva Oluşturun</option>`;
+            }
+        }
+
+        function populateTakvimStages() {
+            const tourneyId = document.getElementById('takvimTourney').value;
+            const tObj = allTournaments.find(t => t.id === tourneyId);
+            const typeDef = STAGE_DEFS_BY_TYPE[tObj?.bracket_type] || STAGE_DEFS_BY_TYPE.group;
+
+            document.getElementById('takvimFormatBadge').innerText = typeDef.label;
+            const stageSel = document.getElementById('takvimStage');
+            stageSel.innerHTML = typeDef.stages.map(s => `<option value="${s.value}">${s.label}</option>`).join('');
+            updateTakvimSelectors();
+        }
+
+        function updateTakvimSelectors() {
+            const stageCfg = getCurrentTakvimStageCfg();
+            const matchOrder = document.getElementById('takvimMatchOrder');
+            matchOrder.innerHTML = '';
+            for (let i = 1; i <= stageCfg.maxMatch; i++) {
+                matchOrder.innerHTML += `<option value="${i}">${i}. MAÇ</option>`;
+            }
+        }
+
+        async function resolveTakvimTeam(side) {
+            const inputVal = document.getElementById(side === 'A' ? 'takvimTeamA' : 'takvimTeamB').value;
+            const imgEl = document.getElementById(side === 'A' ? 'takvimLogoA' : 'takvimLogoB');
+
+            if (!inputVal || inputVal.trim().length < 2) {
+                imgEl.src = 'img/unknown.webp';
+                if (side === 'A') takvimTeamAId = null; else takvimTeamBId = null;
+                return;
+            }
+
+            try {
+                const { data } = await window.supabaseClient.from('teams')
+                    .select('id, name, logo_url')
+                    .ilike('name', `%${inputVal.trim()}%`)
+                    .limit(1)
+                    .maybeSingle();
+
+                if (data) {
+                    if (side === 'A') takvimTeamAId = data.id; else takvimTeamBId = data.id;
+                    imgEl.src = data.logo_url || 'img/unknown.webp';
+                    document.getElementById(side === 'A' ? 'takvimTeamA' : 'takvimTeamB').value = data.name;
+                } else {
+                    imgEl.src = 'img/unknown.webp';
+                    if (side === 'A') takvimTeamAId = null; else takvimTeamBId = null;
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function executeScheduleMatch() {
+            const tourneyId = document.getElementById('takvimTourney').value;
+            if (!tourneyId) return showNotification("Lütfen bir turnuva seçin.", "error");
+
+            const stageCfg = getCurrentTakvimStageCfg();
+            const sName = stageCfg.value;
+            const formatStr = stageCfg.format;
+            const matchO = parseInt(document.getElementById('takvimMatchOrder').value, 10) || 1;
+            const matchDate = document.getElementById('takvimDate').value.trim();
+
+            if (!matchDate) return showNotification("Lütfen planlama için 'Tarih' bilgisini girin.", "error");
+
+            const btn = document.getElementById('btnExecuteTakvim');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PLANLANIYOR...';
+            btn.disabled = true;
+
+            try {
+                const { data: existingMatch } = await window.supabaseClient.from('bracket_matches')
+                    .select('id').eq('tournament_id', tourneyId).eq('round_name', sName).eq('round_order', matchO).maybeSingle();
+
+                if (existingMatch) {
+                    const { error: updErr } = await window.supabaseClient.from('bracket_matches')
+                        .update({ team_a_id: takvimTeamAId, team_b_id: takvimTeamBId, match_date: matchDate, match_format: formatStr, status: 'pending' })
+                        .eq('id', existingMatch.id);
+                    if (updErr) throw new Error(updErr.message);
+                } else {
+                    const { error: insErr } = await window.supabaseClient.from('bracket_matches').insert([{
+                        tournament_id: tourneyId, round_name: sName, round_order: matchO,
+                        team_a_id: takvimTeamAId, team_b_id: takvimTeamBId, status: 'pending', match_date: matchDate,
+                        match_format: formatStr, series_score_a: 0, series_score_b: 0
+                    }]);
+                    if (insErr) throw new Error(insErr.message);
+                }
+
+                showNotification("Maç başarıyla planlandı!", "success");
+
+                document.getElementById('takvimTeamA').value = ''; document.getElementById('takvimTeamB').value = '';
+                document.getElementById('takvimLogoA').src = 'img/unknown.webp'; document.getElementById('takvimLogoB').src = 'img/unknown.webp';
+                takvimTeamAId = null; takvimTeamBId = null;
+
+            } catch (err) {
+                showNotification("Planlama Hatası: " + err.message, "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function deleteScheduleMatch() {
+            const tourneyId = document.getElementById('takvimTourney').value;
+            if (!tourneyId) return showNotification("Lütfen bir turnuva seçin.", "error");
+
+            const stageCfg = getCurrentTakvimStageCfg();
+            const sName = stageCfg.value;
+            const matchO = parseInt(document.getElementById('takvimMatchOrder').value, 10) || 1;
+
+            if (!confirm(`${sName} - ${matchO}. Maç slotundaki planlamayı fikstürden tamamen silmek istediğinize emin misiniz?`)) return;
+
+            const btn = document.getElementById('btnDeleteTakvim');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SİLİNİYOR...';
+            btn.disabled = true;
+
+            try {
+                const { data: existingMatch, error: findErr } = await window.supabaseClient.from('bracket_matches')
+                    .select('id, status').eq('tournament_id', tourneyId).eq('round_name', sName).eq('round_order', matchO).maybeSingle();
+
+                if (findErr) throw findErr;
+                if (!existingMatch) {
+                    showNotification("Bu slotta planlanmış bir maç bulunamadı.", "info");
+                    return;
+                }
+
+                if (existingMatch.status !== 'pending') {
+                    if (!confirm("DİKKAT: Bu maça zaten skor girilmiş! Yine de eşleşmeyi tamamen silmek istiyor musunuz?")) return;
+                }
+
+                const { error: delErr } = await window.supabaseClient.from('bracket_matches').delete().eq('id', existingMatch.id);
+                if (delErr) throw delErr;
+
+                showNotification("Planlanmış maç silindi ve slot boşaltıldı!", "success");
+
+                document.getElementById('takvimTeamA').value = ''; document.getElementById('takvimTeamB').value = '';
+                document.getElementById('takvimDate').value = '';
+                document.getElementById('takvimLogoA').src = 'img/unknown.webp'; document.getElementById('takvimLogoB').src = 'img/unknown.webp';
+                takvimTeamAId = null; takvimTeamBId = null;
+
+            } catch (err) {
+                showNotification("Silme Hatası: " + err.message, "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnuvalarım | WE ARE ONE</title>
+
+    <meta name="description" content="We Are One turnuva geçmişin, aktif başvuruların ve oynadığın tüm turnuva kadroları.">
+    <meta name="keywords" content="we are one turnuvalarım, wao esports, turnuva geçmişi, takım başvurusu">
+    <meta name="author" content="WE ARE ONE">
+    <meta name="theme-color" content="#392667">
+
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        /* =========================================================
+           MY-TOURNAMENTS.HTML — FPS HUD TARİHSEL TURNUVA GEÇMİŞİ
+           ========================================================= */
+
+        .page-wrapper {
+            flex: 1;
+            padding: clamp(40px, 6vw, 72px) clamp(16px, 5vw, 48px) clamp(56px, 7vw, 88px);
+            max-width: 1240px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--wao-border);
+            padding-bottom: 22px;
+        }
+
+        .page-header .section-title { margin-bottom: 8px; }
+        .page-header p { color: var(--wao-muted); font-size: 14.5px; margin: 0; }
+
+        #empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: clamp(44px, 6vw, 72px) 24px;
+            background: linear-gradient(155deg, rgba(18, 13, 38, 0.9) 0%, rgba(8, 6, 18, 0.98) 100%);
+            border: 1px dashed var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            margin-top: 12px;
+        }
+
+        #empty-state i { font-size: 46px; color: var(--wao-cyan); margin-bottom: 16px; opacity: 0.8; }
+        #empty-state h2 { font-family: var(--font-display); font-size: 19px; color: var(--wao-white); margin-bottom: 8px; text-transform: uppercase; }
+        #empty-state p { color: var(--wao-muted); font-size: 14px; max-width: 440px; margin-bottom: 22px; }
+
+        /* --- ÇOKLU TURNUVA HUD LİSTESİ --- */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .showcase-card {
+            display: grid;
+            grid-template-columns: minmax(250px, 330px) 1fr;
+            background: linear-gradient(155deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .showcase-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), var(--wao-red));
+            z-index: 3;
+        }
+
+        .showcase-image {
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-color: var(--wao-royal-deep);
+            position: relative;
+            min-height: 360px;
+        }
+
+        .showcase-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(8, 6, 18, 0.12) 0%, rgba(12, 9, 26, 0.97) 100%);
+        }
+
+        .showcase-content {
+            padding: clamp(22px, 3.5vw, 36px);
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 13px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .st-approved { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
+        .st-pending { background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.45); color: var(--wao-cyan); }
+        .st-rejected { background: rgba(255, 30, 86, 0.14); border: 1px solid rgba(255, 30, 86, 0.45); color: #ff6b8b; }
+        .st-tourney { background: rgba(116, 86, 241, 0.18); border: 1px solid var(--wao-border-royal); color: var(--wao-accent-bright); }
+
+        .tourney-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 900;
+            color: var(--wao-white);
+            margin: 0 0 12px;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        .tourney-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tourney-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            background: rgba(5, 3, 10, 0.6);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 12.5px;
+        }
+
+        .tourney-meta span i { color: var(--wao-cyan); }
+
+        .team-section {
+            background: rgba(5, 3, 10, 0.52);
+            border: 1px solid var(--wao-border);
+            clip-path: var(--hud-cut-sm);
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .team-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--wao-border);
+            padding-bottom: 12px;
+        }
+
+        .team-header h3 {
+            font-family: var(--font-display);
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--wao-white);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .team-tag {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 4px 12px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            color: var(--wao-cyan);
+            font-weight: 700;
+        }
+
+        .roster-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+            gap: 8px;
+        }
+
+        .roster-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(14, 10, 31, 0.72);
+            padding: 9px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 2px solid transparent;
+        }
+
+        .roster-item.is-me {
+            border-left-color: var(--wao-cyan);
+            background: rgba(0, 240, 255, 0.07);
+        }
+
+        .roster-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .roster-user img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.16); flex-shrink: 0; }
+        .roster-user .nick { font-weight: 700; font-size: 12.5px; color: var(--wao-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .roster-role { font-family: var(--font-display); font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--wao-muted); flex-shrink: 0; }
+        .role-captain { color: #fbbf24; }
+
+        .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .card-links a {
+            min-height: 42px;
+            padding: 10px 20px;
+            clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .link-primary {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+        }
+
+        .link-primary:hover { transform: translateY(-2px); border-color: var(--wao-cyan); }
+
+        .link-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--wao-silver);
+            border: 1px solid var(--wao-border-royal);
+        }
+
+        .link-secondary:hover { background: rgba(116, 86, 241, 0.22); border-color: var(--wao-cyan); color: var(--wao-white); }
+
+        @media (max-width: 900px) {
+            .showcase-card { grid-template-columns: 1fr; }
+            .showcase-image { min-height: 180px; }
+            .showcase-image::after { background: linear-gradient(180deg, rgba(8, 6, 18, 0.12) 0%, rgba(12, 9, 26, 0.98) 100%); }
+        }
+
+        @media (max-width: 768px) {
+            .showcase-card, #empty-state { clip-path: var(--hud-cut-sm); }
+            .roster-list { grid-template-columns: 1fr; }
+            .card-links { flex-direction: column; }
+            .card-links a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-alani"></div>
+
+    <main class="page-wrapper">
+        <div class="page-header">
+            <h1 class="section-title">TURNUVA <span>GEÇMİŞİM</span></h1>
+            <p>Katıldığın tüm turnuvalar, o döneme ait dondurulmuş takım kadroların ve anlık başvuru durumların.</p>
+        </div>
+
+        <div id="empty-state">
+            <i class="fas fa-ghost"></i>
+            <h2>Turnuva Geçmişi Bulunamadı</h2>
+            <p>Henüz kayıt olduğun veya katıldığın bir turnuva görünmüyor. Aktif turnuvalara göz atıp arenaya adım atabilirsin.</p>
+            <a href="turnuvalar.html" class="nav-btn">Turnuvalara Göz At</a>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <div style="text-align:center; padding:48px; color:var(--wao-muted);">
+                <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--wao-cyan); margin-bottom:12px;"></i><br>
+                Turnuva geçmişin yükleniyor...
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const emptyState = document.getElementById('empty-state');
+            const historyList = document.getElementById('historyList');
+
+            try {
+                const db = window.supabaseClient;
+                const { data: { session } } = await db.auth.getSession();
+                if (!session) {
+                    historyList.innerHTML = '';
+                    emptyState.style.display = 'flex';
+                    return;
+                }
+
+                const userId = session.user.id;
+
+                const [{ data: capTeams }, { data: memTeams }] = await Promise.all([
+                    db.from('teams').select('id').eq('captain_id', userId),
+                    db.from('team_members').select('team_id').eq('user_id', userId).in('status', ['accepted', 'pending'])
+                ]);
+
+                const currentTeamIds = [...new Set([
+                    ...(capTeams || []).map(t => t.id),
+                    ...(memTeams || []).map(m => m.team_id)
+                ])];
+
+                const appMap = new Map();
+
+                if (currentTeamIds.length > 0) {
+                    const { data: currentApps } = await db
+                        .from('tournament_applications')
+                        .select('id, status, created_at, team_id, tournament_id, team_snapshot, roster_snapshot, tournaments(id, name, status, game, prize_pool, start_date, image_url), teams(id, name, tag, logo_url, captain_id)')
+                        .in('team_id', currentTeamIds)
+                        .order('created_at', { ascending: false });
+
+                    (currentApps || []).forEach(a => appMap.set(a.id, a));
+                }
+
+                try {
+                    const { data: snapshotApps } = await db
+                        .from('tournament_applications')
+                        .select('id, status, created_at, team_id, tournament_id, team_snapshot, roster_snapshot, tournaments(id, name, status, game, prize_pool, start_date, image_url), teams(id, name, tag, logo_url, captain_id)')
+                        .contains('roster_snapshot', [{ user_id: userId }])
+                        .order('created_at', { ascending: false });
+
+                    (snapshotApps || []).forEach(a => appMap.set(a.id, a));
+                } catch (snapErr) {
+                    console.warn("Snapshot sorgusu atlandı:", snapErr);
+                }
+
+                const allApps = Array.from(appMap.values())
+                    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                if (allApps.length === 0) {
+                    historyList.innerHTML = '';
+                    emptyState.style.display = 'flex';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                historyList.innerHTML = allApps.map(app => {
+                    const tourney = Array.isArray(app.tournaments) ? app.tournaments[0] : app.tournaments;
+                    const liveTeam = Array.isArray(app.teams) ? app.teams[0] : app.teams;
+                    const teamSnap = app.team_snapshot || liveTeam || {};
+
+                    const teamName = teamSnap.name || liveTeam?.name || 'İsimsiz Takım';
+                    const teamTag = teamSnap.tag || liveTeam?.tag || '-';
+                    const bgImg = teamSnap.logo_url || tourney?.image_url || 'img/minivalo.webp';
+
+                    let statusClass = 'st-pending';
+                    let statusText = 'İncelemede';
+                    if (app.status === 'approved') { statusClass = 'st-approved'; statusText = 'ONAYLANDI'; }
+                    else if (app.status === 'rejected') { statusClass = 'st-rejected'; statusText = 'REDDEDİLDİ'; }
+
+                    let tourneyStatusLabel = 'Yaklaşan';
+                    if (tourney?.status === 'ongoing') tourneyStatusLabel = 'Devam Ediyor';
+                    else if (tourney?.status === 'completed' || tourney?.status === 'finished') tourneyStatusLabel = 'Tamamlandı';
+
+                    const isActiveGlow = (tourney?.status === 'ongoing' || (tourney?.status === 'upcoming' && app.status === 'approved')) ? 'hud-pulse' : '';
+
+                    const dateText = tourney?.start_date
+                        ? new Date(tourney.start_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+                        : new Date(app.created_at).toLocaleDateString('tr-TR');
+
+                    const roster = Array.isArray(app.roster_snapshot) ? app.roster_snapshot : [];
+                    const rosterHtml = roster.length > 0
+                        ? roster.map(m => {
+                            const isMe = m.user_id === userId;
+                            const isCap = m.role === 'captain' || m.user_id === teamSnap.captain_id;
+                            const roleLabel = isCap
+                                ? '<span class="roster-role role-captain"><i class="fas fa-crown"></i> Kaptan</span>'
+                                : `<span class="roster-role">${m.status === 'pending' ? 'Bekliyor' : 'Üye'}</span>`;
+
+                            return `
+                                <div class="roster-item ${isMe ? 'is-me' : ''}">
+                                    <div class="roster-user">
+                                        <img src="${m.avatar_url || 'img/wao-logo.png'}" onerror="this.src='img/wao-logo.png'">
+                                        <span class="nick" title="${m.ign || m.username}">${m.ign || m.username || 'Oyuncu'}</span>
+                                    </div>
+                                    ${roleLabel}
+                                </div>`;
+                        }).join('')
+                        : '<p style="color:var(--wao-muted); font-size:12.5px; margin:0;">Kadro fotoğrafı kaydedilmemiş.</p>';
+
+                    const tId = tourney?.id || app.tournament_id;
+
+                    return `
+                        <article class="showcase-card ${isActiveGlow}">
+                            <div class="showcase-image" style="background-image: url('${bgImg}');"></div>
+                            <div class="showcase-content">
+                                <div class="badges-row">
+                                    <span class="status-badge ${statusClass}">${statusText}</span>
+                                    <span class="status-badge st-tourney">${tourneyStatusLabel} • ${tourney?.game || 'VALORANT'}</span>
+                                </div>
+
+                                <h2 class="tourney-title">${tourney?.name || 'We Are One Turnuvası'}</h2>
+
+                                <div class="tourney-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> ${dateText}</span>
+                                    <span><i class="fas fa-trophy"></i> ${tourney?.prize_pool || 'Sürpriz Ödüller'}</span>
+                                </div>
+
+                                <div class="team-section">
+                                    <div class="team-header">
+                                        <h3>${teamName}</h3>
+                                        <span class="team-tag">[${teamTag}]</span>
+                                    </div>
+                                    <div class="roster-list">${rosterHtml}</div>
+                                </div>
+
+                                ${tId ? `
+                                    <div class="card-links">
+                                        <a href="bracket.html?tournament=${tId}" class="link-primary"><i class="fas fa-sitemap"></i> Fikstürü Gör</a>
+                                        <a href="leaderboard.html?tournament=${tId}" class="link-secondary"><i class="fas fa-crown"></i> Turnuva MVP'leri</a>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error("Turnuva geçmişi yüklenirken hata oluştu:", error);
+                historyList.innerHTML = '';
+                emptyState.style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+</html>
