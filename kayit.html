@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9VH0LHNCS3"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9VH0LHNCS3');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol &amp; Giriş | WE ARE ONE</title>
+
+    <meta name="description" content="We Are One e-spor arenasına katıl! Hesabını oluştur, takımını kur, turnuvalarda yeteneğini göster ve zafere ulaş.">
+    <meta name="keywords" content="we are one kayıt, wao esports, valorant turnuvası, e-spor kayıt, takım kur">
+    <meta name="author" content="WE ARE ONE">
+    <meta name="theme-color" content="#392667">
+
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        /* =========================================================
+           KAYIT.HTML — FPS HUD AUTH PORTAL & LEGAL MODALS
+           ========================================================= */
+
+        :root { --mavi-onay: #00f0ff; }
+
+        .auth-wrapper {
+            min-height: calc(100dvh - var(--header-height) - 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px);
+        }
+
+        .main-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1480px;
+            gap: clamp(20px, 3vw, 44px);
+        }
+
+        .auth-side-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-side-image img {
+            width: 100%;
+            max-width: 430px;
+            filter: drop-shadow(0 20px 45px rgba(116, 86, 241, 0.4));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+
+        /* --- HUD AUTH KARTI --- */
+        .auth-card {
+            flex: 0 1 490px;
+            width: 100%;
+            background: linear-gradient(155deg, rgba(18, 13, 38, 0.95) 0%, rgba(8, 6, 18, 0.99) 100%);
+            backdrop-filter: blur(20px);
+            padding: clamp(24px, 4vw, 40px);
+            clip-path: var(--hud-cut);
+            border: 1px solid var(--wao-border-royal);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 38px rgba(116, 86, 241, 0.18);
+            z-index: 5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), var(--wao-red));
+        }
+
+        .auth-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .auth-header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--wao-white);
+            margin: 0;
+        }
+
+        .purple-neon {
+            background: linear-gradient(135deg, #ffffff 10%, var(--wao-accent-bright) 55%, var(--wao-cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #authSubtext {
+            color: var(--wao-muted);
+            font-size: 13.5px;
+            margin-top: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            color: var(--wao-silver);
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(5, 3, 10, 0.88);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group input::placeholder { color: rgba(136, 134, 158, 0.55); }
+        .input-group input:hover { border-color: rgba(255, 255, 255, 0.18); }
+
+        .input-group input:focus {
+            border-color: var(--wao-cyan);
+            box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16);
+            background: rgba(8, 6, 18, 0.98);
+        }
+
+        input[type="date"] { color-scheme: dark; }
+
+        .forgot-pass-link {
+            display: none;
+            text-align: right;
+            margin-top: -4px;
+            margin-bottom: 18px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--wao-cyan);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-pass-link:hover { color: var(--wao-white); text-decoration: underline; }
+
+        .spam-info-box {
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-left: 3px solid var(--wao-cyan);
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            font-size: 11.5px;
+            color: var(--wao-silver);
+            line-height: 1.5;
+        }
+
+        .spam-info-box i { color: var(--wao-cyan); margin-right: 4px; }
+        .spam-info-box b { color: var(--wao-white); }
+
+        .kvkk-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 11px;
+        }
+
+        .kvkk-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--wao-accent);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .kvkk-label { font-size: 12px; color: var(--wao-muted); line-height: 1.5; margin: 0; }
+        .kvkk-link { color: var(--wao-cyan); font-weight: 700; text-decoration: underline; cursor: pointer; }
+        .kvkk-link:hover { color: var(--wao-white); }
+
+        .veli-onay-highlight {
+            display: none;
+            background: rgba(116, 86, 241, 0.14);
+            border: 1px solid var(--wao-border-royal);
+            border-left: 3px solid var(--wao-cyan);
+            padding: 10px 12px;
+        }
+
+        /* --- HUD AKSİYON BUTONLARI --- */
+        .register-btn {
+            width: 100%;
+            min-height: 48px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            margin: 18px 0 22px;
+            box-shadow: 0 10px 28px rgba(116, 86, 241, 0.42);
+        }
+
+        .register-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(0, 240, 255, 0.35);
+            border-color: var(--wao-cyan);
+        }
+
+        .register-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .auth-toggle-area {
+            text-align: center;
+            border-top: 1px solid var(--wao-border);
+            padding-top: 20px;
+        }
+
+        #toggleText { color: var(--wao-muted); font-size: 13px; margin-bottom: 12px; }
+
+        .switch-btn {
+            min-height: 42px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            color: var(--wao-white);
+            padding: 10px 28px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 11px;
+            transition: var(--transition-smooth);
+        }
+
+        .switch-btn:hover {
+            background: rgba(116, 86, 241, 0.22);
+            border-color: var(--wao-cyan);
+            transform: translateY(-1px);
+        }
+
+        /* --- YASAL METİN MODALI --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 1, 7, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            padding: 14px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: linear-gradient(180deg, #130e26 0%, #070510 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            width: 100%;
+            max-width: 740px;
+            max-height: min(86vh, 86dvh);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--wao-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--wao-silver);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .close-btn:hover { background: rgba(255, 30, 86, 0.2); color: #ff6b8b; }
+
+        .modal-header {
+            padding: 20px 56px 18px 24px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+            background: rgba(57, 38, 103, 0.25);
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 2vw, 1.12rem);
+            color: var(--wao-white);
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .modal-body {
+            padding: 22px 24px;
+            overflow-y: auto;
+            font-size: 13.5px;
+            color: var(--wao-silver);
+            line-height: 1.7;
+        }
+
+        .modal-body h4 {
+            font-family: var(--font-display);
+            color: var(--wao-cyan);
+            margin: 22px 0 10px;
+            font-size: 13px;
+            border-left: 3px solid var(--wao-cyan);
+            padding-left: 10px;
+        }
+
+        .modal-body h4:first-child { margin-top: 0; }
+        .modal-body p { margin-bottom: 12px; }
+        .modal-body strong { color: var(--wao-white); }
+        .modal-body ul { margin-bottom: 14px; padding-left: 20px; }
+        .modal-body ul li { margin-bottom: 8px; }
+
+        /* --- MOBİL & TABLET --- */
+        @media (max-width: 1120px) {
+            .auth-side-image { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .auth-card {
+                clip-path: var(--hud-cut-sm);
+                padding: 24px 18px;
+            }
+            /* iOS Safari otomatik zoom engelleme */
+            .input-group input { font-size: 16px; padding: 12px 13px; }
+            .modal-content { clip-path: var(--hud-cut-sm); }
+            .modal-body { padding: 18px; }
+        }
+
+        @media (max-width: 560px) {
+            .input-row { flex-direction: column; gap: 0; }
+            .switch-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header-alani"></div>
+
+    <main class="auth-wrapper">
+        <div class="main-layout">
+            <div class="auth-side-image"><img src="img/obb12.webp" alt="We Are One Arena"></div>
+
+            <div class="auth-card">
+                <div class="auth-header" id="authHeader">
+                    <div class="auth-eyebrow"><i class="fas fa-crosshairs"></i> WAO ACCESS TERMINAL</div>
+                    <h1>ARENAYA <span class="purple-neon">KATIL</span></h1>
+                    <p id="authSubtext">Profilini oluştur ve rekabete dahil ol.</p>
+                </div>
+
+                <form id="authForm">
+                    <div class="input-group" id="userGroup">
+                        <label for="username">Kullanıcı Adı</label>
+                        <input type="text" id="username" placeholder="gamer123" autocomplete="username">
+                    </div>
+
+                    <div class="input-group" id="emailGroup">
+                        <label for="email">E-posta</label>
+                        <input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group" id="phoneGroup">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" placeholder="05XX XXX XX XX" autocomplete="tel">
+                        </div>
+                        <div class="input-group" id="dobGroup">
+                            <label for="dob">Doğum Tarihi</label>
+                            <input type="date" id="dob">
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="mainPass">Şifre</label>
+                            <input type="password" id="mainPass" placeholder="••••••••" required minlength="6">
+                        </div>
+                        <div class="input-group" id="confirmPassGroup">
+                            <label for="confirmPass">Şifre Tekrar</label>
+                            <input type="password" id="confirmPass" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <a class="forgot-pass-link" id="forgotPassBtn" onclick="sifremiUnuttum()">Şifremi Unuttum?</a>
+
+                    <div id="spamWarningBox" class="spam-info-box">
+                        <i class="fas fa-info-circle"></i> Kayıt sonrası doğrulama linki <b>Spam/Gereksiz</b> kutusuna düşebilir. Lütfen tüm klasörleri kontrol etmeyi unutmayın.
+                    </div>
+
+                    <div class="kvkk-group" id="kvkkBox1">
+                        <input type="checkbox" id="kvkkCheck1">
+                        <label for="kvkkCheck1" class="kvkk-label">
+                            <span class="kvkk-link" onclick="openDocModal('kvkk')">KVKK Aydınlatma Metni</span>'ni okudum ve anladım. *
+                        </label>
+                    </div>
+
+                    <div class="kvkk-group" id="kvkkBox2">
+                        <input type="checkbox" id="kvkkCheck2">
+                        <label for="kvkkCheck2" class="kvkk-label">
+                            <span class="kvkk-link" onclick="openDocModal('sozlesme')">Kullanıcı Sözleşmesi</span>'ni okudum ve kabul ediyorum. *
+                        </label>
+                    </div>
+
+                    <div class="kvkk-group" id="kvkkBox3">
+                        <input type="checkbox" id="kvkkCheck3">
+                        <label for="kvkkCheck3" class="kvkk-label">
+                            <span class="kvkk-link" onclick="openDocModal('yayin')">Yayın ve İmaj Hakları Açık Rıza Metni</span>'ni onaylıyorum. *
+                        </label>
+                    </div>
+
+                    <div class="kvkk-group veli-onay-highlight" id="veliOnayBox">
+                        <input type="checkbox" id="veliOnayCheck">
+                        <label for="veliOnayCheck" class="kvkk-label">
+                            18 yaşından küçük olduğum için <span class="kvkk-link" onclick="openDocModal('veli')">Veli İzin Metni</span>'ni okuttuğumu ve velimin onay verdiğini beyan ederim. *
+                        </label>
+                    </div>
+
+                    <div class="kvkk-group" id="kvkkBox4">
+                        <input type="checkbox" id="kvkkCheck4">
+                        <label for="kvkkCheck4" class="kvkk-label">
+                            <span class="kvkk-link" onclick="openDocModal('ticari')">Ticari İletişim Açık Rıza Metni</span>'ni onaylıyorum. (Opsiyonel)
+                        </label>
+                    </div>
+
+                    <button type="submit" class="register-btn" id="submitBtn">HESABI OLUŞTUR</button>
+                </form>
+
+                <div class="auth-toggle-area">
+                    <p id="toggleText">Zaten bir hesabın var mı?</p>
+                    <button class="switch-btn" onclick="toggleAuth(false)" id="switchBtn" type="button">GİRİŞ YAP</button>
+                </div>
+            </div>
+
+            <div class="auth-side-image"><img src="img/obb11.webp" alt="We Are One Pro"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="docModal" onclick="closeDocModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeDocModal(event)">&times;</span>
+            <div class="modal-header">
+                <h2 id="docModalTitle">SÖZLEŞME BAŞLIĞI</h2>
+            </div>
+            <div class="modal-body" id="docModalBody"></div>
+        </div>
+    </div>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const documentContents = {
+            veli: {
+                title: "VELİ BİLGİLENDİRME VE ONAY METNİ",
+                body: `
+                    <h4>18 Yaş Altı Oyuncular İçin Yasal Zorunluluk</h4>
+                    <p>18 yaşından küçük olduğum için We Are One Kullanıcı ve Hizmet Sözleşmesi'ni okuduğumu, platforma kayıt olmak ve e-spor turnuvalarına katılmak için yasal velimden/vasimden gerekli izinleri aldığımı kabul ve beyan ederim.</p>
+                `
+            },
+            kvkk: {
+                title: "KİŞİSEL VERİLERİN İŞLENMESİNE İLİŞKİN AYDINLATMA METNİ",
+                body: `
+                    <h4>1. Veri Sorumlusunun Kimliği ve Temsilcisi</h4>
+                    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu m. 10 uyarınca, <strong>WE ARE ONE</strong> olarak, veri sorumlusu sıfatıyla kişisel verilerinizin hukuka, dürüstlük kurallarına uygun, belirli, açık ve meşru amaçlarla bağlantılı olarak işleneceğini beyan ederiz.</p>
+                    <p><strong>İletişim E-posta:</strong> info@weareone.gg</p>
+                    <h4>2. İşlenen Kişisel Veri Kategorileri</h4>
+                    <ul>
+                        <li><strong>Kimlik ve İletişim Verileri:</strong> Kullanıcı adı, e-posta adresi, telefon numarası ve doğum tarihi bilgileri.</li>
+                        <li><strong>İşlem Güvenliği Verileri:</strong> IP adresi, cihaz bilgileri, log kayıtları ve bağlantı zaman damgaları.</li>
+                        <li><strong>Oyun İçi Performans Verileri:</strong> Turnuva maç istatistikleri (KDA, ACS vb.) ve platform içi kayıtlar.</li>
+                        <li><strong>Görsel ve İşitsel Veriler:</strong> Avatar fotoğrafları ve canlı yayın kayıtları.</li>
+                    </ul>
+                    <h4>3. İşlenme Amaçları ve Hukuki Sebep</h4>
+                    <p>Verileriniz; hesap yönetimi, 15 yaş doğrulaması, turnuva organizasyonu, adil oyun (fair play) denetimi ve yasal yükümlülüklerin ifası amaçlarıyla KVKK m. 5 kapsamında işlenmektedir. Yayın ve ticari iletişim süreçleri ayrıca vereceğiniz açık rızaya (m. 5/1) tabidir.</p>
+                    <h4>4. KVKK Madde 11 Kapsamındaki Haklarınız</h4>
+                    <p>Kanunun 11. maddesindeki tüm haklarınızı sistemde kayıtlı e-posta adresiniz üzerinden <strong>info@weareone.gg</strong> adresine yazarak kullanabilirsiniz.</p>
+                `
+            },
+            yayin: {
+                title: "YAYIN VE İMAJ HAKLARI AÇIK RIZA METNİ",
+                body: `
+                    <p>Katıldığım resmi e-spor liglerinde ve turnuvalarda elde edilen oyun içi performans görüntülerimin, sesli iletişim kayıtlarımın, kullanıcı adımın ve varsa kamera görüntülerimin kaydedilmesine, ulusal/uluslararası mecralarda (Kick, Twitch, YouTube vb.) yayınlanmasına ve <strong>WE ARE ONE</strong>'ın tanıtım/sponsorluk faaliyetlerinde kullanılmasına açık rıza veriyorum.</p>
+                    <p>İşbu açık rızamı dilediğim zaman geri alma hakkına sahip olduğumu biliyorum.</p>
+                `
+            },
+            ticari: {
+                title: "TİCARİ İLETİŞİM AÇIK RIZA METNİ",
+                body: `
+                    <p>E-posta, SMS ve anlık bildirim araçları kullanılarak <strong>WE ARE ONE</strong>'ın düzenleyeceği yeni turnuvalar, etkinlik duyuruları ve iş ortaklarına ait kampanyalar hakkında tarafımla ticari iletişim kurulmasına açık rıza veriyorum. Bu izni profil ayarlarımdan dilediğim zaman iptal edebilirim.</p>
+                `
+            },
+            sozlesme: {
+                title: "KULLANICI VE HİZMET SÖZLEŞMESİ (TERMS OF SERVICE)",
+                body: `
+                    <h4>Madde 1. Taraflar ve Kapsam</h4>
+                    <p>İşbu sözleşme <strong>WE ARE ONE</strong> ile platforma üye olan Oyuncu arasında elektronik onay anında yürürlüğe girer. Resmi iletişim adresi <strong>info@weareone.gg</strong>'dir.</p>
+                    <h4>Madde 2. Yasal Yaş Sınırı ve Hesap Güvenliği</h4>
+                    <p>Platforma kayıt için 15 yaşını doldurmuş olmak zorunludur. 18 yaş altı oyuncuların turnuva ve ödül süreçleri için yasal veli/vasi onayına sahip olması gerekir. Hesap paylaşımı ve devri kesinlikle yasaktır.</p>
+                    <h4>Madde 3. Adil Oyun (Fair Play) ve Topluluk Standartları</h4>
+                    <p>Üçüncü parti hile yazılımları, şike (match-fixing), nefret söylemi, siber zorbalık ve doxxing kesinlikle yasaktır. İhlal halinde WE ARE ONE hesabı askıya alma veya kalıcı olarak kapatma hakkını saklı tutar.</p>
+                    <h4>Madde 4. Fikri Mülkiyet</h4>
+                    <p>WE ARE ONE markası, arayüzü ve yayınlarının tüm fikri mülkiyet hakları Platforma aittir.</p>
+                `
+            }
+        };
+
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function () {
+                let numbers = this.value.replace(/\D/g, '');
+                if (numbers.length > 0 && numbers[0] !== '0') numbers = '0' + numbers;
+                if (numbers.length > 1 && numbers[1] !== '5') numbers = '05' + numbers.substring(2);
+                numbers = numbers.substring(0, 11);
+                let formatted = '';
+                for (let i = 0; i < numbers.length; i++) {
+                    if (i === 4 || i === 7 || i === 9) formatted += ' ';
+                    formatted += numbers[i];
+                }
+                this.value = formatted;
+            });
+        }
+
+        function openDocModal(docType) {
+            document.getElementById('docModalTitle').innerText = documentContents[docType].title;
+            document.getElementById('docModalBody').innerHTML = documentContents[docType].body;
+            document.getElementById('docModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDocModal(e) {
+            if (!e || e.target.id === 'docModal' || e.target.classList.contains('close-btn')) {
+                document.getElementById('docModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('docModal').classList.contains('active')) {
+                closeDocModal();
+            }
+        });
+
+        document.getElementById('dob').addEventListener('change', function() {
+            const dobVal = this.value;
+            const veliBox = document.getElementById('veliOnayBox');
+            const veliCheck = document.getElementById('veliOnayCheck');
+            const submitBtn = document.getElementById('submitBtn');
+            const isReg = submitBtn.innerText === "HESABI OLUŞTUR";
+
+            if (!dobVal || !isReg) {
+                veliBox.style.display = 'none';
+                veliCheck.required = false;
+                return;
+            }
+
+            const dobDate = new Date(dobVal);
+            const today = new Date();
+            let age = today.getFullYear() - dobDate.getFullYear();
+            const m = today.getMonth() - dobDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) { age--; }
+
+            if (age < 15) {
+                showNotification("15 yaşından küçükler kayıt olamaz.", "error");
+                veliBox.style.display = 'none';
+                veliCheck.required = false;
+                submitBtn.disabled = true;
+            } else if (age >= 15 && age < 18) {
+                veliBox.style.display = 'flex';
+                veliCheck.required = true;
+                submitBtn.disabled = false;
+            } else {
+                veliBox.style.display = 'none';
+                veliCheck.required = false;
+                submitBtn.disabled = false;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const hasRegistered = localStorage.getItem('obb_has_registered');
+            if (hasRegistered === 'true') {
+                toggleAuth(true);
+            }
+        });
+
+        function toggleAuth(forceLogin = false) {
+            let isReg = forceLogin ? true : (document.getElementById('submitBtn').innerText === "HESABI OLUŞTUR");
+
+            document.querySelector('#authHeader h1').innerHTML = isReg ? 'HOŞ <span class="purple-neon">GELDİN</span>' : 'ARENAYA <span class="purple-neon">KATIL</span>';
+            document.getElementById('authSubtext').innerText = isReg ? 'Bilgilerini gir ve arenaya dön.' : 'Profilini oluştur ve rekabete dahil ol.';
+            document.getElementById('submitBtn').innerText = isReg ? "GİRİŞ YAP" : "HESABI OLUŞTUR";
+            document.getElementById('switchBtn').innerText = isReg ? "KAYIT OL" : "GİRİŞ YAP";
+            document.getElementById('toggleText').innerText = isReg ? "Henüz bir hesabın yok mu?" : "Zaten bir hesabın var mı?";
+
+            ['userGroup', 'phoneGroup', 'dobGroup', 'confirmPassGroup', 'kvkkBox1', 'kvkkBox2', 'kvkkBox3', 'kvkkBox4', 'spamWarningBox'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = isReg ? "none" : (id.includes('kvkk') ? "flex" : "block");
+            });
+
+            const veliBox = document.getElementById('veliOnayBox');
+            if (veliBox) veliBox.style.display = 'none';
+            if (!isReg) {
+                const dobInput = document.getElementById('dob');
+                if (dobInput.value) dobInput.dispatchEvent(new Event('change'));
+            }
+
+            document.getElementById('forgotPassBtn').style.display = isReg ? "block" : "none";
+            document.getElementById('confirmPass').required = !isReg;
+            document.getElementById('dob').required = !isReg;
+            document.getElementById('kvkkCheck1').required = !isReg;
+            document.getElementById('kvkkCheck2').required = !isReg;
+            document.getElementById('kvkkCheck3').required = !isReg;
+            document.getElementById('kvkkCheck4').required = false;
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        async function sifremiUnuttum() {
+            const emailInput = document.getElementById('email').value.trim();
+            if (!emailInput) {
+                showNotification("Lütfen önce yukarıdaki e-posta alanını doldurun ve tekrar tıklayın.", "error");
+                document.getElementById('email').focus();
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+            btn.innerText = "LÜTFEN BEKLEYİN...";
+            btn.disabled = true;
+
+            try {
+                const { error } = await window.supabaseClient.auth.resetPasswordForEmail(
+                    emailInput,
+                    { redirectTo: window.location.origin + '/sifre-yenile.html' }
+                );
+                if (error) throw error;
+                showNotification("Şifre sıfırlama bağlantısı e-postanıza gönderildi!", "success");
+            } catch (err) {
+                const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "İşlem şu an gerçekleştirilemiyor.";
+                showNotification(guvenliMesaj, "error");
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('mainPass').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const isRegister = submitBtn.innerText === "HESABI OLUŞTUR";
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "İŞLEM YAPILIYOR...";
+
+            if (isRegister) {
+                const kvkk1Checked = document.getElementById('kvkkCheck1').checked;
+                const kvkk2Checked = document.getElementById('kvkkCheck2').checked;
+                const kvkk3Checked = document.getElementById('kvkkCheck3').checked;
+
+                if (!kvkk1Checked || !kvkk2Checked || !kvkk3Checked) {
+                    showNotification("Kayıt olabilmek için (*) ile işaretli tüm zorunlu yasal metinleri onaylamalısınız!", "error");
+                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                }
+
+                const veliBoxVisible = document.getElementById('veliOnayBox').style.display === 'flex';
+                const veliChecked = document.getElementById('veliOnayCheck').checked;
+                if (veliBoxVisible && !veliChecked) {
+                    showNotification("Yaşınızdan dolayı Veli Onay Metni'ni onaylamanız zorunludur!", "error");
+                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                }
+
+                const confirmPass = document.getElementById('confirmPass').value;
+                const usernameInput = document.getElementById('username').value.trim();
+
+                if (password !== confirmPass) { showNotification("Şifreler uyuşmuyor!", "error"); submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return; }
+                if (!usernameInput) { showNotification("Kullanıcı adı boş bırakılamaz!", "error"); submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return; }
+
+                const rawPhone = document.getElementById('phone').value.replace(/\s/g, '');
+                if (rawPhone) {
+                    if (rawPhone.length !== 11 || !rawPhone.startsWith('05')) {
+                        showNotification("Lütfen geçerli bir cep telefonu numarası girin (Örn: 05XX XXX XX XX).", "error");
+                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    }
+                    if (/05(\d)\1{8}/.test(rawPhone)) {
+                        showNotification("Geçersiz telefon numarası. Lütfen gerçek bir numara girin.", "error");
+                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    }
+                }
+
+                const dobVal = document.getElementById('dob').value;
+                if (!dobVal) {
+                    showNotification("Lütfen doğum tarihinizi giriniz.", "error");
+                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                }
+
+                const dobDate = new Date(dobVal);
+                const today = new Date();
+                let age = today.getFullYear() - dobDate.getFullYear();
+                const m = today.getMonth() - dobDate.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) { age--; }
+
+                if (age < 15) {
+                    showNotification("WE ARE ONE platformuna kayıt olabilmek için en az 15 yaşında olmalısınız.", "error");
+                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                }
+
+                try {
+                    const { data: existingUsers, error: dbError } = await window.supabaseClient.from('profiles').select('username').ilike('username', usernameInput).limit(1);
+                    if (dbError) throw dbError;
+
+                    if (existingUsers && existingUsers.length > 0) {
+                        showNotification("Bu kullanıcı adı zaten alınmış!", "error");
+                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR";
+                        return;
+                    }
+
+                    const { error } = await window.supabaseClient.auth.signUp({
+                        email: email,
+                        password: password,
+                        options: {
+                            data: {
+                                username: usernameInput,
+                                phone: rawPhone,
+                                dob: dobVal,
+                                kvkk_aydinlatma: kvkk1Checked,
+                                sozlesme_kabul: kvkk2Checked,
+                                yayin_haklari: kvkk3Checked,
+                                ticari_ileti: document.getElementById('kvkkCheck4').checked,
+                                veli_onayi: veliBoxVisible ? veliChecked : null
+                            }
+                        }
+                    });
+
+                    if (error) throw error;
+
+                    localStorage.setItem('obb_has_registered', 'true');
+                    showNotification("Kayıt başarılı! Lütfen e-postanıza (Gereksiz/Spam kutusu dahil) gelen linke tıklayarak hesabınızı doğrulayın.", "success");
+                    setTimeout(() => toggleAuth(false), 2500);
+
+                } catch (err) {
+                    const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "Kayıt işlemi şu an gerçekleştirilemiyor.";
+                    showNotification(guvenliMesaj, "error");
+                }
+
+            } else {
+                try {
+                    const { error } = await window.supabaseClient.auth.signInWithPassword({ email: email, password: password });
+                    if (error) throw error;
+
+                    localStorage.setItem('obb_has_registered', 'true');
+                    showNotification("Giriş yapıldı!", "success");
+                    setTimeout(() => window.location.href = "index.html", 1000);
+
+                } catch (err) {
+                    if (err.message === "Email not confirmed") {
+                        showNotification("Giriş başarısız! Lütfen önce e-postanıza gelen doğrulama linkine tıklayın.", "error");
+                    } else {
+                        showNotification("Giriş başarısız. Lütfen bilgilerinizi kontrol edin.", "error");
+                    }
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = isRegister ? "HESABI OLUŞTUR" : "GİRİŞ YAP";
+        });
+    </script>
+</body>
+</html>

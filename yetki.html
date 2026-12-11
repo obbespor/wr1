@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yetki Yönetimi | WE ARE ONE ADMIN</title>
+    <meta name="theme-color" content="#392667">
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        .admin-badge {
+            font-size: 9.5px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 3px 9px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: var(--wao-cyan);
+            margin-left: 6px;
+        }
+
+        .admin-container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(32px, 5vw, 60px) clamp(14px, 4vw, 36px) clamp(56px, 7vw, 88px);
+            flex: 1;
+        }
+
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--wao-border);
+        }
+
+        .page-top .section-title { margin-bottom: 0; }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(14, 10, 31, 0.85);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut-sm);
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            background: rgba(5, 3, 10, 0.92);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .search-input:focus { border-color: var(--wao-cyan); }
+
+        .role-tabs { display: inline-flex; gap: 6px; }
+
+        .role-tab {
+            padding: 9px 15px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .role-tab.active {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            border-color: var(--wao-cyan);
+            color: var(--wao-white);
+        }
+
+        .users-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 16px 20px;
+            background: linear-gradient(145deg, rgba(18, 13, 38, 0.92) 0%, rgba(8, 6, 18, 0.98) 100%);
+            border: 1px solid var(--wao-border);
+            clip-path: var(--hud-cut-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .user-row:hover { border-color: var(--wao-cyan); }
+        .user-row.is-admin { border-left: 3px solid var(--wao-cyan); }
+
+        .user-ident { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+        .user-ident img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--wao-border-royal); flex-shrink: 0; }
+        .user-meta { min-width: 0; }
+        .user-meta strong { display: block; font-family: var(--font-display); font-size: 13.5px; color: var(--wao-white); }
+        .user-meta span { font-size: 12px; color: var(--wao-muted); display: block; word-break: break-word; }
+
+        .role-pill {
+            padding: 5px 12px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pill-admin { background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.45); color: var(--wao-cyan); }
+        .pill-player { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--wao-border); color: var(--wao-muted); }
+
+        .btn-toggle-role {
+            min-height: 40px;
+            padding: 9px 16px;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-make-admin {
+            background: rgba(116, 86, 241, 0.22);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+        }
+
+        .btn-make-admin:hover { background: var(--wao-accent); border-color: var(--wao-cyan); }
+
+        .btn-revoke-admin {
+            background: rgba(255, 30, 86, 0.14);
+            border: 1px solid rgba(255, 30, 86, 0.45);
+            color: #ff6b8b;
+        }
+
+        .btn-revoke-admin:hover { background: var(--wao-red); color: #fff; }
+
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--wao-bg-void);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 9999;
+            color: var(--wao-cyan);
+        }
+
+        #loadingScreen h2 { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--wao-white); }
+
+        @media (max-width: 768px) {
+            header.main-nav nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            header.main-nav nav::-webkit-scrollbar { display: none; }
+            header.main-nav nav ul { width: max-content; min-width: 100%; gap: 6px; }
+
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-input { font-size: 16px; width: 100%; min-width: 0; }
+            .role-tabs { width: 100%; }
+            .role-tab { flex: 1; text-align: center; }
+            .user-row { flex-direction: column; align-items: stretch; }
+            .btn-toggle-role { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <i class="fas fa-circle-notch fa-spin fa-3x"></i>
+        <h2>Güvenlik Kontrolü Yapılıyor...</h2>
+    </div>
+
+    <header class="main-nav" id="mainHeader">
+        <a href="index.html" class="logo">
+            <img src="img/wao-logo.png" alt="We Are One Logo" class="header-logo">
+            <div class="logo-text">WE ARE <span>ONE</span> <span class="admin-badge">ADMIN</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="turnuva-yonetim.html">TURNUVALAR</a></li>
+                <li><a href="onay.html">ONAY</a></li>
+                <li><a href="onayli.html">ONAYLI</a></li>
+                <li><a href="takvim.html">TAKVİM</a></li>
+                <li><a href="admin.html">FİKSTÜR</a></li>
+                <li><a href="mac-yonetim.html">DÜZENLE</a></li>
+                <li id="authAction"><a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <main class="admin-container">
+        <div class="page-top">
+            <h1 class="section-title">YETKİ <span>YÖNETİMİ</span></h1>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="userSearch" class="search-input" placeholder="Kullanıcı adı, IGN veya e-posta ara..." oninput="renderUsers()">
+            <div class="role-tabs">
+                <button type="button" class="role-tab active" onclick="setRoleFilter('all', this)">Tümü</button>
+                <button type="button" class="role-tab" onclick="setRoleFilter('admin', this)">Adminler</button>
+                <button type="button" class="role-tab" onclick="setRoleFilter('player', this)">Oyuncular</button>
+            </div>
+        </div>
+
+        <div class="users-list" id="usersList"></div>
+    </main>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        let currentAdminId = null;
+        let allUsers = [];
+        let contactsMap = {};
+        let activeRoleFilter = 'all';
+
+        async function initPage() {
+            try {
+                const res = await fetch("components/footer.html");
+                if (res.ok) document.getElementById("footer-alani").innerHTML = await res.text();
+            } catch (e) {}
+
+            if (typeof checkUserStatus === "function") await checkUserStatus();
+            await checkAdminAccess();
+        }
+
+        async function checkAdminAccess() {
+            try {
+                const { data: { user }, error } = await window.supabaseClient.auth.getUser();
+                if (error || !user) throw new Error("Giriş yok.");
+                currentAdminId = user.id;
+
+                const { data: profile } = await window.supabaseClient.from('profiles').select('role').eq('id', user.id).single();
+                if (!profile || profile.role !== 'admin') throw new Error("Yetkisiz.");
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                await loadUsers();
+            } catch (err) {
+                window.location.replace("index.html");
+            }
+        }
+
+        async function loadUsers() {
+            const [{ data: profiles }, { data: contacts }] = await Promise.all([
+                window.supabaseClient.from('profiles').select('id, username, ign, avatar_url, role, created_at').order('created_at', { ascending: false }),
+                window.supabaseClient.from('user_contacts').select('user_id, email')
+            ]);
+
+            contactsMap = {};
+            (contacts || []).forEach(c => contactsMap[c.user_id] = c.email);
+            allUsers = profiles || [];
+            renderUsers();
+        }
+
+        function setRoleFilter(val, btn) {
+            activeRoleFilter = val;
+            document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderUsers();
+        }
+
+        function renderUsers() {
+            const listEl = document.getElementById('usersList');
+            const q = (document.getElementById('userSearch').value || '').trim().toLowerCase();
+
+            const filtered = allUsers.filter(u => {
+                const role = u.role === 'admin' ? 'admin' : 'player';
+                if (activeRoleFilter !== 'all' && role !== activeRoleFilter) return false;
+                if (!q) return true;
+                const mail = (contactsMap[u.id] || '').toLowerCase();
+                return (u.username || '').toLowerCase().includes(q) || (u.ign || '').toLowerCase().includes(q) || mail.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding:44px; color:var(--wao-muted);">Eşleşen kullanıcı bulunamadı.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(u => {
+                const isAdmin = u.role === 'admin';
+                const isSelf = u.id === currentAdminId;
+                const email = contactsMap[u.id] || 'E-posta gizli';
+                const avatar = u.avatar_url || 'img/wao-logo.png';
+
+                const actionBtn = isSelf
+                    ? '<span class="role-pill pill-admin"><i class="fas fa-shield-alt"></i> SEN (AKTİF OTURUM)</span>'
+                    : (isAdmin
+                        ? `<button type="button" class="btn-toggle-role btn-revoke-admin" onclick="changeRole('${u.id}', 'player', '${(u.username || '').replace(/'/g, "\\'")}')"><i class="fas fa-user-minus"></i> Adminliği Al</button>`
+                        : `<button type="button" class="btn-toggle-role btn-make-admin" onclick="changeRole('${u.id}', 'admin', '${(u.username || '').replace(/'/g, "\\'")}')"><i class="fas fa-user-shield"></i> Admin Yap</button>`);
+
+                return `
+                    <div class="user-row ${isAdmin ? 'is-admin' : ''}">
+                        <div class="user-ident">
+                            <img src="${avatar}" onerror="this.src='img/wao-logo.png'" alt="${u.username}">
+                            <div class="user-meta">
+                                <strong>${u.username || 'İsimsiz'} ${u.ign ? `<span style="display:inline; color:var(--wao-cyan); font-size:11px;">(${u.ign})</span>` : ''}</strong>
+                                <span>${email}</span>
+                            </div>
+                        </div>
+                        <span class="role-pill ${isAdmin ? 'pill-admin' : 'pill-player'}">${isAdmin ? 'ADMIN' : 'OYUNCU'}</span>
+                        ${actionBtn}
+                    </div>`;
+            }).join('');
+        }
+
+        async function changeRole(userId, newRole, username) {
+            const text = newRole === 'admin'
+                ? `"${username}" kullanıcısına ADMIN yetkisi vermek istediğinize emin misiniz?`
+                : `"${username}" kullanıcısının ADMIN yetkisini kaldırmak istediğinize emin misiniz?`;
+            if (!confirm(text)) return;
+
+            const { error } = await window.supabaseClient
+                .from('profiles')
+                .update({ role: newRole })
+                .eq('id', userId);
+
+            if (error) return showNotification("Yetki güncellenemedi: " + error.message, "error");
+            showNotification(`${username} rolü "${newRole.toUpperCase()}" olarak güncellendi.`, "success");
+            await loadUsers();
+        }
+
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

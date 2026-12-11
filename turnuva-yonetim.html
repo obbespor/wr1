@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnuva Yönetimi | WE ARE ONE ADMIN</title>
+    <meta name="theme-color" content="#392667">
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        .admin-badge {
+            font-size: 9.5px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 3px 9px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: var(--wao-cyan);
+            margin-left: 6px;
+        }
+
+        header.main-nav nav ul li a.active-admin-tab { color: var(--wao-white) !important; }
+        header.main-nav nav ul li a.active-admin-tab::after { transform: scaleX(1); }
+
+        .admin-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: clamp(32px, 5vw, 60px) clamp(14px, 4vw, 36px) clamp(56px, 7vw, 88px);
+            flex: 1;
+            animation: fadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--wao-border);
+            padding-bottom: 18px;
+        }
+
+        .page-header-row .section-title { margin-bottom: 0; }
+
+        .btn-new-tourney {
+            min-height: 46px;
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            padding: 12px 24px;
+            font-family: var(--font-display);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 28px rgba(116, 86, 241, 0.42);
+        }
+
+        .btn-new-tourney:hover {
+            transform: translateY(-2px);
+            border-color: var(--wao-cyan);
+            box-shadow: 0 14px 36px rgba(0, 240, 255, 0.32);
+        }
+
+        .status-filter-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px;
+            background: rgba(14, 10, 31, 0.85);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut-sm);
+            margin-bottom: 26px;
+        }
+
+        .status-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--wao-silver);
+            padding: 9px 18px;
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .status-tab:hover { color: var(--wao-white); }
+        .status-tab.active {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            border-color: rgba(0, 240, 255, 0.4);
+            color: var(--wao-white);
+        }
+
+        .tourney-admin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tourney-admin-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            padding: 24px 26px;
+            display: grid;
+            grid-template-columns: 96px minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .tourney-admin-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), transparent);
+        }
+
+        .tourney-admin-card.st-ongoing::before { background: linear-gradient(90deg, var(--wao-red), var(--wao-accent), transparent); }
+        .tourney-admin-card.st-completed::before { background: linear-gradient(90deg, #64748b, transparent); }
+
+        .tourney-admin-card:hover {
+            border-color: var(--wao-cyan);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+        }
+
+        .t-thumb {
+            width: 96px;
+            height: 96px;
+            clip-path: var(--hud-cut-sm);
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            background: var(--wao-bg-void);
+        }
+
+        .t-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .t-info { min-width: 0; }
+
+        .t-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .t-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-upcoming { background: rgba(116, 86, 241, 0.18); border: 1px solid var(--wao-border-royal); color: var(--wao-accent-bright); }
+        .badge-ongoing { background: rgba(255, 30, 86, 0.16); border: 1px solid rgba(255, 30, 86, 0.5); color: #ff6b8b; }
+        .badge-completed { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+        .badge-reg-open { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
+        .badge-reg-closed { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--wao-border); color: var(--wao-muted); }
+        .badge-game { background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.35); color: var(--wao-cyan); }
+        .badge-format { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+
+        .t-info h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.02rem, 2vw, 1.32rem);
+            color: var(--wao-white);
+            margin: 0 0 6px;
+            line-height: 1.3;
+        }
+
+        .t-desc { color: var(--wao-muted); font-size: 13px; margin: 0 0 12px; line-height: 1.55; }
+
+        .t-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12.5px;
+            color: var(--wao-silver);
+        }
+
+        .t-meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+        .t-meta-row i { color: var(--wao-cyan); }
+
+        .t-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .t-quick-links a {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .t-quick-links a:hover {
+            background: rgba(116, 86, 241, 0.2);
+            border-color: var(--wao-cyan);
+            color: var(--wao-white);
+        }
+
+        .t-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 230px;
+        }
+
+        .ctrl-select {
+            background: rgba(5, 3, 10, 0.92);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            padding: 10px 14px;
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .ctrl-select option { background: #0d0a1a; color: var(--wao-white); }
+        .ctrl-btn-row { display: flex; gap: 8px; }
+
+        .ctrl-btn {
+            flex: 1;
+            min-height: 40px;
+            padding: 9px 12px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: 1px solid var(--wao-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--wao-white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .ctrl-btn:hover:not(:disabled) { border-color: var(--wao-cyan); background: rgba(116, 86, 241, 0.22); }
+        .ctrl-btn.reg-on { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+        .ctrl-btn.reg-on:hover:not(:disabled) { background: #10b981; color: #05030a; }
+        .ctrl-btn.reg-off { background: rgba(255, 30, 86, 0.14); border-color: rgba(255, 30, 86, 0.45); color: #ff6b8b; }
+        .ctrl-btn.reg-off:hover:not(:disabled) { background: var(--wao-red); color: #fff; }
+
+        /* --- OLUŞTUR / DÜZENLE MODALI --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 1, 7, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: linear-gradient(180deg, #130e26 0%, #070510 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            width: 100%;
+            max-width: 640px;
+            max-height: min(90vh, 90dvh);
+            overflow-y: auto;
+            padding: 26px;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+
+        .modal-head h3 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            color: var(--wao-white);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover { background: rgba(255, 30, 86, 0.2); color: #ff6b8b; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            color: var(--wao-silver);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(5, 3, 10, 0.9);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control option { background: #0d0a1a; color: var(--wao-white); }
+        .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
+
+        .format-hint {
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: var(--wao-cyan);
+            line-height: 1.45;
+        }
+
+        .checkbox-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            cursor: pointer;
+        }
+
+        .checkbox-card input { width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+        .checkbox-card span { font-size: 13px; color: var(--wao-white); font-weight: 600; }
+
+        .modal-footer { display: flex; gap: 12px; margin-top: 22px; }
+
+        .btn-save-modal, .btn-cancel-modal {
+            min-height: 46px;
+            padding: 13px 20px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            font-family: var(--font-display);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-save-modal {
+            flex: 2;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+        }
+
+        .btn-cancel-modal {
+            flex: 1;
+            border: 1px solid var(--wao-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--wao-silver);
+        }
+
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--wao-bg-void);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 9999;
+            color: var(--wao-cyan);
+        }
+
+        #loadingScreen h2 { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--wao-white); }
+
+        @media (max-width: 920px) {
+            .tourney-admin-card { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px; }
+            .t-thumb { width: 76px; height: 76px; }
+            .t-controls { min-width: 0; width: 100%; padding-top: 14px; border-top: 1px solid var(--wao-border); }
+        }
+
+        @media (max-width: 768px) {
+            header.main-nav nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            header.main-nav nav::-webkit-scrollbar { display: none; }
+            header.main-nav nav ul { width: max-content; min-width: 100%; gap: 6px; }
+            header.main-nav nav ul li a.active-admin-tab { background: rgba(116, 86, 241, 0.25); }
+
+            .tourney-admin-card, .modal-content { clip-path: var(--hud-cut-sm); }
+            .btn-new-tourney { width: 100%; }
+            .status-filter-bar { width: 100%; }
+            .status-tab { flex: 1; text-align: center; padding: 9px 8px; font-size: 9.5px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-control, .ctrl-select { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <i class="fas fa-circle-notch fa-spin fa-3x"></i>
+        <h2>Güvenlik Kontrolü Yapılıyor...</h2>
+    </div>
+
+    <header class="main-nav" id="mainHeader">
+        <a href="index.html" class="logo">
+            <img src="img/wao-logo.png" alt="We Are One Logo" class="header-logo">
+            <div class="logo-text">WE ARE <span>ONE</span> <span class="admin-badge">ADMIN</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="turnuva-yonetim.html" class="active-admin-tab">TURNUVALAR</a></li>
+                <li><a href="onay.html">ONAY</a></li>
+                <li><a href="onayli.html">ONAYLI</a></li>
+                <li><a href="takvim.html">TAKVİM</a></li>
+                <li><a href="admin.html">FİKSTÜR</a></li>
+                <li><a href="mac-yonetim.html">DÜZENLE</a></li>
+                <li id="authAction"><a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <main class="admin-container">
+        <div class="page-header-row">
+            <h1 class="section-title">TURNUVA <span>YÖNETİMİ</span></h1>
+            <button class="btn-new-tourney" onclick="openCreateModal()" type="button">
+                <i class="fas fa-plus"></i> Yeni Turnuva Oluştur
+            </button>
+        </div>
+
+        <div class="status-filter-bar">
+            <button class="status-tab active" onclick="setFilter('all', this)" type="button">Tümü</button>
+            <button class="status-tab" onclick="setFilter('upcoming', this)" type="button">Yaklaşan / Kayıt</button>
+            <button class="status-tab" onclick="setFilter('ongoing', this)" type="button">Devam Ediyor</button>
+            <button class="status-tab" onclick="setFilter('completed', this)" type="button">Sonuçlandı</button>
+        </div>
+
+        <div class="tourney-admin-list" id="tourneyAdminList"></div>
+    </main>
+
+    <div class="modal-overlay" id="tourneyModal" onclick="if(event.target === this) closeTourneyModal()">
+        <div class="modal-content">
+            <div class="modal-head">
+                <h3 id="modalHeading">Yeni Turnuva Oluştur</h3>
+                <button class="modal-close" onclick="closeTourneyModal()" type="button">&times;</button>
+            </div>
+
+            <form id="tourneyForm">
+                <input type="hidden" id="editTourneyId" value="">
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="tName">Turnuva Adı *</label>
+                        <input type="text" id="tName" class="form-control" placeholder="Örn: WE ARE ONE — 2. VALORANT TURNUVASI" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="tBracketType">Fikstür Formatı *</label>
+                        <select id="tBracketType" class="form-control" onchange="updateFormatHint(this.value)">
+                            <option value="single_32">32 Takımlı Klasik Eleme (Son 32 &amp; 16 BO1 • Çeyrek/Yarı BO3 • Final BO5)</option>
+                            <option value="single_16">16 Takımlı Klasik Eleme (Son 16 BO1 • Çeyrek/Yarı BO3 • Final BO5)</option>
+                            <option value="single_64">64 Takımlı Dev Eleme (Son 64/32/16 BO1 • Çeyrek/Yarı BO3 • Final BO5)</option>
+                            <option value="group">Gruplu Sistem (A &amp; B Grubu BO1 • Yarı Final BO3 • Final BO5)</option>
+                        </select>
+                        <div class="format-hint" id="formatHintText"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tGame">Oyun</label>
+                        <select id="tGame" class="form-control" onchange="autoSuggestImage(this.value)">
+                            <option value="VALORANT">VALORANT</option>
+                            <option value="CS2">CS2</option>
+                            <option value="FIFA">FIFA / EA FC</option>
+                            <option value="LOL">League of Legends</option>
+                            <option value="DİĞER">Diğer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tStatus">Turnuva Durumu</label>
+                        <select id="tStatus" class="form-control" onchange="syncRegCheckboxWithStatus()">
+                            <option value="upcoming">Yaklaşan / Kayıt Aşaması</option>
+                            <option value="ongoing">Devam Ediyor (Canlı)</option>
+                            <option value="completed">Sonuçlandı (Arşiv)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tPrize">Ödül Havuzu</label>
+                        <input type="text" id="tPrize" class="form-control" placeholder="Örn: 25.000 TL veya Sürpriz Ödüller">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tStartDate">Başlangıç Tarihi</label>
+                        <input type="datetime-local" id="tStartDate" class="form-control">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="tImage">Kapak Görseli Yolu</label>
+                        <input type="text" id="tImage" class="form-control" value="img/minivalo.webp" placeholder="img/minivalo.webp">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="tDesc">Kısa Açıklama</label>
+                        <textarea id="tDesc" class="form-control" rows="3" placeholder="Turnuva formatı ve oyuncular için kısa bilgi..."></textarea>
+                    </div>
+
+                    <div class="form-group full" style="margin-bottom:0;">
+                        <label class="checkbox-card" for="tRegOpen">
+                            <input type="checkbox" id="tRegOpen" checked>
+                            <span>Başvuruları Otomatik Aç (Takımlar bu turnuvaya hemen başvurabilsin)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel-modal" onclick="closeTourneyModal()">İptal</button>
+                    <button type="submit" class="btn-save-modal" id="btnSaveTourney">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const FORMAT_META = {
+            group: {
+                badge: 'GRUPLU (A & B)',
+                hint: 'A & B Grupları (BO1) → Yarı Final (BO3) → Büyük Final (BO5). Bracket ve admin ekranı otomatik gruplu açılır.'
+            },
+            single_16: {
+                badge: '16 TAKIM • ELEME',
+                hint: 'Son 16 (BO1) → Çeyrek Final (BO3) → Yarı Final (BO3) → Büyük Final (BO5). Toplam 15 maçlık klasik ağaç.'
+            },
+            single_32: {
+                badge: '32 TAKIM • ELEME',
+                hint: 'Son 32 (BO1) → Son 16 (BO1) → Çeyrek Final (BO3) → Yarı Final (BO3) → Büyük Final (BO5). Toplam 31 maçlık klasik ağaç.'
+            },
+            single_64: {
+                badge: '64 TAKIM • DEV ELEME',
+                hint: 'Son 64 (BO1) → Son 32 (BO1) → Son 16 (BO1) → Çeyrek Final (BO3) → Yarı Final (BO3) → Büyük Final (BO5). Toplam 63 maçlık dev ağaç.'
+            }
+        };
+
+        let allTournaments = [];
+        let appCountsByTourney = {};
+        let activeFilter = 'all';
+
+        async function initPage() {
+            try {
+                const response = await fetch("components/footer.html");
+                if (response.ok) document.getElementById("footer-alani").innerHTML = await response.text();
+            } catch (e) {}
+
+            if (typeof checkUserStatus === "function") await checkUserStatus();
+            await checkAdminAccess();
+        }
+
+        async function checkAdminAccess() {
+            try {
+                if (!window.supabaseClient) throw new Error("Supabase bağlantısı yok.");
+                const { data: { user }, error: authError } = await window.supabaseClient.auth.getUser();
+                if (authError || !user) throw new Error("Giriş yapılmadı.");
+
+                const { data: profile, error: profileError } = await window.supabaseClient
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', user.id)
+                    .single();
+                if (profileError || profile.role !== 'admin') throw new Error("Yetkisiz erişim.");
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                await loadTournaments();
+            } catch (err) {
+                window.location.replace("index.html");
+            }
+        }
+
+        async function loadTournaments() {
+            const listEl = document.getElementById('tourneyAdminList');
+            listEl.innerHTML = '<div style="text-align:center; padding:40px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin" style="color:var(--wao-cyan); margin-right:8px;"></i> Turnuvalar yükleniyor...</div>';
+
+            try {
+                const [{ data: tourneys, error: tErr }, { data: apps }] = await Promise.all([
+                    window.supabaseClient.from('tournaments').select('*').order('created_at', { ascending: false }),
+                    window.supabaseClient.from('tournament_applications').select('tournament_id, status')
+                ]);
+
+                if (tErr) throw tErr;
+
+                allTournaments = tourneys || [];
+                appCountsByTourney = {};
+
+                (apps || []).forEach(a => {
+                    if (!a.tournament_id) return;
+                    if (!appCountsByTourney[a.tournament_id]) {
+                        appCountsByTourney[a.tournament_id] = { approved: 0, pending: 0 };
+                    }
+                    if (a.status === 'approved') appCountsByTourney[a.tournament_id].approved++;
+                    if (a.status === 'pending') appCountsByTourney[a.tournament_id].pending++;
+                });
+
+                renderTournaments();
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = '<div style="text-align:center; padding:40px; color:#ff6b8b;">Turnuvalar yüklenirken hata oluştu.</div>';
+            }
+        }
+
+        function setFilter(filterVal, btn) {
+            activeFilter = filterVal;
+            document.querySelectorAll('.status-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderTournaments();
+        }
+
+        function getStatusMeta(status) {
+            if (status === 'ongoing') return { text: 'Devam Ediyor', cls: 'badge-ongoing', icon: 'fa-tower-broadcast' };
+            if (status === 'completed') return { text: 'Sonuçlandı', cls: 'badge-completed', icon: 'fa-flag-checkered' };
+            return { text: 'Yaklaşan / Kayıt', cls: 'badge-upcoming', icon: 'fa-calendar-days' };
+        }
+
+        function updateFormatHint(val) {
+            const info = FORMAT_META[val] || FORMAT_META.group;
+            document.getElementById('formatHintText').innerText = info.hint;
+        }
+
+        function renderTournaments() {
+            const listEl = document.getElementById('tourneyAdminList');
+            const filtered = activeFilter === 'all'
+                ? allTournaments
+                : allTournaments.filter(t => t.status === activeFilter);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding:52px 24px; background:rgba(14,10,31,0.6); border:1px dashed var(--wao-border-royal); color:var(--wao-muted);">Bu kategoride henüz turnuva bulunmuyor.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(t => {
+                const st = getStatusMeta(t.status);
+                const fmt = FORMAT_META[t.bracket_type] || FORMAT_META.group;
+                const counts = appCountsByTourney[t.id] || { approved: 0, pending: 0 };
+                const isRegOpen = t.registration_open === true && t.status === 'upcoming';
+                const startDateText = t.start_date
+                    ? new Date(t.start_date).toLocaleString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : 'Tarih Belirtilmedi';
+
+                return `
+                    <div class="tourney-admin-card st-${t.status || 'upcoming'}">
+                        <div class="t-thumb">
+                            <img src="${t.image_url || 'img/minivalo.webp'}" onerror="this.src='img/minivalo.webp'" alt="${t.name}">
+                        </div>
+
+                        <div class="t-info">
+                            <div class="t-badges">
+                                <span class="t-badge ${st.cls}"><i class="fas ${st.icon}"></i> ${st.text}</span>
+                                <span class="t-badge badge-format"><i class="fas fa-sitemap"></i> ${fmt.badge}</span>
+                                <span class="t-badge badge-game">${t.game || 'VALORANT'}</span>
+                                <span class="t-badge ${isRegOpen ? 'badge-reg-open' : 'badge-reg-closed'}">
+                                    <i class="fas ${isRegOpen ? 'fa-door-open' : 'fa-lock'}"></i>
+                                    ${isRegOpen ? 'Başvurular Açık' : 'Başvurular Kapalı'}
+                                </span>
+                            </div>
+
+                            <h2>${t.name}</h2>
+                            <p class="t-desc">${t.description || 'Açıklama eklenmemiş.'}</p>
+
+                            <div class="t-meta-row">
+                                <span><i class="fas fa-gift"></i> ${t.prize_pool || 'Sürpriz Ödüller'}</span>
+                                <span><i class="fas fa-calendar"></i> ${startDateText}</span>
+                                <span><i class="fas fa-check-circle" style="color:#34d399;"></i> ${counts.approved} Onaylı</span>
+                                <span><i class="fas fa-hourglass-half" style="color:#fbbf24;"></i> ${counts.pending} Bekleyen</span>
+                            </div>
+
+                            <div class="t-quick-links">
+                                <a href="bracket.html?tournament=${t.id}"><i class="fas fa-sitemap"></i> Fikstür</a>
+                                <a href="leaderboard.html?tournament=${t.id}"><i class="fas fa-crown"></i> MVP Tablosu</a>
+                                <a href="onay.html?tournament=${t.id}"><i class="fas fa-user-check"></i> Onay Bekleyenler</a>
+                                <a href="onayli.html?tournament=${t.id}"><i class="fas fa-list-check"></i> Onaylılar</a>
+                            </div>
+                        </div>
+
+                        <div class="t-controls">
+                            <select class="ctrl-select" onchange="quickChangeStatus('${t.id}', this.value)" aria-label="Durum Değiştir">
+                                <option value="upcoming" ${t.status === 'upcoming' ? 'selected' : ''}>Yaklaşan / Kayıt</option>
+                                <option value="ongoing" ${t.status === 'ongoing' ? 'selected' : ''}>Devam Ediyor (Canlı)</option>
+                                <option value="completed" ${t.status === 'completed' ? 'selected' : ''}>Sonuçlandı (Arşiv)</option>
+                            </select>
+
+                            <div class="ctrl-btn-row">
+                                <button type="button" class="ctrl-btn ${isRegOpen ? 'reg-off' : 'reg-on'}"
+                                    onclick="toggleRegistration('${t.id}', ${!isRegOpen})"
+                                    ${t.status !== 'upcoming' ? 'disabled style="opacity:0.4; cursor:not-allowed;" title="Sadece Yaklaşan turnuvalarda başvuru açılabilir"' : ''}>
+                                    <i class="fas ${isRegOpen ? 'fa-lock' : 'fa-door-open'}"></i>
+                                    <span>${isRegOpen ? 'Kapat' : 'Aç'}</span>
+                                </button>
+                                <button type="button" class="ctrl-btn" onclick="openEditModal('${t.id}')">
+                                    <i class="fas fa-pen"></i>
+                                    <span>Düzenle</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function quickChangeStatus(tourneyId, newStatus) {
+            try {
+                const payload = { status: newStatus };
+                if (newStatus !== 'upcoming') payload.registration_open = false;
+
+                const { error } = await window.supabaseClient
+                    .from('tournaments')
+                    .update(payload)
+                    .eq('id', tourneyId);
+
+                if (error) throw error;
+                showNotification("Turnuva durumu güncellendi.", "success");
+                await loadTournaments();
+            } catch (err) {
+                showNotification("Durum güncellenemedi: " + err.message, "error");
+            }
+        }
+
+        async function toggleRegistration(tourneyId, openState) {
+            try {
+                const { error } = await window.supabaseClient
+                    .from('tournaments')
+                    .update({ registration_open: openState })
+                    .eq('id', tourneyId);
+
+                if (error) throw error;
+                showNotification(openState ? "Turnuva başvuruları açıldı!" : "Turnuva başvuruları kapatıldı.", "success");
+                await loadTournaments();
+            } catch (err) {
+                showNotification("Başvuru durumu değiştirilemedi: " + err.message, "error");
+            }
+        }
+
+        function autoSuggestImage(game) {
+            const imgInput = document.getElementById('tImage');
+            if (document.getElementById('editTourneyId').value) return;
+            if (game === 'FIFA') imgInput.value = 'img/minififa.webp';
+            else imgInput.value = 'img/minivalo.webp';
+        }
+
+        function syncRegCheckboxWithStatus() {
+            const status = document.getElementById('tStatus').value;
+            const regCheck = document.getElementById('tRegOpen');
+            if (status !== 'upcoming') {
+                regCheck.checked = false;
+                regCheck.disabled = true;
+            } else {
+                regCheck.disabled = false;
+            }
+        }
+
+        function openCreateModal() {
+            document.getElementById('modalHeading').innerText = 'Yeni Turnuva Oluştur';
+            document.getElementById('editTourneyId').value = '';
+            document.getElementById('tourneyForm').reset();
+            document.getElementById('tBracketType').value = 'single_32';
+            document.getElementById('tImage').value = 'img/minivalo.webp';
+            document.getElementById('tStatus').value = 'upcoming';
+            document.getElementById('tRegOpen').checked = true;
+            document.getElementById('tRegOpen').disabled = false;
+            updateFormatHint('single_32');
+            document.getElementById('tourneyModal').classList.add('active');
+        }
+
+        function openEditModal(tourneyId) {
+            const t = allTournaments.find(item => item.id === tourneyId);
+            if (!t) return;
+
+            document.getElementById('modalHeading').innerText = 'Turnuvayı Düzenle';
+            document.getElementById('editTourneyId').value = t.id;
+            document.getElementById('tName').value = t.name || '';
+            document.getElementById('tBracketType').value = t.bracket_type || 'group';
+            document.getElementById('tGame').value = t.game || 'VALORANT';
+            document.getElementById('tStatus').value = t.status || 'upcoming';
+            document.getElementById('tPrize').value = t.prize_pool || '';
+            document.getElementById('tImage').value = t.image_url || 'img/minivalo.webp';
+            document.getElementById('tDesc').value = t.description || '';
+            document.getElementById('tRegOpen').checked = t.registration_open === true;
+
+            if (t.start_date) {
+                const d = new Date(t.start_date);
+                const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+                document.getElementById('tStartDate').value = localIso;
+            } else {
+                document.getElementById('tStartDate').value = '';
+            }
+
+            updateFormatHint(document.getElementById('tBracketType').value);
+            syncRegCheckboxWithStatus();
+            document.getElementById('tourneyModal').classList.add('active');
+        }
+
+        function closeTourneyModal() {
+            document.getElementById('tourneyModal').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeTourneyModal();
+        });
+
+        document.getElementById('tourneyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSaveTourney');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...';
+
+            const id = document.getElementById('editTourneyId').value;
+            const status = document.getElementById('tStatus').value;
+            const startVal = document.getElementById('tStartDate').value;
+
+            const payload = {
+                name: document.getElementById('tName').value.trim(),
+                bracket_type: document.getElementById('tBracketType').value,
+                game: document.getElementById('tGame').value,
+                status: status,
+                prize_pool: document.getElementById('tPrize').value.trim() || 'Sürpriz Ödüller',
+                image_url: document.getElementById('tImage').value.trim() || 'img/minivalo.webp',
+                description: document.getElementById('tDesc').value.trim() || 'Takımını kur, stratejini belirle ve şampiyonluk sahnesinde yerini al.',
+                start_date: startVal ? new Date(startVal).toISOString() : null,
+                registration_open: status === 'upcoming' ? document.getElementById('tRegOpen').checked : false
+            };
+
+            try {
+                if (id) {
+                    const { error } = await window.supabaseClient.from('tournaments').update(payload).eq('id', id);
+                    if (error) throw error;
+                    showNotification("Turnuva başarıyla güncellendi!", "success");
+                } else {
+                    const { error } = await window.supabaseClient.from('tournaments').insert([payload]);
+                    if (error) throw error;
+                    showNotification("Yeni turnuva oluşturuldu!", "success");
+                }
+
+                closeTourneyModal();
+                await loadTournaments();
+            } catch (err) {
+                showNotification("Kayıt hatası: " + err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Kaydet';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

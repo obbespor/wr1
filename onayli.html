@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onaylı Takımlar | WE ARE ONE ADMIN</title>
+    <meta name="theme-color" content="#392667">
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        /* =========================================================
+           ONAYLI.HTML — ÇOKLU TURNUVA & SNAPSHOT ONAYLI LİSTESİ
+           ========================================================= */
+
+        .admin-badge {
+            font-size: 10px;
+            font-family: var(--font-body);
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(116, 86, 241, 0.22);
+            border: 1px solid var(--wao-border-hover);
+            color: var(--wao-accent-bright);
+            margin-left: 6px;
+        }
+
+        header.main-nav nav ul li a.active-admin-tab { color: var(--wao-white) !important; }
+        header.main-nav nav ul li a.active-admin-tab::after { transform: scaleX(1); }
+
+        .admin-container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(36px, 5vw, 64px) clamp(16px, 4vw, 36px) clamp(56px, 7vw, 88px);
+            flex: 1;
+            animation: fadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-with-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--wao-border);
+            padding-bottom: 18px;
+        }
+
+        .header-with-btn .section-title { margin-bottom: 0; }
+
+        .btn-excel {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #34d399;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .btn-excel:hover {
+            background: #10b981;
+            border-color: #10b981;
+            color: #05040a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+        }
+
+        /* --- FİLTRE BARI --- */
+        .filter-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--wao-border-royal);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 26px;
+        }
+
+        .filter-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .filter-label {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--wao-muted);
+            white-space: nowrap;
+        }
+
+        .tourney-filter-select {
+            background: rgba(5, 4, 10, 0.88);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+            min-width: 240px;
+            transition: var(--transition-smooth);
+        }
+
+        .tourney-filter-select option { background: #0d0a1a; color: var(--wao-white); }
+        .tourney-filter-select:focus { border-color: var(--wao-accent-bright); box-shadow: 0 0 0 3px rgba(116, 86, 241, 0.2); }
+
+        .toolbar-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .count-badge {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .quick-switch-link {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .quick-switch-link:hover {
+            background: rgba(116, 86, 241, 0.2);
+            border-color: var(--wao-border-hover);
+            color: var(--wao-white);
+        }
+
+        /* --- ONAYLI LİSTE --- */
+        .approved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .approved-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, rgba(18, 15, 33, 0.9) 0%, rgba(10, 8, 18, 0.96) 100%);
+            border: 1px solid var(--wao-border);
+            padding: 16px 22px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .approved-item:hover {
+            border-color: var(--wao-border-hover);
+            background: rgba(57, 38, 103, 0.22);
+            transform: translateX(6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .approved-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(116, 86, 241, 0.16);
+            border: 1px solid var(--wao-border-royal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--wao-accent-bright);
+            flex-shrink: 0;
+        }
+
+        .approved-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .approved-name {
+            font-family: var(--font-display);
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--wao-white);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .approved-tag {
+            font-family: var(--font-body);
+            font-size: 11px;
+            color: var(--wao-silver);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--wao-border);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .approved-sub {
+            font-size: 12px;
+            color: var(--wao-muted);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .group-pill {
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .group-pill.grp-a { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+        .group-pill.grp-b { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4); color: #fda4af; }
+
+        .empty-notice {
+            text-align: center;
+            padding: 52px 24px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--wao-border-royal);
+            border-radius: var(--radius-lg);
+            color: var(--wao-muted);
+            font-size: 14.5px;
+        }
+
+        /* --- TAKIM DETAY MODALI --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 2, 7, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px;
+        }
+
+        .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+
+        .modal-content {
+            background: linear-gradient(180deg, #130f24 0%, #090712 100%);
+            border: 1px solid var(--wao-border-royal);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 620px;
+            max-height: min(88vh, 88dvh);
+            overflow-y: auto;
+            padding: 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 24px 56px 24px 26px;
+            border-bottom: 1px solid var(--wao-border);
+            background: rgba(57, 38, 103, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+        }
+
+        .modal-header img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            background: var(--wao-bg-void);
+            border-radius: 14px;
+            border: 1px solid var(--wao-border-royal);
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .modal-title-area h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+            font-weight: 800;
+            color: var(--wao-white);
+            margin: 0 0 6px;
+        }
+
+        .modal-title-area .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .modal-title-area .modal-tag {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .modal-tourney-label {
+            font-size: 12px;
+            color: var(--wao-silver);
+            font-weight: 600;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--wao-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--wao-silver);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 100;
+        }
+
+        .close-modal:hover { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+
+        .modal-body { padding: 24px 26px 28px; }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--wao-border);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+
+        .info-card h4 {
+            font-family: var(--font-display);
+            color: var(--wao-accent-bright);
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            margin: 0 0 14px;
+            border-bottom: 1px solid var(--wao-border);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .info-row { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13.5px; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { color: var(--wao-muted); width: 115px; font-weight: 700; flex-shrink: 0; }
+        .info-data { color: var(--wao-white); font-weight: 600; word-break: break-word; }
+
+        .group-assign-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .group-assign-select {
+            flex: 1;
+            min-width: 160px;
+            background: rgba(5, 4, 10, 0.88);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .group-assign-select option { background: #0d0a1a; color: var(--wao-white); }
+
+        .btn-save-group {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            color: var(--wao-white);
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .player-list-mini { list-style: none; margin: 0; padding: 0; }
+        .player-list-mini li {
+            font-size: 13.5px;
+            color: var(--wao-silver);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .player-list-mini li:last-child { border-bottom: none; }
+
+        .btn-delete-team {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.42);
+            color: #fca5a5;
+            padding: 14px 20px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        .btn-delete-team:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+            box-shadow: 0 10px 26px rgba(220, 38, 38, 0.38);
+        }
+
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--wao-bg-void);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 9999;
+            color: var(--wao-accent-bright);
+        }
+
+        #loadingScreen h2 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--wao-white);
+        }
+
+        @media (max-width: 768px) {
+            header.main-nav nav {
+                overflow-x: auto;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            header.main-nav nav::-webkit-scrollbar { display: none; }
+            header.main-nav nav ul { width: max-content; min-width: 100%; gap: 6px; }
+            header.main-nav nav ul li a.active-admin-tab { background: rgba(116, 86, 241, 0.22); }
+
+            .btn-excel { width: 100%; }
+            .filter-toolbar { flex-direction: column; align-items: stretch; }
+            .filter-left { flex-direction: column; align-items: stretch; }
+            .tourney-filter-select { width: 100%; min-width: 0; }
+            .toolbar-links { justify-content: space-between; }
+            .approved-item { padding: 14px 16px; gap: 12px; }
+            .approved-name { font-size: 14px; }
+            .modal-header { padding: 20px 48px 18px 18px; }
+            .modal-body { padding: 18px; }
+            .info-row { flex-direction: column; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <i class="fas fa-circle-notch fa-spin fa-3x"></i>
+        <h2>Güvenlik Kontrolü Yapılıyor...</h2>
+    </div>
+
+    <header class="main-nav" id="mainHeader">
+        <a href="index.html" class="logo">
+            <img src="img/wao-logo.png" alt="We Are One Logo" class="header-logo">
+            <div class="logo-text">WE ARE <span>ONE</span> <span class="admin-badge">ADMIN</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="turnuva-yonetim.html">TURNUVALAR</a></li>
+                <li><a href="onay.html">ONAY</a></li>
+                <li><a href="onayli.html" class="active-admin-tab">ONAYLI</a></li>
+                <li><a href="takvim.html">TAKVİM</a></li>
+                <li><a href="admin.html">FİKSTÜR</a></li>
+                <li><a href="mac-yonetim.html">DÜZENLE</a></li>
+                <li id="authAction"><a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <main class="admin-container" id="takimlarSection">
+        <div class="header-with-btn">
+            <h1 class="section-title">ONAYLI <span>TAKIM LİSTESİ</span></h1>
+            <button class="btn-excel" onclick="excelAktar()" type="button">
+                <i class="fas fa-file-excel"></i> Excel'e Aktar
+            </button>
+        </div>
+
+        <div class="filter-toolbar">
+            <div class="filter-left">
+                <span class="filter-label"><i class="fas fa-trophy" style="color:var(--wao-accent-bright); margin-right:5px;"></i> Turnuva Filtresi</span>
+                <select id="tournamentFilter" class="tourney-filter-select" onchange="onTournamentFilterChange(this.value)">
+                    <option value="all">Tüm Turnuvalar</option>
+                </select>
+            </div>
+            <div class="toolbar-links">
+                <span class="count-badge" id="approvedCountBadge">0 Onaylı</span>
+                <a id="linkOnay" href="onay.html" class="quick-switch-link"><i class="fas fa-hourglass-half"></i> Onay Bekleyen</a>
+                <a id="linkReddet" href="reddet.html" class="quick-switch-link"><i class="fas fa-ban"></i> Reddedilenler</a>
+            </div>
+        </div>
+
+        <div class="approved-list" id="approvedTeamsList"></div>
+    </main>
+
+    <div class="modal-overlay" id="teamModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <img id="modalLogo" src="img/unknown.webp" alt="Team Logo">
+                <div class="modal-title-area">
+                    <h2 id="modalTeamName">TAKIM ADI</h2>
+                    <div class="tag-row">
+                        <span class="modal-tag" id="modalTeamTag">TAG</span>
+                        <span class="modal-tourney-label" id="modalTourneyName"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="info-card">
+                    <h4><span><i class="fas fa-user-shield"></i> İLETİŞİM (KAPTAN BİLGİLERİ)</span></h4>
+                    <div class="info-row"><div class="info-label">Kaptan Adı:</div><div class="info-data" id="modalCaptainName">-</div></div>
+                    <div class="info-row"><div class="info-label">Telefon:</div><div class="info-data" id="modalCaptainPhone">-</div></div>
+                    <div class="info-row"><div class="info-label">E-Posta:</div><div class="info-data" id="modalCaptainEmail">-</div></div>
+                </div>
+
+                <div class="info-card">
+                    <h4><span><i class="fas fa-layer-group"></i> GRUP ATAMASI (FİKSTÜR İÇİN)</span></h4>
+                    <div class="group-assign-row">
+                        <select id="modalGroupSelect" class="group-assign-select">
+                            <option value="">Grup Atanmamış</option>
+                            <option value="A">A GRUBU</option>
+                            <option value="B">B GRUBU</option>
+                        </select>
+                        <button type="button" class="btn-save-group" id="modalSaveGroupBtn">Grubu Kaydet</button>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>
+                        <span><i class="fas fa-users"></i> TAKIM KADROSU</span>
+                        <span id="modalSnapshotBadge" style="font-size:10px; color:#38bdf8;"></span>
+                    </h4>
+                    <ul class="player-list-mini" id="modalRosterList"></ul>
+                </div>
+
+                <button class="btn-delete-team" id="modalDeleteBtn" type="button">
+                    <i class="fas fa-ban"></i> ONAYI İPTAL ET (REDDET)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        let allTournaments = [];
+        let selectedTournamentId = 'all';
+        let globalApprovedTeams = [];
+        let contactsMap = {};
+
+        async function initAdminPage() {
+            try {
+                const response = await fetch("components/footer.html");
+                if (response.ok) document.getElementById("footer-alani").innerHTML = await response.text();
+            } catch (e) {}
+
+            if (typeof checkUserStatus === "function") await checkUserStatus();
+            await checkAdminAccess();
+        }
+
+        async function checkAdminAccess() {
+            try {
+                if (!window.supabaseClient) throw new Error("Supabase bağlantısı yok.");
+                const { data: { user }, error: authError } = await window.supabaseClient.auth.getUser();
+                if (authError || !user) throw new Error("Giriş yapılmadı.");
+
+                const { data: profile, error: profileError } = await window.supabaseClient
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', user.id)
+                    .single();
+                if (profileError || profile.role !== 'admin') throw new Error("Yetkisiz erişim.");
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                await Promise.all([loadTournamentFilter(), loadContactsMap()]);
+                await loadApprovedTeams();
+            } catch (err) {
+                window.location.replace("index.html");
+            }
+        }
+
+        async function loadContactsMap() {
+            try {
+                const { data } = await window.supabaseClient.from('user_contacts').select('user_id, phone, email');
+                contactsMap = {};
+                (data || []).forEach(c => contactsMap[c.user_id] = c);
+            } catch (e) {}
+        }
+
+        async function loadTournamentFilter() {
+            const select = document.getElementById('tournamentFilter');
+            try {
+                const { data: tourneys } = await window.supabaseClient
+                    .from('tournaments')
+                    .select('id, name, status')
+                    .order('created_at', { ascending: false });
+
+                allTournaments = tourneys || [];
+                let html = '<option value="all">Tüm Turnuvalar</option>';
+                allTournaments.forEach(t => {
+                    const st = t.status === 'ongoing' ? 'Canlı' : (t.status === 'completed' ? 'Bitti' : 'Aktif');
+                    html += `<option value="${t.id}">${t.name} (${st})</option>`;
+                });
+                select.innerHTML = html;
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const reqId = urlParams.get('tournament');
+                if (reqId && allTournaments.some(t => t.id === reqId)) {
+                    selectedTournamentId = reqId;
+                    select.value = reqId;
+                }
+                syncQuickLinks();
+            } catch (err) {
+                console.error("Turnuva filtresi yüklenemedi:", err);
+            }
+        }
+
+        function syncQuickLinks() {
+            const q = selectedTournamentId !== 'all' ? `?tournament=${encodeURIComponent(selectedTournamentId)}` : '';
+            document.getElementById('linkOnay').href = `onay.html${q}`;
+            document.getElementById('linkReddet').href = `reddet.html${q}`;
+        }
+
+        async function onTournamentFilterChange(val) {
+            selectedTournamentId = val;
+            const newUrl = val === 'all' ? window.location.pathname : `${window.location.pathname}?tournament=${encodeURIComponent(val)}`;
+            window.history.replaceState({}, '', newUrl);
+            syncQuickLinks();
+            await loadApprovedTeams();
+        }
+
+        async function fetchApprovedApplications() {
+            let query = window.supabaseClient
+                .from('tournament_applications')
+                .select(`
+                    id, status, group_name, created_at, tournament_id, team_id, team_snapshot, roster_snapshot,
+                    tournaments ( id, name ),
+                    teams (
+                        id, name, tag, logo_url, captain_id,
+                        team_members (
+                            id, user_id, role, status,
+                            profiles ( username, ign )
+                        )
+                    )
+                `)
+                .eq('status', 'approved')
+                .order('created_at', { ascending: false });
+
+            if (selectedTournamentId !== 'all') {
+                query = query.eq('tournament_id', selectedTournamentId);
+            }
+
+            const { data: apps, error } = await query;
+            if (error || !apps) return [];
+
+            return apps.map(app => {
+                const liveTeam = Array.isArray(app.teams) ? app.teams[0] : app.teams;
+                const snapTeam = app.team_snapshot || null;
+                const tourney = Array.isArray(app.tournaments) ? app.tournaments[0] : app.tournaments;
+
+                const captainId = snapTeam?.captain_id || liveTeam?.captain_id || null;
+                const teamName = snapTeam?.name || liveTeam?.name || 'İsimsiz Takım';
+                const teamTag = snapTeam?.tag || liveTeam?.tag || 'TAG';
+                const logoUrl = snapTeam?.logo_url || liveTeam?.logo_url || 'img/unknown.webp';
+
+                let members = [];
+                let isSnapshot = false;
+
+                if (Array.isArray(app.roster_snapshot) && app.roster_snapshot.length > 0) {
+                    isSnapshot = true;
+                    members = app.roster_snapshot.map(m => {
+                        const c = contactsMap[m.user_id] || {};
+                        const isCap = m.role === 'captain' || m.user_id === captainId;
+                        return {
+                            user_id: m.user_id,
+                            role: isCap ? 'captain' : (m.role || 'member'),
+                            status: isCap ? 'accepted' : (m.status || 'accepted'),
+                            username: m.username || 'Bilinmiyor',
+                            ign: m.ign || '',
+                            phone: c.phone || 'Belirtilmemiş',
+                            email: c.email || 'Belirtilmemiş'
+                        };
+                    });
+                } else if (liveTeam?.team_members) {
+                    members = liveTeam.team_members.map(tm => {
+                        const c = contactsMap[tm.user_id] || {};
+                        const isCap = tm.user_id === captainId;
+                        return {
+                            user_id: tm.user_id,
+                            role: isCap ? 'captain' : (tm.role || 'member'),
+                            status: isCap ? 'accepted' : tm.status,
+                            username: tm.profiles?.username || 'Bilinmiyor',
+                            ign: tm.profiles?.ign || '',
+                            phone: c.phone || 'Belirtilmemiş',
+                            email: c.email || 'Belirtilmemiş'
+                        };
+                    });
+                }
+
+                members.sort((a, b) => (a.role === 'captain' ? -1 : b.role === 'captain' ? 1 : 0));
+
+                return {
+                    id: app.id,
+                    tournament_id: app.tournament_id,
+                    tournament_name: tourney?.name || 'Turnuva Belirtilmemiş',
+                    group_name: app.group_name || '',
+                    team_id: app.team_id,
+                    team_name: teamName,
+                    team_tag: teamTag,
+                    logo_url: logoUrl,
+                    captain_id: captainId,
+                    isSnapshot: isSnapshot,
+                    members: members
+                };
+            });
+        }
+
+        async function loadApprovedTeams() {
+            const list = document.getElementById('approvedTeamsList');
+            list.innerHTML = '<div class="empty-notice"><i class="fas fa-circle-notch fa-spin"></i> Onaylı takımlar yükleniyor...</div>';
+
+            const teams = await fetchApprovedApplications();
+            globalApprovedTeams = teams;
+            document.getElementById('approvedCountBadge').innerText = `${teams.length} Onaylı`;
+            list.innerHTML = '';
+
+            if (teams.length === 0) {
+                list.innerHTML = '<div class="empty-notice">Seçili filtrede onaylanmış takım bulunmuyor.</div>';
+                return;
+            }
+
+            teams.forEach((team, index) => {
+                const grpBadge = team.group_name === 'A'
+                    ? '<span class="group-pill grp-a">A GRUBU</span>'
+                    : (team.group_name === 'B' ? '<span class="group-pill grp-b">B GRUBU</span>' : '');
+
+                list.innerHTML += `
+                    <div class="approved-item" onclick="openTeamModalById('${team.id}')">
+                        <div class="approved-number">${index + 1}</div>
+                        <div class="approved-main">
+                            <div class="approved-name">
+                                <span>${team.team_name.toUpperCase()}</span>
+                                <span class="approved-tag">[${team.team_tag}]</span>
+                                ${grpBadge}
+                            </div>
+                            <div class="approved-sub">
+                                <span><i class="fas fa-trophy" style="color:var(--wao-accent-bright);"></i> ${team.tournament_name}</span>
+                                <span><i class="fas fa-users"></i> ${team.members.length} Oyuncu</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--wao-accent-bright);"></i>
+                    </div>`;
+            });
+        }
+
+        function openTeamModalById(appId) {
+            const team = globalApprovedTeams.find(t => t.id === appId);
+            if (!team) return;
+
+            document.getElementById('modalLogo').src = team.logo_url || 'img/unknown.webp';
+            document.getElementById('modalTeamName').innerText = team.team_name;
+            document.getElementById('modalTeamTag').innerText = `[${team.team_tag}]`;
+            document.getElementById('modalTourneyName').innerText = team.tournament_name;
+
+            const captData = team.members.find(m => m.user_id === team.captain_id) || team.members[0];
+            const capContact = team.captain_id ? (contactsMap[team.captain_id] || {}) : {};
+
+            document.getElementById('modalCaptainName').innerText = captData ? captData.username : 'Bilinmiyor';
+            document.getElementById('modalCaptainPhone').innerText = capContact.phone || captData?.phone || 'Belirtilmemiş';
+            document.getElementById('modalCaptainEmail').innerText = capContact.email || captData?.email || 'Belirtilmemiş';
+
+            document.getElementById('modalSnapshotBadge').innerHTML = team.isSnapshot
+                ? '<i class="fas fa-camera"></i> Dondurulmuş Kadro'
+                : 'Canlı Kadro';
+
+            const groupSel = document.getElementById('modalGroupSelect');
+            groupSel.value = team.group_name ? team.group_name.toUpperCase() : '';
+            document.getElementById('modalSaveGroupBtn').onclick = () => saveTeamGroup(team.id, groupSel.value);
+
+            const rl = document.getElementById('modalRosterList');
+            rl.innerHTML = '';
+            team.members.forEach(m => {
+                let roleText = 'Üye';
+                let color = 'var(--wao-silver)';
+                if (m.role === 'captain') { roleText = 'Kaptan'; color = '#fbbf24'; }
+                else if (m.role === 'sub') { roleText = 'Yedek'; color = 'var(--wao-muted)'; }
+                const ignText = m.ign ? `<span style="color:var(--wao-muted); font-size:12px;">(${m.ign})</span>` : '';
+                rl.innerHTML += `
+                    <li>
+                        <span style="color:${color}; font-weight:700; width:72px; display:inline-block;">${roleText}:</span>
+                        <span style="color:var(--wao-white); font-weight:600; flex:1;">${m.username} ${ignText}</span>
+                    </li>`;
+            });
+
+            document.getElementById('modalDeleteBtn').onclick = () => onayiIptalEt(team.id, team.team_name, team.captain_id, team.tournament_name);
+            document.getElementById('teamModal').classList.add('active');
+        }
+
+        async function saveTeamGroup(appId, groupVal) {
+            try {
+                const { error } = await window.supabaseClient
+                    .from('tournament_applications')
+                    .update({ group_name: groupVal || null })
+                    .eq('id', appId);
+                if (error) throw error;
+                showNotification(groupVal ? `Takım ${groupVal} Grubu'na atandı!` : "Grup ataması kaldırıldı.", "success");
+                closeModal();
+                await loadApprovedTeams();
+            } catch (err) {
+                showNotification("Grup kaydedilemedi: " + err.message, "error");
+            }
+        }
+
+        async function onayiIptalEt(appId, teamName, captainId, tourneyName) {
+            const reason = prompt(`DİKKAT: "${teamName}" takımının "${tourneyName}" turnuvasındaki ONAYINI İPTAL ETMEK üzeresiniz. Oyunculara iletilecek sebebi yazın:`);
+            if (reason === null) return;
+            if (reason.trim() === "") return showNotification("Sebep boş bırakılamaz.", "error");
+
+            try {
+                const { error: teamError } = await window.supabaseClient
+                    .from('tournament_applications')
+                    .update({ status: 'rejected' })
+                    .eq('id', appId);
+
+                if (teamError) throw teamError;
+
+                if (captainId) {
+                    await window.supabaseClient.from('bildirimler').insert([{
+                        kullanici_id: captainId,
+                        baslik: "Turnuva Kaydınız İptal Edildi!",
+                        mesaj: `[${tourneyName}] Takımınızın onayı kaldırılmıştır. Sebep: ${reason.trim()}`,
+                        tip: 'red'
+                    }]);
+                }
+
+                showNotification(`${teamName} takımının onayı kaldırıldı.`, "success");
+                closeModal();
+                await loadApprovedTeams();
+            } catch (err) {
+                console.error("İptal Hatası:", err);
+                showNotification("İşlem sırasında hata oluştu.", "error");
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('teamModal').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        async function excelAktar() {
+            if (!globalApprovedTeams || globalApprovedTeams.length === 0) {
+                showNotification("Dışa aktarılacak takım bulunamadı.", "error");
+                return;
+            }
+
+            showNotification("Excel dosyası hazırlanıyor...", "info");
+
+            const excelData = globalApprovedTeams.map((team, index) => {
+                const captData = team.members.find(m => m.user_id === team.captain_id) || team.members[0];
+                const capContact = team.captain_id ? (contactsMap[team.captain_id] || {}) : {};
+
+                const kadroListesi = team.members
+                    .map(m => m.ign ? `${m.username} (${m.ign})` : m.username)
+                    .join(", ");
+
+                return {
+                    "No": index + 1,
+                    "Turnuva": team.tournament_name,
+                    "Grup": team.group_name || "-",
+                    "Takım Adı": team.team_name.toUpperCase(),
+                    "Kısaltma (TAG)": team.team_tag,
+                    "Kaptan": captData ? captData.username : "Bilinmiyor",
+                    "Kaptan Telefon": capContact.phone || captData?.phone || "Belirtilmemiş",
+                    "Turnuva Kadrosu (Snapshot)": kadroListesi
+                };
+            });
+
+            try {
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(excelData);
+                ws['!cols'] = [
+                    { wch: 5 },
+                    { wch: 30 },
+                    { wch: 8 },
+                    { wch: 24 },
+                    { wch: 14 },
+                    { wch: 18 },
+                    { wch: 16 },
+                    { wch: 55 }
+                ];
+
+                const selectedT = allTournaments.find(t => t.id === selectedTournamentId);
+                const slug = selectedT
+                    ? selectedT.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
+                    : 'tum_turnuvalar';
+
+                XLSX.utils.book_append_sheet(wb, ws, "Onaylı Takımlar");
+                XLSX.writeFile(wb, `weareone_${slug}_onayli.xlsx`);
+                showNotification("Excel dosyası başarıyla indirildi.", "success");
+            } catch (error) {
+                console.error("Excel aktarım hatası:", error);
+                showNotification("Excel dosyası oluşturulurken bir hata meydana geldi.", "error");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initAdminPage);
+    </script>
+</body>
+</html>
