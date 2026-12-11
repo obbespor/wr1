@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9VH0LHNCS3"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9VH0LHNCS3');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takımlar | WE ARE ONE</title>
+
+    <meta name="description" content="WE ARE ONE topluluk takımları, güncel kadrolar ve turnuva başarıları.">
+    <meta name="keywords" content="we are one takımlar, valorant takımları, e-spor kadroları">
+    <meta name="author" content="WE ARE ONE">
+    <meta name="theme-color" content="#392667">
+
+    <link rel="icon" type="image/png" href="img/wao-logo.png">
+    <link rel="apple-touch-icon" href="img/wao-logo.png">
+
+    <link rel="preconnect" href="https://zvhtznxretxgofnbcbko.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <style>
+        .teams-page {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: clamp(36px, 5vw, 60px) clamp(16px, 4vw, 36px) clamp(64px, 8vw, 96px);
+            flex: 1;
+        }
+
+        .teams-head {
+            margin-bottom: 26px;
+        }
+
+        .teams-kicker {
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            color: var(--wao-cyan);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .teams-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.4vw, 3.1rem);
+            font-weight: 900;
+            color: var(--wao-white);
+            margin: 0;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--wao-muted);
+            font-size: 13.5px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 18px 13px 44px;
+            background: rgba(12, 9, 26, 0.85);
+            border: 1px solid var(--wao-border-royal);
+            border-radius: 10px;
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-box input::placeholder { color: var(--wao-muted); }
+
+        .search-box input:focus {
+            border-color: var(--wao-cyan);
+            box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.14);
+            background: rgba(16, 12, 34, 0.96);
+        }
+
+        .teams-count-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--wao-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: start;
+        }
+
+        .team-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(18, 13, 38, 0.92) 0%, rgba(8, 6, 18, 0.98) 100%);
+            border: 1px solid rgba(116, 86, 241, 0.28);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+        }
+
+        .team-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(116, 86, 241, 0.18);
+        }
+
+        .team-card.is-champ {
+            border-color: rgba(251, 191, 36, 0.36);
+        }
+
+        .team-card.is-champ:hover {
+            border-color: rgba(251, 191, 36, 0.65);
+        }
+
+        .card-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 22px;
+            min-height: 112px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 44%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.36;
+            filter: saturate(1.15);
+            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .team-card:hover .card-backdrop {
+            transform: scale(1.06);
+            opacity: 0.48;
+        }
+
+        .card-left {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .team-logo-frame {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: rgba(7, 5, 16, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+        }
+
+        .team-logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .team-title-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .team-name {
+            font-family: var(--font-display);
+            font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+            font-weight: 800;
+            color: var(--wao-white);
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .team-tag {
+            font-family: var(--font-display);
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--wao-cyan);
+            letter-spacing: 0.5px;
+        }
+
+        .team-sub {
+            font-size: 13px;
+            color: var(--wao-muted);
+            font-weight: 500;
+        }
+
+        .card-right {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .award-pills {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .award-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .pill-gold {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            color: #fde68a;
+        }
+
+        .pill-silver {
+            background: rgba(226, 232, 240, 0.12);
+            border: 1px solid rgba(226, 232, 240, 0.36);
+            color: #f1f5f9;
+        }
+
+        .pill-bronze {
+            background: rgba(251, 146, 60, 0.14);
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #fdba74;
+        }
+
+        .pill-tourney {
+            background: rgba(116, 86, 241, 0.18);
+            border: 1px solid rgba(157, 134, 255, 0.4);
+            color: var(--wao-accent-bright);
+        }
+
+        .view-team-cta {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .team-card:hover .view-team-cta {
+            color: var(--wao-white);
+            transform: translateX(3px);
+        }
+
+        .roster-toggle {
+            width: 100%;
+            background: rgba(5, 3, 10, 0.58);
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: var(--wao-muted);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .roster-toggle:hover {
+            background: rgba(116, 86, 241, 0.12);
+            color: var(--wao-white);
+        }
+
+        .roster-toggle-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .roster-count-dot {
+            min-width: 22px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: rgba(116, 86, 241, 0.24);
+            border: 1px solid rgba(157, 134, 255, 0.4);
+            color: var(--wao-white);
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .roster-chevron {
+            font-size: 11px;
+            transition: transform 0.25s ease;
+        }
+
+        .team-card.drawer-open .roster-chevron {
+            transform: rotate(180deg);
+            color: var(--wao-cyan);
+        }
+
+        .roster-drawer {
+            display: none;
+            padding: 14px 22px 18px;
+            background: rgba(5, 3, 10, 0.78);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .team-card.drawer-open .roster-drawer {
+            display: block;
+            animation: drawerFade 0.22s ease;
+        }
+
+        @keyframes drawerFade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .drawer-roster-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .drawer-player {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            background: rgba(18, 13, 38, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        .drawer-player img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            flex-shrink: 0;
+        }
+
+        .dp-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .dp-ign {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--wao-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dp-user {
+            display: block;
+            font-size: 11px;
+            color: var(--wao-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cap-icon {
+            color: #fbbf24;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 56px 20px;
+            background: rgba(14, 10, 31, 0.65);
+            border: 1px dashed var(--wao-border-royal);
+            border-radius: 14px;
+            color: var(--wao-muted);
+            font-size: 14px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 1, 7, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 660px;
+            max-height: min(90vh, 90dvh);
+            overflow-y: auto;
+            background: linear-gradient(180deg, #140f28 0%, #070510 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+            position: relative;
+        }
+
+        .modal-banner {
+            position: relative;
+            padding: 26px 56px 22px 26px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+            background: rgba(57, 38, 103, 0.24);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            overflow: hidden;
+        }
+
+        .modal-banner-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.16;
+            filter: blur(8px);
+            pointer-events: none;
+        }
+
+        .modal-banner-logo {
+            position: relative;
+            z-index: 2;
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 2px solid var(--wao-cyan);
+            background: var(--wao-bg-void);
+            flex-shrink: 0;
+        }
+
+        .modal-banner-info {
+            position: relative;
+            z-index: 2;
+            min-width: 0;
+        }
+
+        .modal-banner-info h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+            font-weight: 900;
+            color: var(--wao-white);
+            margin: 0 0 6px;
+        }
+
+        .modal-banner-sub {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--wao-silver);
+        }
+
+        .modal-tag-pill {
+            padding: 3px 10px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover { background: rgba(255, 30, 86, 0.22); color: #ff6b8b; }
+
+        .modal-body {
+            padding: 24px 26px 28px;
+        }
+
+        .modal-section-title {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--wao-cyan);
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .achievements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .ach-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            background: rgba(5, 3, 10, 0.6);
+            border: 1px solid var(--wao-border);
+            border-radius: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .ach-row:hover {
+            border-color: var(--wao-cyan);
+            background: rgba(57, 38, 103, 0.26);
+        }
+
+        .ach-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .ach-name {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--wao-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ach-game {
+            font-size: 11.5px;
+            color: var(--wao-muted);
+        }
+
+        .modal-roster-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 980px) {
+            .teams-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 680px) {
+            .search-row { flex-direction: column; align-items: stretch; gap: 10px; }
+            .search-box input { font-size: 16px; }
+            .teams-count-label { text-align: right; }
+
+            .card-hero {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+                gap: 14px;
+            }
+
+            .card-backdrop { width: 100%; opacity: 0.22; }
+
+            .card-right {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .award-pills { justify-content: flex-start; }
+            .roster-toggle { padding: 12px 16px; }
+            .roster-drawer { padding: 12px 16px 16px; }
+            .drawer-roster-grid, .modal-roster-grid { grid-template-columns: 1fr; }
+            .modal-card { clip-path: var(--hud-cut-sm); }
+            .modal-banner { padding: 20px 48px 18px 18px; }
+            .modal-body { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-alani"></div>
+
+    <main class="teams-page">
+        <div class="teams-head">
+            <span class="teams-kicker">TOPLULUK</span>
+            <h1 class="teams-title">Takımlar</h1>
+        </div>
+
+        <div class="search-row">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="teamSearchInput" placeholder="Takım, etiket, oyun veya oyuncu ara..." oninput="renderTeams()">
+            </div>
+            <span class="teams-count-label" id="teamsCountLabel">Yükleniyor...</span>
+        </div>
+
+        <section class="teams-grid" id="teamsGrid">
+            <div class="empty-state">
+                <i class="fas fa-circle-notch fa-spin" style="color:var(--wao-cyan); margin-right:8px;"></i>
+                Takımlar yükleniyor...
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="teamProfileModal" onclick="if(event.target === this) closeTeamModal()">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeTeamModal()" aria-label="Kapat">&times;</button>
+            <div id="teamModalContent"></div>
+        </div>
+    </div>
+
+    <div id="footer-alani"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/bildirimler.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+<script>
+        const TEAMS_CACHE_KEY = 'wao_teams_dir_v2';
+        let allTeamsData = [];
+        const openDrawers = new Set();
+
+        const DEFAULT_TEAM_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
+            '<defs>' +
+            '<radialGradient id="bg" cx="50%" cy="35%" r="70%">' +
+            '<stop offset="0%" stop-color="#271952"/>' +
+            '<stop offset="100%" stop-color="#090614"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#00f0ff"/>' +
+            '<stop offset="55%" stop-color="#7456f1"/>' +
+            '<stop offset="100%" stop-color="#392667"/>' +
+            '</linearGradient>' +
+            '</defs>' +
+            '<rect width="128" height="128" fill="url(#bg)"/>' +
+            '<path d="M12 24V12h12M116 24V12h-12M12 104v12h12M116 104v12h-12" fill="none" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M64 22 L98 35 L98 63 C98 85 83.5 101.5 64 108 C44.5 101.5 30 85 30 63 L30 35 Z" fill="#130c29" stroke="url(#shield)" stroke-width="3.5"/>' +
+            '<path d="M53 53 C53 45 58 42 64.5 42 C71 42 75 46 75 51.5 C75 56.5 71 59 67.5 61 C65 62.5 64 64 64 67.5 L64 69" fill="none" stroke="#f8f9fc" stroke-width="5" stroke-linecap="round"/>' +
+            '<circle cx="64" cy="79" r="3.5" fill="#00f0ff"/>' +
+            '</svg>'
+        );
+
+        const DEFAULT_PLAYER_AVATAR = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+            '<defs>' +
+            '<radialGradient id="pbg" cx="50%" cy="30%" r="75%">' +
+            '<stop offset="0%" stop-color="#2b1b59"/>' +
+            '<stop offset="100%" stop-color="#0a0716"/>' +
+            '</radialGradient>' +
+            '</defs>' +
+            '<rect width="96" height="96" fill="url(#pbg)"/>' +
+            '<circle cx="48" cy="36" r="15" fill="#cbd0e0" fill-opacity="0.88" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.5"/>' +
+            '<path d="M20 84 C20 65 32 56 48 56 C64 56 76 65 76 84" fill="#cbd0e0" fill-opacity="0.88"/>' +
+            '</svg>'
+        );
+
+        window.applyDefaultLogo = function(img) {
+            img.onerror = null;
+            img.src = DEFAULT_TEAM_LOGO;
+        };
+
+        window.applyDefaultAvatar = function(img) {
+            img.onerror = null;
+            img.src = DEFAULT_PLAYER_AVATAR;
+        };
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            if (!url || typeof url !== 'string') return fallback;
+            const trimmed = url.trim();
+            if (!trimmed || /["'<>]/.test(trimmed) || /unknown\.webp$/i.test(trimmed)) return fallback;
+            if (/^https:\/\//i.test(trimmed) || /^img\//i.test(trimmed)) return escapeHtml(trimmed);
+            return fallback;
+        }
+
+        function buildAwardPillsHtml(t) {
+            const pills = [];
+            if (t.first_count > 0) pills.push(`<span class="award-pill pill-gold">1.lik × ${t.first_count}</span>`);
+            if (t.second_count > 0) pills.push(`<span class="award-pill pill-silver">2.lik × ${t.second_count}</span>`);
+            if (t.third_count > 0) pills.push(`<span class="award-pill pill-bronze">3.lik × ${t.third_count}</span>`);
+            if (pills.length === 0 && t.tournaments_count > 0) {
+                pills.push(`<span class="award-pill pill-tourney">${t.tournaments_count} Turnuva</span>`);
+            }
+            return pills.join('');
+        }
+
+        function renderTeams() {
+            const grid = document.getElementById('teamsGrid');
+            const countLabel = document.getElementById('teamsCountLabel');
+            const q = (document.getElementById('teamSearchInput').value || '').trim().toLowerCase();
+
+            const filtered = allTeamsData.filter(t => {
+                if (!q) return true;
+                const nameMatch = (t.name || '').toLowerCase().includes(q);
+                const tagMatch = (t.tag || '').toLowerCase().includes(q);
+                const gameMatch = (t.game || '').toLowerCase().includes(q);
+                const rosterMatch = (t.roster || []).some(p =>
+                    (p.username || '').toLowerCase().includes(q) || (p.ign || '').toLowerCase().includes(q)
+                );
+                return nameMatch || tagMatch || gameMatch || rosterMatch;
+            });
+
+            countLabel.textContent = `${filtered.length} takım`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">${q ? `"${escapeHtml(q)}" aramasına uygun takım bulunamadı.` : 'Henüz kayıtlı takım bulunmuyor.'}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(t => {
+                const logo = safeImgUrl(t.logo_url, DEFAULT_TEAM_LOGO);
+                const safeName = escapeHtml(t.name);
+                const safeTag = escapeHtml(t.tag);
+                const safeGame = escapeHtml(t.game || 'Valorant');
+                const safeId = escapeHtml(t.id);
+                const playerCount = Number(t.player_count) || 0;
+                const isOpen = openDrawers.has(t.id);
+                const isChamp = (Number(t.first_count) || 0) > 0;
+
+                const rosterHtml = (t.roster || []).map(p => {
+                    const display = p.ign || p.username || 'Oyuncu';
+                    const sub = p.ign ? `@${p.username}` : '';
+                    const av = safeImgUrl(p.avatar_url, DEFAULT_PLAYER_AVATAR);
+
+                    return `
+                        <div class="drawer-player">
+                            <img src="${av}" loading="lazy" decoding="async" onerror="applyDefaultAvatar(this)" alt="">
+                            <div class="dp-info">
+                                <span class="dp-ign" title="${escapeHtml(display)}">${escapeHtml(display)}</span>
+                                ${sub ? `<span class="dp-user">${escapeHtml(sub)}</span>` : ''}
+                            </div>
+                            ${p.is_captain ? '<i class="fas fa-crown cap-icon" title="Takım Kaptanı"></i>' : ''}
+                        </div>`;
+                }).join('');
+
+                return `
+                    <article class="team-card ${isChamp ? 'is-champ' : ''} ${isOpen ? 'drawer-open' : ''}" data-card-id="${safeId}">
+                        <div class="card-hero" onclick="openTeamModal('${safeId}')">
+                            <div class="card-backdrop" style="background-image: url('${logo}');"></div>
+
+                            <div class="card-left">
+                                <div class="team-logo-frame">
+                                    <img src="${logo}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="${safeName}">
+                                </div>
+                                <div class="team-meta">
+                                    <div class="team-title-line">
+                                        <span class="team-name">${safeName}</span>
+                                        <span class="team-tag">[${safeTag}]</span>
+                                    </div>
+                                    <div class="team-sub">${safeGame} • ${playerCount} oyuncu</div>
+                                </div>
+                            </div>
+
+                            <div class="card-right">
+                                <div class="award-pills">${buildAwardPillsHtml(t)}</div>
+                                <button type="button" class="view-team-cta" onclick="event.stopPropagation(); openTeamModal('${safeId}')">
+                                    <span>TAKIMI GÖR</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="roster-toggle" onclick="toggleDrawer('${safeId}')">
+                            <span class="roster-toggle-left">
+                                <span>KADRO</span>
+                                <span class="roster-count-dot">${playerCount}</span>
+                            </span>
+                            <i class="fas fa-chevron-down roster-chevron"></i>
+                        </button>
+
+                        <div class="roster-drawer">
+                            <div class="drawer-roster-grid">
+                                ${rosterHtml || '<span style="color:var(--wao-muted); font-size:12.5px;">Kadro bilgisi yok.</span>'}
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        function toggleDrawer(teamId) {
+            const card = document.querySelector(`.team-card[data-card-id="${CSS.escape(teamId)}"]`);
+            if (openDrawers.has(teamId)) {
+                openDrawers.delete(teamId);
+                if (card) card.classList.remove('drawer-open');
+            } else {
+                openDrawers.add(teamId);
+                if (card) card.classList.add('drawer-open');
+            }
+        }
+
+        function openTeamModal(teamId) {
+            const t = allTeamsData.find(item => item.id === teamId);
+            if (!t) return;
+
+            const logo = safeImgUrl(t.logo_url, DEFAULT_TEAM_LOGO);
+            const safeName = escapeHtml(t.name);
+            const safeTag = escapeHtml(t.tag);
+            const safeGame = escapeHtml(t.game || 'Valorant');
+            const achievements = Array.isArray(t.achievements) ? t.achievements : [];
+            const roster = Array.isArray(t.roster) ? t.roster : [];
+
+            const achHtml = achievements.length > 0
+                ? achievements.map(a => {
+                    let badge = '<span class="award-pill pill-tourney">KATILDI</span>';
+                    if (a.placement === 1) badge = '<span class="award-pill pill-gold">1.LİK</span>';
+                    else if (a.placement === 2) badge = '<span class="award-pill pill-silver">2.LİK</span>';
+                    else if (a.placement === 3) badge = '<span class="award-pill pill-bronze">3.LİK</span>';
+
+                    return `
+                        <a href="bracket.html?tournament=${encodeURIComponent(a.tournament_id)}" class="ach-row">
+                            <div class="ach-left">
+                                ${badge}
+                                <div style="min-width:0;">
+                                    <div class="ach-name">${escapeHtml(a.tournament_name)}</div>
+                                    <div class="ach-game">${escapeHtml(a.game || 'Valorant')}</div>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right" style="color:var(--wao-cyan); font-size:12px;"></i>
+                        </a>`;
+                }).join('')
+                : '<div style="color:var(--wao-muted); font-size:13px; padding:12px 14px; background:rgba(5,3,10,0.5); border:1px solid var(--wao-border); border-radius:10px;">Henüz tamamlanmış bir turnuva kaydı bulunmuyor.</div>';
+
+            const rosterHtml = roster.map(p => {
+                const display = p.ign || p.username || 'Oyuncu';
+                const sub = p.ign ? `@${p.username}` : '';
+                const av = safeImgUrl(p.avatar_url, DEFAULT_PLAYER_AVATAR);
+
+                return `
+                    <div class="drawer-player">
+                        <img src="${av}" decoding="async" onerror="applyDefaultAvatar(this)" alt="">
+                        <div class="dp-info">
+                            <span class="dp-ign">${escapeHtml(display)}</span>
+                            ${sub ? `<span class="dp-user">${escapeHtml(sub)}</span>` : ''}
+                        </div>
+                        ${p.is_captain ? '<i class="fas fa-crown cap-icon" title="Takım Kaptanı"></i>' : ''}
+                    </div>`;
+            }).join('');
+
+            document.getElementById('teamModalContent').innerHTML = `
+                <div class="modal-banner">
+                    <div class="modal-banner-bg" style="background-image: url('${logo}');"></div>
+                    <img src="${logo}" class="modal-banner-logo" onerror="applyDefaultLogo(this)" alt="${safeName}">
+                    <div class="modal-banner-info">
+                        <h2>${safeName}</h2>
+                        <div class="modal-banner-sub">
+                            <span class="modal-tag-pill">[${safeTag}]</span>
+                            <span>${safeGame} • ${Number(t.player_count) || 0} Oyuncu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <h3 class="modal-section-title"><i class="fas fa-trophy"></i> Turnuva Başarıları</h3>
+                    <div class="achievements-list">${achHtml}</div>
+
+                    <h3 class="modal-section-title"><i class="fas fa-users"></i> Güncel Kadro</h3>
+                    <div class="modal-roster-grid">${rosterHtml}</div>
+                </div>`;
+
+            document.getElementById('teamProfileModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTeamModal() {
+            document.getElementById('teamProfileModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('teamProfileModal').classList.contains('open')) {
+                closeTeamModal();
+            }
+        });
+
+        async function loadTeamsDirectory() {
+            const cachedRaw = localStorage.getItem(TEAMS_CACHE_KEY);
+            let renderedFromCache = false;
+
+            if (cachedRaw) {
+                try {
+                    allTeamsData = JSON.parse(cachedRaw);
+                    renderTeams();
+                    renderedFromCache = true;
+                } catch (e) {}
+            }
+
+            try {
+                const { data, error } = await window.supabaseClient.rpc('get_public_teams_directory');
+                if (error) throw error;
+
+                const list = Array.isArray(data) ? data : [];
+                const freshRaw = JSON.stringify(list);
+
+                if (!renderedFromCache || freshRaw !== cachedRaw) {
+                    allTeamsData = list;
+                    try { localStorage.setItem(TEAMS_CACHE_KEY, freshRaw); } catch (e) {}
+                    renderTeams();
+                }
+            } catch (err) {
+                console.error("Takımlar dizini yüklenemedi:", err);
+                if (!renderedFromCache) {
+                    document.getElementById('teamsCountLabel').textContent = '0 takım';
+                    document.getElementById('teamsGrid').innerHTML =
+                        '<div class="empty-state" style="color:#ff6b8b;">Takımlar yüklenirken bir hata oluştu. Lütfen sayfayı yenileyin.</div>';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadTeamsDirectory);
+    </script>
+</body>
+</html>

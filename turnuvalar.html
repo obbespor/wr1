@@ -1258,13 +1258,13 @@
                     const acs = Number(p.avg_acs) || 0;
                     const kd = p.kd_ratio ?? '0.00';
                     const barPct = Math.min(100, Math.max(12, Math.round((acs / maxAcs) * 100)));
-                    const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(ign)}&background=120d26&color=fff&size=80&bold=true`;
+                    const avatarSrc = window.getSafePlayerAvatar(p.avatar_url);
 
                     return `
                         <div class="mini-lb-row">
                             <div class="mini-lb-top">
                                 <span class="mini-rank">#${idx + 1}</span>
-                                <img src="${p.avatar_url || fallbackAvatar}" class="mini-avatar" onerror="this.src='${fallbackAvatar}'" alt="${ign}">
+                                <img src="${avatarSrc}" class="mini-avatar" onerror="applyDefaultAvatar(this)" alt="${ign}">
                                 <div class="mini-player-info">
                                     <span class="mini-ign" title="${ign}">${ign}</span>
                                     <span class="mini-kd">K/D: <strong style="color:var(--wao-white);">${kd}</strong></span>
@@ -1281,7 +1281,6 @@
                 container.innerHTML = '<div style="text-align:center; padding:28px 10px; color:var(--wao-muted); font-size:13px;">Sıralama şu an yüklenemedi.</div>';
             }
         }
-
         async function loadUserTeamCard() {
             const card = document.getElementById('userTeamBentoCard');
             try {
@@ -1346,9 +1345,7 @@
                         <span class="pill-badge pill-open">${isCaptain ? 'KAPTAN' : 'ÜYE'}</span>
                     </div>
                     <div class="my-team-banner">
-                        <img src="${myTeam.logo_url || 'img/unknown.webp'}" onerror="this.src='img/unknown.webp'" alt="${myTeam.name}">
-                        <div style="min-width:0;">
-                            <h3 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${myTeam.name}</h3>
+<img src="${window.getSafeTeamLogo(myTeam.logo_url)}" onerror="applyDefaultLogo(this)" alt="${myTeam.name}">                            <h3 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${myTeam.name}</h3>
                             <span>[${myTeam.tag}]</span>
                         </div>
                     </div>

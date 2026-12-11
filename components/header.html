@@ -1,57 +1,110 @@
 <header class="main-nav" id="mainHeader">
-    <a href="index.html" class="logo">
-        <!-- PDF'teki siyah zemin için hazırlanan beyaz/gümüş WAO logosunu img/wao-logo.png olarak koyabilirsin -->
-        <img src="img/wao-logo.png" alt="We Are One Logo" class="header-logo">
-        <div class="logo-text">WE ARE <span>ONE</span></div>
+    <a href="index.html" class="logo" aria-label="WE ARE ONE Ana Sayfa">
+        <img src="img/wao-logo.png" alt="WE ARE ONE" class="header-logo">
+        <div class="logo-text logo-desktop">WE ARE <span>ONE</span></div>
+        <div class="logo-text logo-mobile">WR<span>1</span></div>
     </a>
 
-    <nav>
+    <nav class="desktop-nav" aria-label="Ana Menü">
         <ul>
-            <li><a href="index.html">ANA SAYFA</a></li>
-            <li><a href="turnuvalar.html">TURNUVALAR</a></li>
-            <li><a href="canli.html">CANLI</a></li>
+            <li><a href="index.html" data-page="index.html">ANA SAYFA</a></li>
 
-            <li class="nav-bell desktop-only">
-                <a href="#" onclick="toggleNotifPanel('desktopPanel', event)" aria-label="Bildirimler">
-                    <i class="fas fa-bell"></i>
-                    <span class="notif-badge" id="badge-desktop">0</span>
+            <li class="nav-dropdown-item" id="tourneyDropdownItem">
+                <a href="turnuvalar.html" class="nav-dropdown-trigger" data-page="turnuvalar.html" data-group="turnuva">
+                    <span>TURNUVALAR</span>
+                    <i class="fas fa-chevron-down dropdown-caret"></i>
                 </a>
-                <div class="notif-panel" id="desktopPanel" onclick="event.stopPropagation()">
-                    <div class="notif-header">
-                        <h4>Bildirimler</h4>
-                        <button class="clear-btn" onclick="clearNotifications(event)">Tümünü Temizle</button>
+                <div class="nav-dropdown-bridge">
+                    <div class="nav-dropdown-menu" role="menu">
+                        <a href="canli.html" class="dd-link dd-live" data-page="canli.html" role="menuitem">
+                            <span class="dd-icon live"><i class="fas fa-broadcast-tower"></i></span>
+                            <span class="dd-text">
+                                <strong>Canlı Yayın</strong>
+                                <small>Maç yayınları ve stüdyo</small>
+                            </span>
+                            <span class="dd-live-dot"></span>
+                        </a>
+                        <a href="leaderboard.html" class="dd-link" data-page="leaderboard.html" role="menuitem">
+                            <span class="dd-icon gold"><i class="fas fa-crown"></i></span>
+                            <span class="dd-text">
+                                <strong>Liderlik Tablosu</strong>
+                                <small>İlk 15 ve turnuva MVP</small>
+                            </span>
+                        </a>
+                        <a href="bracket.html" class="dd-link" data-page="bracket.html" role="menuitem">
+                            <span class="dd-icon cyan"><i class="fas fa-sitemap"></i></span>
+                            <span class="dd-text">
+                                <strong>Fikstür</strong>
+                                <small>Eşleşmeler ve skorbord</small>
+                            </span>
+                        </a>
                     </div>
-                    <div class="notif-body" id="notif-list-desktop"></div>
                 </div>
             </li>
 
-            <li id="authAction" style="opacity: 0; transition: opacity 0.2s;">
-                <a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a>
-            </li>
+            <li><a href="takimlar.html" data-page="takimlar.html">TAKIMLAR</a></li>
+            <li><a href="duyuru.html" data-page="duyuru.html">DUYURU</a></li>
         </ul>
     </nav>
+
+    <div class="header-right-actions">
+        <div class="nav-bell-slot" id="navBellSlot"></div>
+        <div id="authAction" class="auth-action-slot">
+            <a href="kayit.html" class="nav-btn auth-entry-btn">
+                <span class="auth-label-desktop">GİRİŞ / KAYIT</span>
+                <span class="auth-label-mobile">GİRİŞ YAP</span>
+            </a>
+        </div>
+    </div>
 </header>
 
-<div id="global-announcement" class="global-announcement" style="display: none;">
-    <div class="announcement-content">
-        <i class="fas fa-bolt"></i>
-        <p><strong>WE ARE ONE DUYURU:</strong> Yeni sezon turnuvaları ve canlı yayın takvimi için resmi sosyal medya hesaplarımızı takip edin.</p>
-    </div>
-    <button class="close-announcement" onclick="closeAnnouncement()" aria-label="Duyuruyu kapat">
-        <i class="fas fa-times"></i>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobil Alt Menü">
+    <a href="index.html" class="mb-item" data-page="index.html">
+        <i class="fas fa-house"></i>
+        <span>Ana Sayfa</span>
+    </a>
+    <a href="turnuvalar.html" class="mb-item" data-page="turnuvalar.html">
+        <i class="fas fa-trophy"></i>
+        <span>Turnuvalar</span>
+    </a>
+    <a href="takimlar.html" class="mb-item" data-page="takimlar.html">
+        <i class="fas fa-shield-halved"></i>
+        <span>Takımlar</span>
+    </a>
+    <a href="duyuru.html" class="mb-item" data-page="duyuru.html">
+        <i class="fas fa-bullhorn"></i>
+        <span>Duyurular</span>
+    </a>
+    <button type="button" class="mb-item mb-menu-btn" id="mobileMenuTrigger" data-group="mobile-more" onclick="toggleMobileSheet()">
+        <i class="fas fa-bars"></i>
+        <span>Menü</span>
     </button>
-</div>
+</nav>
 
-<div class="floating-bell mobile-only" onclick="toggleNotifPanel('mobilePanel', event)" aria-label="Bildirimler">
-    <i class="fas fa-bell"></i>
-    <span class="notif-badge" id="badge-mobile">0</span>
-    <div class="notif-panel mobile-panel" id="mobilePanel" onclick="event.stopPropagation()">
-        <div class="notif-header">
-            <h4>Bildirimler</h4>
-            <button class="clear-btn" onclick="clearNotifications(event)">Tümünü Temizle</button>
-        </div>
-        <div class="notif-body" id="notif-list-mobile"></div>
+<div class="mobile-sheet-backdrop" id="mobileSheetBackdrop" onclick="closeMobileSheet()"></div>
+<div class="mobile-sheet" id="mobileSheet" role="dialog" aria-modal="true" aria-label="Ek Sayfalar">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+        <span class="sheet-title">ARENA MENÜSÜ</span>
+        <button type="button" class="sheet-close-btn" onclick="closeMobileSheet()" aria-label="Kapat">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="sheet-grid">
+        <a href="canli.html" class="sheet-tile tile-live" data-page="canli.html">
+            <span class="sheet-tile-icon"><i class="fas fa-broadcast-tower"></i></span>
+            <strong>Canlı</strong>
+            <small>Yayın Stüdyosu</small>
+        </a>
+        <a href="leaderboard.html" class="sheet-tile tile-gold" data-page="leaderboard.html">
+            <span class="sheet-tile-icon"><i class="fas fa-crown"></i></span>
+            <strong>Liderlik</strong>
+            <small>Top 15 &amp; MVP</small>
+        </a>
+        <a href="bracket.html" class="sheet-tile tile-cyan" data-page="bracket.html">
+            <span class="sheet-tile-icon"><i class="fas fa-sitemap"></i></span>
+            <strong>Fikstür</strong>
+            <small>Maç Ağacı</small>
+        </a>
     </div>
 </div>
-
-<div id="toast-container"></div>

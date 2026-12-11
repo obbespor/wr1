@@ -7,13 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liderlik Tablosu | WE ARE ONE</title>
 
-    <meta name="description" content="We Are One turnuva özelinde MVP sıralaması ve tüm zamanların ilk 15 genel liderlik tablosu.">
-    <meta name="keywords" content="we are one liderlik tablosu, wao mvp, valorant acs sıralaması, e-spor leaderboard">
+    <meta name="description" content="WE ARE ONE turnuva özelinde MVP sıralaması ve tüm zamanların ilk 15 genel liderlik tablosu.">
+    <meta name="keywords" content="we are one liderlik tablosu, mvp sıralaması, valorant acs, e-spor leaderboard">
     <meta name="author" content="WE ARE ONE">
     <meta name="theme-color" content="#392667">
 
     <link rel="icon" type="image/png" href="img/wao-logo.png">
     <link rel="apple-touch-icon" href="img/wao-logo.png">
+
+    <link rel="preconnect" href="https://zvhtznxretxgofnbcbko.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="css/global.css">
@@ -21,14 +26,10 @@
     <link rel="stylesheet" href="css/footer.css">
 
     <style>
-        /* =========================================================
-           LEADERBOARD.HTML — FPS HUD İLK 15 MVP & GENEL SIRALAMA
-           ========================================================= */
-
         .page-header {
             text-align: center;
-            padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 48px) clamp(34px, 5vw, 48px);
-            background: radial-gradient(ellipse 75% 65% at 50% 0%, rgba(116, 86, 241, 0.32) 0%, transparent 72%);
+            padding: clamp(44px, 6.5vw, 76px) clamp(20px, 5vw, 48px) clamp(32px, 5vw, 46px);
+            background: radial-gradient(ellipse 75% 65% at 50% 0%, rgba(116, 86, 241, 0.3) 0%, transparent 72%);
             border-bottom: 1px solid rgba(0, 240, 255, 0.2);
             position: relative;
         }
@@ -52,7 +53,7 @@
 
         .page-title {
             font-family: var(--font-display);
-            font-size: clamp(1.85rem, 4.2vw, 3.2rem);
+            font-size: clamp(1.85rem, 4.2vw, 3.1rem);
             font-weight: 900;
             text-transform: uppercase;
             margin: 0 0 10px;
@@ -71,19 +72,18 @@
         .page-subtitle {
             color: var(--wao-muted);
             font-size: clamp(0.92rem, 1.3vw, 1.04rem);
-            max-width: 640px;
+            max-width: 620px;
             margin: 0 auto;
             line-height: 1.65;
         }
 
-        /* --- ÇİFT HUD FİLTRE BARI --- */
         .filters-row {
             display: flex;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             gap: 14px;
-            margin-top: 28px;
+            margin-top: 26px;
         }
 
         .filter-container {
@@ -146,19 +146,18 @@
             width: 100%;
             max-width: 1180px;
             margin: 0 auto;
-            padding: clamp(36px, 5vw, 56px) clamp(16px, 5vw, 40px) clamp(56px, 7vw, 88px);
-            min-height: 60vh;
+            padding: clamp(34px, 5vw, 52px) clamp(16px, 5vw, 40px) clamp(56px, 7vw, 88px);
+            min-height: 55vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* --- İLK 3 HUD PODYUMU --- */
         .podium-wrapper {
             display: flex;
             justify-content: center;
             align-items: flex-end;
             gap: 24px;
-            margin: 20px 0 56px;
+            margin: 16px 0 52px;
         }
 
         .podium-card {
@@ -210,7 +209,6 @@
         }
         .podium-3::before { background: linear-gradient(90deg, #fb923c, #b45309); }
 
-        /* Kart İçi HUD Rütbe Rozeti (clip-path tarafından kırpılmaz) */
         .rank-hud-pill {
             display: inline-flex;
             align-items: center;
@@ -259,7 +257,7 @@
 
         .player-ign {
             font-family: var(--font-display);
-            font-size: 17.5px;
+            font-size: 17px;
             font-weight: 800;
             color: var(--wao-white);
             margin-bottom: 4px;
@@ -299,7 +297,6 @@
             letter-spacing: 1.5px;
         }
 
-        /* --- SIRALAMA TABLOSU (4 - 15) --- */
         .table-wrapper {
             width: 100%;
             background: linear-gradient(180deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
@@ -400,27 +397,6 @@
 
         .good-stat { color: var(--wao-silver); font-weight: 700; }
 
-        #loadingScreen {
-            position: fixed;
-            inset: 0;
-            background: var(--wao-bg-void);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 16px;
-            z-index: 9999;
-            color: var(--wao-cyan);
-        }
-
-        #loadingScreen h2 {
-            font-family: var(--font-display);
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--wao-white);
-        }
-
         @media (max-width: 900px) {
             .filters-row {
                 flex-direction: column;
@@ -436,7 +412,7 @@
                 width: 100%;
             }
 
-            .sort-select { width: 100%; text-align: center; }
+            .sort-select { width: 100%; text-align: center; font-size: 16px; }
 
             .podium-wrapper {
                 align-items: center;
@@ -490,37 +466,32 @@
 </head>
 <body>
 
-    <div id="loadingScreen">
-        <i class="fas fa-trophy fa-spin fa-3x"></i>
-        <h2>İstatistikler Hesaplanıyor...</h2>
-    </div>
-
     <div id="header-alani"></div>
 
     <div class="page-header">
         <div class="page-eyebrow">
             <i class="fas fa-ranking-star"></i>
-            <span>WE ARE ONE TOP 15 RANKING</span>
+            <span>İSTATİSTİK SIRALAMASI</span>
         </div>
         <h1 class="page-title">WE ARE ONE <span>LİDERLİK TABLOSU</span></h1>
-        <p class="page-subtitle">Tüm turnuvaların genel ilk 15 lideri veya seçili turnuvanın en etkili MVP oyuncuları.</p>
+        <p class="page-subtitle">Tüm turnuvaların genel ilk 15 sıralaması veya seçili turnuvanın MVP liderleri.</p>
 
         <div class="filters-row">
             <div class="filter-container">
                 <span class="filter-label"><i class="fas fa-trophy" style="color:var(--wao-cyan); margin-right:5px;"></i>Turnuva</span>
                 <select id="tournamentSelect" class="sort-select" onchange="handleTournamentFilterChange()">
-                    <option value="all">🏆 Tüm Turnuvalar (Genel)</option>
+                    <option value="all">Tüm Turnuvalar (Genel)</option>
                 </select>
             </div>
 
             <div class="filter-container">
                 <span class="filter-label"><i class="fas fa-filter" style="color:var(--wao-cyan); margin-right:5px;"></i>Ölçüt</span>
                 <select id="sortSelect" class="sort-select" onchange="fetchLeaderboard()">
-                    <option value="avg_acs">🔥 Ortalama ACS (Çatışma Skoru)</option>
-                    <option value="total_assists">🤝 Toplam Asist (Destek)</option>
-                    <option value="kd_ratio">🎯 K/D Oranı (Kill/Death)</option>
-                    <option value="total_kills">💀 Toplam Kill</option>
-                    <option value="agents">🥷 Popüler Ajanlar (Turnuva Metası)</option>
+                    <option value="avg_acs">Ortalama ACS</option>
+                    <option value="total_assists">Toplam Asist</option>
+                    <option value="kd_ratio">K/D Oranı</option>
+                    <option value="total_kills">Toplam Kill</option>
+                    <option value="agents">Popüler Ajanlar</option>
                 </select>
             </div>
         </div>
@@ -551,7 +522,23 @@
     <script src="js/app.js"></script>
 
     <script>
+        const LB_CACHE_PREFIX = 'wao_lb_v4_';
+        const LB_TOURNEYS_CACHE = 'wao_lb_tourneys_v4';
+
         let allTournaments = [];
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeAvatarUrl(url) {
+            return escapeHtml(window.getSafePlayerAvatar(url));
+        }
 
         function getMetricLabel(sortBy) {
             if (sortBy === 'avg_acs') return 'ORT. ACS';
@@ -561,8 +548,8 @@
             return 'SKOR';
         }
 
-        function updateScopeIndicator() {
-            const tourneyId = document.getElementById('tournamentSelect').value;
+        function updateScopeIndicator(explicitTourneyId = null) {
+            const tourneyId = explicitTourneyId || document.getElementById('tournamentSelect').value;
             const indicator = document.getElementById('scopeIndicatorText');
             if (tourneyId === 'all') {
                 indicator.innerText = 'TÜM ZAMANLARIN İLK 15 SIRALAMASI';
@@ -579,12 +566,31 @@
                 : `${window.location.pathname}?tournament=${encodeURIComponent(tourneyId)}`;
             window.history.replaceState({}, '', newUrl);
 
-            updateScopeIndicator();
-            fetchLeaderboard();
+            updateScopeIndicator(tourneyId);
+            fetchLeaderboard(tourneyId);
         }
 
-        async function loadTournamentOptions() {
+        function applyTournamentOptions(list, requestedId) {
+            allTournaments = Array.isArray(list) ? list : [];
             const select = document.getElementById('tournamentSelect');
+            let optionsHtml = '<option value="all">Tüm Turnuvalar (Genel)</option>';
+            allTournaments.forEach(t => {
+                optionsHtml += `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`;
+            });
+            select.innerHTML = optionsHtml;
+
+            if (requestedId && allTournaments.some(t => t.id === requestedId)) {
+                select.value = requestedId;
+            }
+            updateScopeIndicator();
+        }
+
+        async function loadTournamentOptions(requestedId) {
+            const cachedRaw = localStorage.getItem(LB_TOURNEYS_CACHE);
+            if (cachedRaw) {
+                try { applyTournamentOptions(JSON.parse(cachedRaw), requestedId); } catch (e) {}
+            }
+
             try {
                 const { data, error } = await window.supabaseClient
                     .from('tournaments')
@@ -592,23 +598,14 @@
                     .order('created_at', { ascending: false });
 
                 if (error) throw error;
-                allTournaments = data || [];
-
-                let optionsHtml = '<option value="all">🏆 Tüm Turnuvalar (Genel)</option>';
-                allTournaments.forEach(t => {
-                    optionsHtml += `<option value="${t.id}">${t.name}</option>`;
-                });
-                select.innerHTML = optionsHtml;
-
-                const urlParams = new URLSearchParams(window.location.search);
-                const requestedId = urlParams.get('tournament');
-                if (requestedId && allTournaments.some(t => t.id === requestedId)) {
-                    select.value = requestedId;
+                const freshRaw = JSON.stringify(data || []);
+                if (freshRaw !== cachedRaw) {
+                    try { localStorage.setItem(LB_TOURNEYS_CACHE, freshRaw); } catch (e) {}
+                    applyTournamentOptions(data || [], requestedId);
                 }
             } catch (err) {
                 console.error("Turnuva listesi alınamadı:", err);
             }
-            updateScopeIndicator();
         }
 
         function updateTableHeaders(sortBy) {
@@ -621,65 +618,87 @@
                         <th style="text-align: left;">AJAN</th>
                         <th style="color:var(--wao-cyan);">SEÇİM SAYISI</th>
                         <th>SEÇİM ORANI</th>
-                    </tr>
-                `;
+                    </tr>`;
             } else {
                 thead.innerHTML = `
                     <tr>
                         <th class="list-rank-cell">#</th>
                         <th style="text-align: left;">E-SPORCU</th>
                         <th class="hide-mobile">MAÇ</th>
-                        <th id="th-acs" style="${sortBy === 'avg_acs' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">ACS</th>
-                        <th id="th-kd" style="${sortBy === 'kd_ratio' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">K/D</th>
-                        <th id="th-ast" style="${sortBy === 'total_assists' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">ASİST</th>
+                        <th style="${sortBy === 'avg_acs' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">ACS</th>
+                        <th style="${sortBy === 'kd_ratio' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">K/D</th>
+                        <th style="${sortBy === 'total_assists' ? 'color:var(--wao-cyan);' : 'color:var(--wao-muted);'}">ASİST</th>
                         <th class="hide-mobile">K / D / A</th>
-                    </tr>
-                `;
+                    </tr>`;
             }
         }
 
-        async function fetchLeaderboard() {
-            const sortBy = document.getElementById('sortSelect').value;
-            const selectedTournament = document.getElementById('tournamentSelect').value;
-
-            document.getElementById('podiumArea').innerHTML = '';
-            document.getElementById('tableBodyArea').innerHTML =
-                '<tr><td colspan="7" style="padding:40px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--wao-cyan);"></i><br><br>Veriler yükleniyor...</td></tr>';
-
+        function renderLeaderboardPayload(sortBy, payload) {
             updateTableHeaders(sortBy);
 
+            if (sortBy === 'agents') {
+                if (!payload || payload.length === 0) {
+                    document.getElementById('podiumArea').innerHTML = '<p style="color:var(--wao-muted); font-size: 16px;">Bu seçim için henüz ajan istatistiği bulunmuyor.</p>';
+                    document.getElementById('tableBodyArea').innerHTML = '';
+                    return;
+                }
+                renderAgentPodium(payload.slice(0, 3));
+                renderAgentTable(payload.slice(3));
+            } else {
+                if (!payload || payload.length === 0) {
+                    document.getElementById('podiumArea').innerHTML = '<p style="color:var(--wao-muted); font-size: 16px;">Bu turnuvada henüz kayıtlı oyuncu istatistiği bulunmuyor.</p>';
+                    document.getElementById('tableBodyArea').innerHTML = '';
+                    return;
+                }
+                renderPlayerPodium(payload.slice(0, 3), sortBy, getMetricLabel(sortBy));
+                renderPlayerTable(payload.slice(3), sortBy);
+            }
+        }
+
+        async function fetchLeaderboard(explicitTourneyId = null) {
+            const sortBy = document.getElementById('sortSelect').value;
+            const selectedTournament = explicitTourneyId || document.getElementById('tournamentSelect').value || 'all';
+            const cacheKey = `${LB_CACHE_PREFIX}${selectedTournament}_${sortBy}`;
+            const cachedRaw = localStorage.getItem(cacheKey);
+            let renderedFromCache = false;
+
+            if (cachedRaw) {
+                try {
+                    renderLeaderboardPayload(sortBy, JSON.parse(cachedRaw));
+                    renderedFromCache = true;
+                } catch (e) {}
+            } else {
+                updateTableHeaders(sortBy);
+                document.getElementById('podiumArea').innerHTML = '';
+                document.getElementById('tableBodyArea').innerHTML =
+                    '<tr><td colspan="7" style="padding:36px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin" style="color:var(--wao-cyan); margin-right:8px;"></i>Veriler yükleniyor...</td></tr>';
+            }
+
             try {
+                let finalPayload = [];
+
                 if (sortBy === 'agents') {
                     let query = window.supabaseClient
                         .from('vw_tournament_agent_stats')
                         .select('agent_name, pick_count');
 
-                    if (selectedTournament !== 'all') {
-                        query = query.eq('tournament_id', selectedTournament);
-                    }
+                    if (selectedTournament !== 'all') query = query.eq('tournament_id', selectedTournament);
 
                     const { data, error } = await query;
                     if (error) throw error;
 
-                    if (!data || data.length === 0) {
-                        document.getElementById('podiumArea').innerHTML = '<p style="color:var(--wao-muted); font-size: 16px;">Bu seçim için henüz ajan istatistiği bulunmuyor.</p>';
-                        document.getElementById('tableBodyArea').innerHTML = '';
-                        return;
-                    }
-
                     const counts = {};
                     let totalPicks = 0;
 
-                    data.forEach(d => {
-                        let clean = (d.agent_name || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                    (data || []).forEach(d => {
+                        const clean = (d.agent_name || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
                         if (!clean || clean === 'unknown') return;
-                        if (clean === 'kayo') clean = 'kayo';
                         const pickCount = Number(d.pick_count) || 0;
                         counts[clean] = (counts[clean] || 0) + pickCount;
                         totalPicks += pickCount;
                     });
 
-                    const sortedAgents = Object.entries(counts)
+                    finalPayload = Object.entries(counts)
                         .sort((a, b) => b[1] - a[1])
                         .slice(0, 15)
                         .map(([name, count]) => {
@@ -693,48 +712,32 @@
                                 avatar_url: `img/imgagents/${formattedName}.webp`
                             };
                         });
-
-                    renderAgentPodium(sortedAgents.slice(0, 3));
-                    renderAgentTable(sortedAgents.slice(3));
-
                 } else {
-                    const metricLabel = getMetricLabel(sortBy);
-                    let query;
+                    const viewName = selectedTournament === 'all' ? 'vw_leaderboard_stats' : 'vw_tournament_leaderboard_stats';
+                    let query = window.supabaseClient
+                        .from(viewName)
+                        .select('username, ign, avatar_url, maps_played, total_kills, total_deaths, total_assists, avg_acs, kd_ratio')
+                        .order(sortBy, { ascending: false, nullsFirst: false })
+                        .limit(15);
 
-                    if (selectedTournament === 'all') {
-                        query = window.supabaseClient
-                            .from('vw_leaderboard_stats')
-                            .select('*')
-                            .order(sortBy, { ascending: false, nullsFirst: false })
-                            .limit(15);
-                    } else {
-                        query = window.supabaseClient
-                            .from('vw_tournament_leaderboard_stats')
-                            .select('*')
-                            .eq('tournament_id', selectedTournament)
-                            .order(sortBy, { ascending: false, nullsFirst: false })
-                            .limit(15);
-                    }
+                    if (selectedTournament !== 'all') query = query.eq('tournament_id', selectedTournament);
 
-                    const { data: players, error } = await query;
+                    const { data, error } = await query;
                     if (error) throw error;
-
-                    if (!players || players.length === 0) {
-                        document.getElementById('podiumArea').innerHTML = '<p style="color:var(--wao-muted); font-size: 16px;">Bu turnuvada henüz kayıtlı oyuncu istatistiği bulunmuyor.</p>';
-                        document.getElementById('tableBodyArea').innerHTML = '';
-                        return;
-                    }
-
-                    renderPlayerPodium(players.slice(0, 3), sortBy, metricLabel);
-                    renderPlayerTable(players.slice(3), sortBy);
+                    finalPayload = data || [];
                 }
 
+                const freshRaw = JSON.stringify(finalPayload);
+                if (!renderedFromCache || freshRaw !== cachedRaw) {
+                    try { localStorage.setItem(cacheKey, freshRaw); } catch (e) {}
+                    renderLeaderboardPayload(sortBy, finalPayload);
+                }
             } catch (err) {
                 console.error("Liderlik tablosu çekilemedi:", err);
-                document.getElementById('tableBodyArea').innerHTML =
-                    '<tr><td colspan="7" style="color:#ff6b8b; padding: 30px;">Veriler yüklenirken hata oluştu. Lütfen sayfayı yenileyin.</td></tr>';
-            } finally {
-                document.getElementById('loadingScreen').style.display = 'none';
+                if (!renderedFromCache) {
+                    document.getElementById('tableBodyArea').innerHTML =
+                        '<tr><td colspan="7" style="color:#ff6b8b; padding: 30px;">Veriler yüklenirken hata oluştu. Lütfen sayfayı yenileyin.</td></tr>';
+                }
             }
         }
 
@@ -752,9 +755,11 @@
                 if (!pos.data) return;
 
                 const p = pos.data;
-                const avatar = p.avatar_url || 'img/default-avatar.png';
                 const ign = p.ign || p.username || 'Oyuncu';
-                const scoreValue = p[sortBy] ?? 0;
+                const safeIgn = escapeHtml(ign);
+                const safeUser = escapeHtml(p.username || 'oyuncu');
+                const avatar = safeAvatarUrl(p.avatar_url);
+                const scoreValue = Number(p[sortBy]) || 0;
 
                 html += `
                     <div class="podium-card ${pos.class}">
@@ -762,13 +767,12 @@
                             ${pos.rank === 1 ? '<i class="fas fa-crown"></i>' : ''}
                             <span>${pos.label}</span>
                         </span>
-                        <img src="${avatar}" class="player-avatar" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(ign)}&background=120d26&color=fff&size=150&bold=true'">
-                        <div class="player-ign">${ign}</div>
-                        <div class="player-name">@${p.username}</div>
+                        <img src="${avatar}" class="player-avatar" decoding="async" onerror="applyDefaultAvatar(this)" alt="${safeIgn}">
+                        <div class="player-ign">${safeIgn}</div>
+                        <div class="player-name">@${safeUser}</div>
                         <div class="stat-highlight">${scoreValue}</div>
-                        <div class="stat-label-small">${metricLabel}</div>
-                    </div>
-                `;
+                        <div class="stat-label-small">${escapeHtml(metricLabel)}</div>
+                    </div>`;
             });
 
             podiumArea.innerHTML = html;
@@ -785,28 +789,29 @@
 
             listPlayers.forEach((p, index) => {
                 const rank = index + 4;
-                const avatar = p.avatar_url || 'img/default-avatar.png';
                 const ign = p.ign || p.username || 'Oyuncu';
+                const safeIgn = escapeHtml(ign);
+                const safeUser = escapeHtml(p.username || 'oyuncu');
+                const avatar = safeAvatarUrl(p.avatar_url);
 
                 html += `
                     <tr>
                         <td class="list-rank-cell">${rank}</td>
                         <td>
                             <div class="player-cell">
-                                <img src="${avatar}" class="list-avatar" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(ign)}&background=120d26&color=fff&size=100&bold=true'">
+                                <img src="${avatar}" class="list-avatar" loading="lazy" decoding="async" onerror="applyDefaultAvatar(this)" alt="${safeIgn}">
                                 <div>
-                                    <div class="list-ign" title="${ign}">${ign}</div>
-                                    <div class="list-name">@${p.username}</div>
+                                    <div class="list-ign" title="${safeIgn}">${safeIgn}</div>
+                                    <div class="list-name">@${safeUser}</div>
                                 </div>
                             </div>
                         </td>
-                        <td class="hide-mobile">${p.maps_played ?? 0}</td>
-                        <td class="${sortBy === 'avg_acs' ? 'primary-stat' : 'good-stat'}">${p.avg_acs ?? 0}</td>
-                        <td class="${sortBy === 'kd_ratio' ? 'primary-stat' : 'good-stat'}">${p.kd_ratio ?? 0}</td>
-                        <td class="${sortBy === 'total_assists' ? 'primary-stat' : 'good-stat'}">${p.total_assists ?? 0}</td>
-                        <td class="hide-mobile" style="color:var(--wao-muted);">${p.total_kills ?? 0} / ${p.total_deaths ?? 0} / ${p.total_assists ?? 0}</td>
-                    </tr>
-                `;
+                        <td class="hide-mobile">${Number(p.maps_played) || 0}</td>
+                        <td class="${sortBy === 'avg_acs' ? 'primary-stat' : 'good-stat'}">${Number(p.avg_acs) || 0}</td>
+                        <td class="${sortBy === 'kd_ratio' ? 'primary-stat' : 'good-stat'}">${Number(p.kd_ratio) || 0}</td>
+                        <td class="${sortBy === 'total_assists' ? 'primary-stat' : 'good-stat'}">${Number(p.total_assists) || 0}</td>
+                        <td class="hide-mobile" style="color:var(--wao-muted);">${Number(p.total_kills) || 0} / ${Number(p.total_deaths) || 0} / ${Number(p.total_assists) || 0}</td>
+                    </tr>`;
             });
 
             tableArea.innerHTML = html;
@@ -825,6 +830,7 @@
             positions.forEach(pos => {
                 if (!pos.data) return;
                 const a = pos.data;
+                const safeName = escapeHtml(a.name);
 
                 html += `
                     <div class="podium-card ${pos.class}">
@@ -832,13 +838,12 @@
                             ${pos.rank === 1 ? '<i class="fas fa-fire"></i>' : ''}
                             <span>${pos.label}</span>
                         </span>
-                        <img src="${a.avatar_url}" class="player-avatar agent-avatar" onerror="this.src='img/unknown.webp'">
-                        <div class="player-ign">${a.name}</div>
+                        <img src="${escapeHtml(a.avatar_url)}" class="player-avatar agent-avatar" decoding="async" onerror="applyDefaultLogo(this)" alt="${safeName}">
+                        <div class="player-ign">${safeName}</div>
                         <div class="player-name">Popüler Ajan</div>
-                        <div class="stat-highlight">${a.count}</div>
-                        <div class="stat-label-small">%${a.pct} SEÇİM ORANI</div>
-                    </div>
-                `;
+                        <div class="stat-highlight">${Number(a.count) || 0}</div>
+                        <div class="stat-label-small">%${Number(a.pct) || 0} SEÇİM ORANI</div>
+                    </div>`;
             });
 
             podiumArea.innerHTML = html;
@@ -855,31 +860,35 @@
 
             listAgents.forEach((a, index) => {
                 const rank = index + 4;
+                const safeName = escapeHtml(a.name);
 
                 html += `
                     <tr>
                         <td class="list-rank-cell">${rank}</td>
                         <td>
                             <div class="player-cell">
-                                <img src="${a.avatar_url}" class="list-avatar list-agent-avatar" onerror="this.src='img/unknown.webp'">
+                                <img src="${escapeHtml(a.avatar_url)}" class="list-avatar list-agent-avatar" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="${safeName}">
                                 <div>
-                                    <div class="list-ign">${a.name}</div>
+                                    <div class="list-ign">${safeName}</div>
                                     <div class="list-name">Ajan</div>
                                 </div>
                             </div>
                         </td>
-                        <td class="primary-stat">${a.count} Kez Seçildi</td>
-                        <td class="good-stat">%${a.pct}</td>
-                    </tr>
-                `;
+                        <td class="primary-stat">${Number(a.count) || 0} Kez Seçildi</td>
+                        <td class="good-stat">%${Number(a.pct) || 0}</td>
+                    </tr>`;
             });
 
             tableArea.innerHTML = html;
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-            await loadTournamentOptions();
-            await fetchLeaderboard();
+            const reqId = new URLSearchParams(window.location.search).get('tournament') || 'all';
+            updateScopeIndicator(reqId);
+            await Promise.all([
+                loadTournamentOptions(reqId),
+                fetchLeaderboard(reqId)
+            ]);
         });
     </script>
 </body>

@@ -1,11 +1,6 @@
-/* =========================================================
-   WE ARE ONE (WAO) — ESPORTS HUD & BRUTALIST DESIGN SYSTEM
-   ========================================================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap');
 
 :root {
-    /* --- WE ARE ONE KURUMSAL & HUD PALETİ --- */
     --wao-bg-void: #05030a;
     --wao-bg-surface: #0b0817;
     --wao-bg-elevated: #120d26;
@@ -29,7 +24,6 @@
     --wao-border-hover: rgba(0, 240, 255, 0.45);
     --wao-border-royal: rgba(116, 86, 241, 0.34);
 
-    /* --- TİPOGRAFİ & HUD ÖLÇÜLERİ --- */
     --font-display: 'Unbounded', sans-serif;
     --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     --header-height: 76px;
@@ -40,7 +34,6 @@
     --hud-cut-sm: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
     --transition-smooth: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* --- GERİYE DÖNÜK UYUMLULUK --- */
     --ana-siyah: var(--wao-bg-void);
     --nav-bg: var(--wao-bg-void);
     --neon-mor: var(--wao-accent);
@@ -73,7 +66,7 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: var(--wao-bg-void);
+    background-color: transparent;
     color: var(--wao-white);
     font-family: var(--font-body);
     line-height: 1.6;
@@ -84,42 +77,135 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Ana sayfada tam ekran giriş kapısı olduğu için üst boşluk sıfırlanır */
 body.has-intro-portal {
     padding-top: 0;
 }
 
-/* --- FPS LOBİ AMBIYANS ARKA PLAN KATMANI --- */
-body::before {
-    content: "";
+.wao-ambient-stage {
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(circle at 18% 12%, rgba(116, 86, 241, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(0, 240, 255, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(57, 38, 103, 0.25) 0%, transparent 55%);
-    animation: lobbyAmbientBreathe 9s ease-in-out infinite alternate;
+    z-index: -1;
     pointer-events: none;
-    z-index: -2;
+    overflow: hidden;
+    background: var(--wao-bg-void);
 }
 
-body::after {
-    content: "";
-    position: fixed;
+.wao-ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    will-change: transform, opacity;
+}
+
+.wao-ambient-orb.orb-a {
+    width: min(62vw, 760px);
+    height: min(62vw, 760px);
+    top: -14%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(116, 86, 241, 0.52) 0%, rgba(57, 38, 103, 0.2) 50%, transparent 72%);
+    animation: waoBgHeartbeat 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wao-ambient-orb.orb-b {
+    width: min(52vw, 620px);
+    height: min(52vw, 620px);
+    bottom: -18%;
+    right: -8%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.24) 0%, rgba(116, 86, 241, 0.22) 48%, transparent 72%);
+    animation: waoBgHeartbeat 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.55s;
+}
+
+.wao-ambient-orb.orb-c {
+    width: min(44vw, 520px);
+    height: min(44vw, 520px);
+    top: 38%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(96, 54, 198, 0.28) 0%, transparent 68%);
+    animation: waoBgCenterPulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.2s;
+}
+
+.wao-ambient-grid {
+    position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        linear-gradient(rgba(157, 134, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 134, 255, 0.065) 1px, transparent 1px);
     background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 85%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 85%);
-    pointer-events: none;
-    z-index: -1;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 10%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 10%, transparent 82%);
+    animation: waoGridPulse 3.4s ease-in-out infinite;
 }
 
-@keyframes lobbyAmbientBreathe {
-    0% { opacity: 0.72; transform: scale(1); }
-    100% { opacity: 1; transform: scale(1.04); }
+.wao-ambient-sweep {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.045) 50%, transparent 100%);
+    animation: waoRadarSweep 9s linear infinite;
+    will-change: transform;
+}
+
+@keyframes waoBgHeartbeat {
+    0%, 100% { opacity: 0.32; transform: scale(0.95); }
+    14% { opacity: 0.72; transform: scale(1.07); }
+    26% { opacity: 0.42; transform: scale(0.99); }
+    38% { opacity: 0.62; transform: scale(1.04); }
+    58% { opacity: 0.32; transform: scale(0.95); }
+}
+
+@keyframes waoBgCenterPulse {
+    0%, 100% { opacity: 0.24; transform: translateX(-50%) scale(0.94); }
+    16% { opacity: 0.56; transform: translateX(-50%) scale(1.08); }
+    30% { opacity: 0.34; transform: translateX(-50%) scale(1); }
+    42% { opacity: 0.48; transform: translateX(-50%) scale(1.04); }
+    62% { opacity: 0.24; transform: translateX(-50%) scale(0.94); }
+}
+
+@keyframes waoGridPulse {
+    0%, 100% { opacity: 0.45; }
+    16% { opacity: 0.95; }
+    32% { opacity: 0.55; }
+    44% { opacity: 0.8; }
+    65% { opacity: 0.45; }
+}
+
+@keyframes waoRadarSweep {
+    0% { transform: translateY(-180px); }
+    100% { transform: translateY(110vh); }
+}
+
+@keyframes hudRhythmPulse {
+    0%, 100% {
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(116, 86, 241, 0.32), 0 0 16px rgba(116, 86, 241, 0.14);
+    }
+    15% {
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(0, 240, 255, 0.6), 0 0 30px rgba(116, 86, 241, 0.36);
+    }
+    28% {
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(116, 86, 241, 0.38), 0 0 18px rgba(116, 86, 241, 0.18);
+    }
+    40% {
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(0, 240, 255, 0.48), 0 0 24px rgba(0, 240, 255, 0.2);
+    }
+}
+
+.hud-pulse {
+    animation: hudRhythmPulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hud-pulse:nth-child(2) { animation-delay: 0.45s; }
+.hud-pulse:nth-child(3) { animation-delay: 0.9s; }
+.hud-pulse:nth-child(4) { animation-delay: 1.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wao-ambient-orb,
+    .wao-ambient-grid,
+    .wao-ambient-sweep,
+    .hud-pulse {
+        animation: none !important;
+    }
 }
 
 main {
@@ -131,37 +217,11 @@ main {
     color: var(--wao-white);
 }
 
-/* --- ÖZEL HUD SCROLLBAR --- */
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: var(--wao-bg-void); }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--wao-accent), var(--wao-royal)); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--wao-cyan); }
 
-/* --- RİTMİK NABIZ (HEARTBEAT PULSE) ANİMASYONU --- */
-@keyframes hudRhythmPulse {
-    0%, 100% {
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(116, 86, 241, 0.35), 0 0 18px rgba(116, 86, 241, 0.18);
-    }
-    18% {
-        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 240, 255, 0.65), 0 0 32px rgba(116, 86, 241, 0.42);
-    }
-    32% {
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(116, 86, 241, 0.4), 0 0 20px rgba(116, 86, 241, 0.22);
-    }
-    46% {
-        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 240, 255, 0.55), 0 0 28px rgba(0, 240, 255, 0.24);
-    }
-}
-
-.hud-pulse {
-    animation: hudRhythmPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.hud-pulse:nth-child(2) { animation-delay: 0.45s; }
-.hud-pulse:nth-child(3) { animation-delay: 0.9s; }
-.hud-pulse:nth-child(4) { animation-delay: 1.35s; }
-
-/* --- ORTAK HUD BUTON & BAŞLIK BİLEŞENLERİ --- */
 .nav-btn {
     display: inline-flex;
     align-items: center;
@@ -219,7 +279,6 @@ main {
     -webkit-text-fill-color: transparent;
 }
 
-/* --- BİLDİRİM & TOAST SİSTEMİ --- */
 .notif-item-content { flex: 1; min-width: 0; }
 .notif-item-content span {
     display: block;
