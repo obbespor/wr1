@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maç Düzenleme | WE ARE ONE ADMIN</title>
+    <title>Maç &amp; Skorbord Yönetimi | WE ARE ONE ADMIN</title>
     <meta name="theme-color" content="#392667">
     <link rel="icon" type="image/png" href="img/wao-logo.png">
     <link rel="apple-touch-icon" href="img/wao-logo.png">
+
+    <link rel="preconnect" href="https://zvhtznxretxgofnbcbko.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="css/global.css">
@@ -31,22 +36,16 @@
 
         .admin-container {
             width: 100%;
-            max-width: 1420px;
+            max-width: 1460px;
             margin: 0 auto;
-            padding: clamp(32px, 5vw, 56px) clamp(14px, 4vw, 36px) clamp(56px, 7vw, 84px);
+            padding: clamp(28px, 4.5vw, 48px) clamp(14px, 3.5vw, 32px) clamp(56px, 7vw, 88px);
             flex: 1;
-            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .page-top {
+        .top-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
             gap: 14px;
             margin-bottom: 24px;
@@ -54,118 +53,44 @@
             border-bottom: 1px solid var(--wao-border);
         }
 
-        .page-top .section-title { margin-bottom: 0; }
+        .top-bar .section-title { margin: 0; }
 
-        .filter-bar {
+        .tourney-picker-wrap {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
-            background: rgba(14, 10, 31, 0.85);
-            border: 1px solid var(--wao-border-royal);
-            clip-path: var(--hud-cut-sm);
-            padding: 14px 18px;
-            margin-bottom: 24px;
+            gap: 10px;
         }
 
-        .form-control {
-            background: rgba(5, 3, 10, 0.92);
-            border: 1px solid var(--wao-border-royal);
-            color: var(--wao-white);
-            padding: 11px 14px;
-            font-family: var(--font-body);
-            font-size: 13.5px;
-            font-weight: 600;
-            outline: none;
-            transition: var(--transition-smooth);
-        }
-
-        .form-control option { background: #0d0a1a; color: var(--wao-white); }
-        .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
-
-        .format-tag {
-            padding: 6px 12px;
-            background: rgba(251, 191, 36, 0.14);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            color: #fde68a;
+        .game-mode-pill {
+            padding: 7px 13px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            color: var(--wao-cyan);
             font-family: var(--font-display);
-            font-size: 9.5px;
+            font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            margin-left: auto;
         }
 
         .workspace-grid {
             display: grid;
-            grid-template-columns: 340px minmax(0, 1fr);
-            gap: 24px;
+            grid-template-columns: 350px minmax(0, 1fr);
+            gap: 22px;
             align-items: start;
         }
 
-        .match-list-panel {
-            background: linear-gradient(180deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
-            border: 1px solid var(--wao-border-royal);
-            clip-path: var(--hud-cut-sm);
-            max-height: 80vh;
-            overflow-y: auto;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            position: sticky;
-            top: calc(var(--header-height) + 16px);
-        }
-
-        .match-item {
-            background: rgba(5, 3, 10, 0.65);
-            border: 1px solid var(--wao-border);
-            padding: 13px 14px;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .match-item:hover, .match-item.active {
-            border-color: var(--wao-cyan);
-            background: rgba(57, 38, 103, 0.32);
-            transform: translateX(4px);
-        }
-
-        .mi-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
-            font-family: var(--font-display);
-            font-size: 9.5px;
-            color: var(--wao-cyan);
-            letter-spacing: 0.8px;
-        }
-
-        .mi-status {
-            padding: 2px 7px;
-            font-size: 9px;
-            text-transform: uppercase;
-        }
-
-        .st-completed { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
-        .st-live { background: rgba(255, 30, 86, 0.16); color: #ff6b8b; border: 1px solid rgba(255, 30, 86, 0.45); }
-        .st-pending { background: rgba(255, 255, 255, 0.05); color: var(--wao-muted); border: 1px solid var(--wao-border); }
-
-        .mi-teams { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--wao-white); margin-bottom: 3px; }
-        .mi-sub { font-size: 11.5px; color: var(--wao-muted); }
-
-        .editor-card {
+        .hud-panel {
             position: relative;
             background: linear-gradient(155deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
             border: 1px solid var(--wao-border-royal);
-            clip-path: var(--hud-cut);
-            padding: clamp(20px, 3vw, 30px);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            clip-path: var(--hud-cut-sm);
+            padding: clamp(18px, 2.6vw, 26px);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
         }
 
-        .editor-card::before {
+        .hud-panel::before {
             content: "";
             position: absolute;
             top: 0;
@@ -175,71 +100,282 @@
             background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), var(--wao-red));
         }
 
-        .block-title {
-            font-family: var(--font-display);
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            color: var(--wao-cyan);
-            text-transform: uppercase;
-            margin: 0 0 14px;
+        .panel-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
             gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--wao-border);
         }
 
-        .meta-grid {
+        .panel-head h2 {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            color: var(--wao-cyan);
+            text-transform: uppercase;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(5, 3, 10, 0.92);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control option { background: #0d0a1a; color: var(--wao-white); }
+        .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
+
+        .matches-sidebar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            max-height: 76vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .m-list-card {
+            padding: 12px 13px;
+            background: rgba(5, 3, 10, 0.72);
+            border: 1px solid var(--wao-border);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .m-list-card:hover { border-color: rgba(0, 240, 255, 0.45); background: rgba(57, 38, 103, 0.24); }
+        .m-list-card.active { border-color: var(--wao-cyan); background: rgba(57, 38, 103, 0.42); box-shadow: 0 0 18px rgba(0, 240, 255, 0.16); }
+
+        .ml-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 9px;
+            color: var(--wao-muted);
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .ml-status {
+            padding: 2px 7px;
+            font-weight: 800;
+            border-radius: 4px;
+        }
+
+        .st-completed { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+        .st-live { background: rgba(255, 30, 86, 0.2); color: #ff6b8b; }
+        .st-pending { background: rgba(255, 255, 255, 0.06); color: var(--wao-silver); }
+
+        .ml-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--wao-white);
+        }
+
+        .ml-teams span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 118px;
+        }
+
+        .ml-score {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--wao-cyan);
+            padding: 3px 8px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            flex-shrink: 0;
+        }
+
+        .match-meta-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 12px;
             margin-bottom: 18px;
+            padding: 14px;
+            background: rgba(5, 3, 10, 0.65);
+            border: 1px solid var(--wao-border);
         }
 
         .field-wrap label {
             display: block;
             font-family: var(--font-display);
-            font-size: 9.5px;
-            color: var(--wao-silver);
-            margin-bottom: 5px;
-            letter-spacing: 0.8px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
             text-transform: uppercase;
+            color: var(--wao-silver);
+            margin-bottom: 6px;
         }
 
-        .field-wrap .form-control { width: 100%; }
-
-        .score-strip {
-            display: grid;
-            grid-template-columns: 1fr 90px 90px 1fr;
+        .series-override-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
-            align-items: end;
-            padding: 16px;
-            background: rgba(5, 3, 10, 0.58);
-            border: 1px solid var(--wao-border);
+            padding: 12px 14px;
+            background: rgba(116, 86, 241, 0.1);
+            border: 1px solid var(--wao-border-royal);
             margin-bottom: 20px;
         }
 
-        .score-num {
+        .series-score-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .score-num-input {
+            width: 68px;
             text-align: center;
             font-family: var(--font-display);
-            font-size: 20px;
             font-weight: 800;
+            font-size: 15px;
         }
 
-        .btn-row {
+        .map-tabs-bar {
             display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .map-tab-btn {
+            padding: 9px 15px;
+            background: rgba(5, 3, 10, 0.85);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .map-tab-btn.has-data { border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+
+        .map-tab-btn.active {
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            border-color: var(--wao-cyan);
+            color: var(--wao-white);
+        }
+
+        .map-header-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 14px;
+            background: rgba(5, 3, 10, 0.65);
+            border: 1px solid var(--wao-border);
+        }
+
+        .team-stats-box {
+            background: rgba(5, 3, 10, 0.6);
+            border: 1px solid var(--wao-border);
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .team-stats-box.team-a { border-top: 2px solid #00f0ff; }
+        .team-stats-box.team-b { border-top: 2px solid #ff1e56; }
+
+        .team-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 26px;
+            margin-bottom: 12px;
         }
 
-        .hud-btn {
-            min-height: 44px;
-            padding: 11px 20px;
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        .team-box-head h3 {
             font-family: var(--font-display);
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .team-a .team-box-head h3 { color: #00f0ff; }
+        .team-b .team-box-head h3 { color: #ff6b8b; }
+
+        .stats-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+        .admin-stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        .admin-stats-table th {
+            text-align: left;
+            padding: 8px 6px;
+            font-family: var(--font-display);
+            font-size: 9px;
+            color: var(--wao-muted);
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--wao-border);
+        }
+
+        .admin-stats-table td {
+            padding: 7px 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: middle;
+        }
+
+        .admin-stats-table .num-input {
+            width: 68px;
+            padding: 8px 6px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .fifa-notice-box {
+            padding: 20px;
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--wao-silver);
+            font-size: 13.5px;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .fifa-notice-box strong { color: var(--wao-cyan); }
+
+        .hud-btn {
+            min-height: 40px;
+            padding: 9px 16px;
+            clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+            font-family: var(--font-display);
+            font-size: 10px;
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -248,24 +384,26 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             transition: var(--transition-smooth);
         }
 
-        .btn-save {
-            background: linear-gradient(135deg, #10b981 0%, var(--wao-cyan) 100%);
-            color: #05030a;
-        }
-
-        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 240, 255, 0.3); }
-
-        .btn-accent {
+        .btn-primary {
             background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
-            border-color: rgba(0, 240, 255, 0.35);
+            border-color: rgba(0, 240, 255, 0.38);
             color: var(--wao-white);
         }
 
-        .btn-accent:hover { border-color: var(--wao-cyan); transform: translateY(-2px); }
+        .btn-primary:hover:not(:disabled) { border-color: var(--wao-cyan); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 240, 255, 0.24); }
+        .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--wao-border);
+            color: var(--wao-silver);
+        }
+
+        .btn-ghost:hover { border-color: var(--wao-cyan); color: var(--wao-white); }
 
         .btn-danger {
             background: rgba(255, 30, 86, 0.14);
@@ -275,106 +413,18 @@
 
         .btn-danger:hover { background: var(--wao-red); color: #fff; }
 
-        /* --- HARİTA SEKMELERİ & İSTATİSTİK --- */
-        .maps-bar {
+        .btn-mini { min-height: 30px; padding: 5px 10px; font-size: 9px; }
+
+        .action-footer {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-            padding-top: 20px;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
             border-top: 1px solid var(--wao-border);
         }
-
-        .map-pill {
-            padding: 9px 14px;
-            background: rgba(5, 3, 10, 0.78);
-            border: 1px solid var(--wao-border);
-            color: var(--wao-silver);
-            font-family: var(--font-display);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
-        .map-pill.active {
-            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
-            border-color: var(--wao-cyan);
-            color: var(--wao-white);
-        }
-
-        .map-pill.add-map {
-            border-style: dashed;
-            border-color: rgba(0, 240, 255, 0.45);
-            color: var(--wao-cyan);
-        }
-
-        .stats-scroll {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 8px;
-        }
-
-        .stats-team-block { min-width: 620px; margin-bottom: 18px; }
-        .stats-team-block h5 {
-            font-family: var(--font-display);
-            font-size: 11.5px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            padding-left: 10px;
-            border-left: 3px solid var(--wao-cyan);
-            margin: 0 0 10px;
-            color: var(--wao-cyan);
-        }
-
-        .stats-team-block.team-b h5 { border-left-color: #ff6b8b; color: #ff6b8b; }
-
-        .stat-row {
-            display: grid;
-            grid-template-columns: 116px 1.2fr 1.1fr 48px 48px 48px 58px;
-            gap: 6px;
-            align-items: center;
-            background: rgba(5, 3, 10, 0.65);
-            border: 1px solid var(--wao-border);
-            padding: 7px;
-            margin-bottom: 6px;
-        }
-
-        .stat-row.head {
-            background: transparent;
-            border: none;
-            padding: 0 7px;
-            font-family: var(--font-display);
-            font-size: 9px;
-            color: var(--wao-muted);
-            text-align: center;
-        }
-
-        .stat-row input, .stat-row select {
-            background: rgba(5, 3, 10, 0.92);
-            border: 1px solid var(--wao-border);
-            color: var(--wao-white);
-            padding: 7px 5px;
-            font-size: 12px;
-            text-align: center;
-            width: 100%;
-            outline: none;
-        }
-
-        .stat-row select option { background: #0d0a1a; color: var(--wao-white); }
-        .stat-row input.ign-in { text-align: left; padding-left: 8px; font-weight: 700; }
-
-        .agent-cell { display: flex; align-items: center; gap: 6px; }
-        .agent-cell img { width: 26px; height: 26px; border-radius: 4px; object-fit: cover; border: 1px solid var(--wao-border); flex-shrink: 0; }
-
-        .empty-editor {
-            text-align: center;
-            padding: 64px 20px;
-            color: var(--wao-muted);
-        }
-
-        .empty-editor i { font-size: 38px; color: var(--wao-cyan); margin-bottom: 14px; display: block; opacity: 0.7; }
 
         #loadingScreen {
             position: fixed;
@@ -391,24 +441,19 @@
 
         #loadingScreen h2 { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--wao-white); }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 1080px) {
             .workspace-grid { grid-template-columns: 1fr; }
-            .match-list-panel { position: static; max-height: 320px; }
-            .score-strip { grid-template-columns: 1fr 1fr; }
+            .matches-sidebar-list { max-height: 320px; }
         }
 
         @media (max-width: 768px) {
             header.main-nav nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
             header.main-nav nav::-webkit-scrollbar { display: none; }
             header.main-nav nav ul { width: max-content; min-width: 100%; gap: 6px; }
-            header.main-nav nav ul li a.active-admin-tab { background: rgba(116, 86, 241, 0.25); }
-
-            .editor-card { clip-path: var(--hud-cut-sm); }
-            .filter-bar { flex-direction: column; align-items: stretch; }
-            .format-tag { margin-left: 0; text-align: center; }
-            .form-control { font-size: 16px; width: 100%; }
-            .btn-row { flex-direction: column; }
-            .hud-btn { width: 100%; }
+            .match-meta-grid, .map-header-grid { grid-template-columns: 1fr; }
+            .form-control { font-size: 16px; }
+            .action-footer { flex-direction: column; align-items: stretch; }
+            .action-footer .hud-btn { width: 100%; }
         }
     </style>
 </head>
@@ -433,6 +478,7 @@
                 <li><a href="takvim.html">TAKVİM</a></li>
                 <li><a href="admin.html">FİKSTÜR</a></li>
                 <li><a href="mac-yonetim.html" class="active-admin-tab">DÜZENLE</a></li>
+                <li><a href="zarf.html">ZARF</a></li>
                 <li id="authAction"><a href="kayit.html" class="nav-btn">YÜKLENİYOR...</a></li>
             </ul>
         </nav>
@@ -441,27 +487,44 @@
     <div id="toast-container"></div>
 
     <main class="admin-container">
-        <div class="page-top">
-            <h1 class="section-title">MAÇ &amp; SKORBORD <span>DÜZENLEME</span></h1>
-        </div>
-
-        <div class="filter-bar">
-            <select id="tourneyFilter" class="form-control" style="min-width:250px;" onchange="onTourneyChange()"></select>
-            <input type="text" id="matchSearch" class="form-control" placeholder="Takım veya tur ara..." oninput="renderMatchList()">
-            <span class="format-tag" id="tourneyFormatTag">FORMAT</span>
+        <div class="top-bar">
+            <h1 class="section-title">MAÇ &amp; SKORBORD <span>YÖNETİMİ</span></h1>
+            <div class="tourney-picker-wrap">
+                <span class="game-mode-pill" id="activeGamePill">VALORANT</span>
+                <select id="tourneySelect" class="form-control" style="min-width:270px; width:auto;" onchange="onTournamentSelected(this.value)"></select>
+            </div>
         </div>
 
         <div class="workspace-grid">
-            <aside class="match-list-panel" id="matchListPanel"></aside>
+            <aside class="hud-panel">
+                <div class="panel-head">
+                    <h2><i class="fas fa-sitemap"></i> TURNUVA MAÇLARI</h2>
+                    <span id="matchCountBadge" style="font-size:11px; color:var(--wao-muted);">0</span>
+                </div>
+                <div class="matches-sidebar-list" id="matchesList">
+                    <div style="text-align:center; padding:32px; color:var(--wao-muted); font-size:13px;">Yükleniyor...</div>
+                </div>
+            </aside>
 
-            <section class="editor-card" id="matchEditorCard">
-                <div class="empty-editor">
-                    <i class="fas fa-sliders"></i>
-                    Düzenlemek istediğiniz karşılaşmayı sol listeden seçin.
+            <section class="hud-panel" id="editorPanel">
+                <div style="text-align:center; padding:64px 20px; color:var(--wao-muted);">
+                    <i class="fas fa-hand-pointer fa-2x" style="color:var(--wao-cyan); margin-bottom:12px;"></i>
+                    <div style="font-family:var(--font-display); font-size:12px; letter-spacing:1.2px;">SOL LİSTEDEN BİR MAÇ SEÇİN</div>
                 </div>
             </section>
         </div>
     </main>
+
+    <datalist id="lolChampionsList">
+        <option value="Ahri"><option value="Akali"><option value="Aatrox"><option value="Alistar">
+        <option value="Caitlyn"><option value="Camille"><option value="Darius"><option value="Ezreal">
+        <option value="Gnar"><option value="Jhin"><option value="Jinx"><option value="Kai'Sa">
+        <option value="Lee Sin"><option value="Leona"><option value="Lucian"><option value="Lux">
+        <option value="Maokai"><option value="Nautilus"><option value="Orianna"><option value="Renekton">
+        <option value="Rumble"><option value="Sejuani"><option value="Sylas"><option value="Syndra">
+        <option value="Thresh"><option value="Varus"><option value="Vi"><option value="Viego">
+        <option value="Xayah"><option value="Yasuo"><option value="Yone"><option value="Zed">
+    </datalist>
 
     <div id="footer-alani"></div>
 
@@ -471,528 +534,708 @@
     <script src="js/auth.js"></script>
 
     <script>
-        const FORMAT_STAGES = {
-            group: {
-                label: 'GRUPLU (A & B)',
-                stages: [
-                    { value: 'A Grubu', format: 'BO1' },
-                    { value: 'B Grubu', format: 'BO1' },
-                    { value: 'Yarı Final', format: 'BO3' },
-                    { value: 'Final', format: 'BO5' }
-                ]
+        const GAME_PRESETS = {
+            valorant: {
+                label: 'VALORANT',
+                mapLabel: 'Harita',
+                maps: ['Ascent', 'Bind', 'Breeze', 'Abyss', 'Corrode', 'Fracture', 'Haven', 'Icebox', 'Lotus', 'Pearl', 'Split', 'Sunset'],
+                scoreMetric: 'ACS',
+                showChar: true,
+                charLabel: 'Ajan',
+                charType: 'select',
+                chars: ['Astra', 'Breach', 'Brimstone', 'Chamber', 'Clove', 'Cypher', 'Deadlock', 'Fade', 'Gekko', 'Harbor', 'Iso', 'Jett', 'Kayo', 'Killjoy', 'Neon', 'Omen', 'Phoenix', 'Raze', 'Reyna', 'Sage', 'Skye', 'Sova', 'Tejo', 'Viper', 'Vyse', 'Waylay', 'Yoru'],
+                hasPlayerStats: true
             },
-            single_16: {
-                label: '16 TAKIM • ELEME',
-                stages: [
-                    { value: 'Son 16', format: 'BO1' },
-                    { value: 'Çeyrek Final', format: 'BO3' },
-                    { value: 'Yarı Final', format: 'BO3' },
-                    { value: 'Final', format: 'BO5' }
-                ]
+            cs2: {
+                label: 'CS2',
+                mapLabel: 'Harita',
+                maps: ['Ancient', 'Anubis', 'Dust II', 'Inferno', 'Mirage', 'Nuke', 'Overpass', 'Train', 'Vertigo'],
+                scoreMetric: 'ADR',
+                showChar: false,
+                charLabel: '',
+                charType: 'none',
+                chars: [],
+                hasPlayerStats: true
             },
-            single_32: {
-                label: '32 TAKIM • ELEME',
-                stages: [
-                    { value: 'Son 32', format: 'BO1' },
-                    { value: 'Son 16', format: 'BO1' },
-                    { value: 'Çeyrek Final', format: 'BO3' },
-                    { value: 'Yarı Final', format: 'BO3' },
-                    { value: 'Final', format: 'BO5' }
-                ]
+            lol: {
+                label: 'LOL',
+                mapLabel: 'Oyun / Vadi',
+                maps: ['Sihirdar Vadisi', '1. Oyun', '2. Oyun', '3. Oyun', '4. Oyun', '5. Oyun'],
+                scoreMetric: 'SKOR',
+                showChar: true,
+                charLabel: 'Şampiyon',
+                charType: 'input',
+                chars: [],
+                hasPlayerStats: true
             },
-            single_64: {
-                label: '64 TAKIM • DEV ELEME',
-                stages: [
-                    { value: 'Son 64', format: 'BO1' },
-                    { value: 'Son 32', format: 'BO1' },
-                    { value: 'Son 16', format: 'BO1' },
-                    { value: 'Çeyrek Final', format: 'BO3' },
-                    { value: 'Yarı Final', format: 'BO3' },
-                    { value: 'Final', format: 'BO5' }
-                ]
+            fifa: {
+                label: 'FIFA / EA FC',
+                mapLabel: 'Maç / Ayak',
+                maps: ['1. Maç', '2. Maç', '3. Maç', 'Uzatma / Altın Gol'],
+                scoreMetric: '',
+                showChar: false,
+                charLabel: '',
+                charType: 'none',
+                chars: [],
+                hasPlayerStats: false
             }
         };
 
         let allTournaments = [];
-        let allTeams = [];
-        let teamMap = {};
-        let tourneyMatches = [];
-        let activeMatch = null;
-        let activeMatchMaps = [];
-        let activeMapId = null;
+        let activeTournament = null;
+        let activeGameKey = 'valorant';
+        let teamsMap = {};
+        let tourneyRosterByTeam = {};
+        let clubMembersByTeam = {};
+        let currentMatches = [];
+        let selectedMatch = null;
+        let currentMaps = [];
+        let activeMapOrder = 1;
+        let currentMapStatsA = [];
+        let currentMapStatsB = [];
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeGameKey(raw) {
+            const g = String(raw || 'VALORANT').toUpperCase();
+            if (g.includes('CS')) return 'cs2';
+            if (g.includes('FIFA') || g.includes('FC')) return 'fifa';
+            if (g.includes('LOL') || g.includes('LEAGUE')) return 'lol';
+            return 'valorant';
+        }
+
+        function clearPublicCaches() {
+            try {
+                Object.keys(localStorage).forEach(k => {
+                    if (k.startsWith('wao_bracket_') || k.startsWith('wao_lb_') || k.startsWith('wao_teams_dir_')) {
+                        localStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+        }
 
         async function initPage() {
             try {
-                const res = await fetch("components/footer.html");
-                if (res.ok) document.getElementById("footer-alani").innerHTML = await res.text();
+                const res = await fetch('components/footer.html');
+                if (res.ok) document.getElementById('footer-alani').innerHTML = await res.text();
             } catch (e) {}
 
-            if (typeof checkUserStatus === "function") await checkUserStatus();
+            if (typeof checkUserStatus === 'function') await checkUserStatus();
             await checkAdminAccess();
         }
 
         async function checkAdminAccess() {
             try {
-                if (!window.supabaseClient) throw new Error("Supabase bağlantısı yok.");
+                if (!window.supabaseClient) throw new Error('Bağlantı yok.');
                 const { data: { user }, error } = await window.supabaseClient.auth.getUser();
-                if (error || !user) throw new Error("Giriş yok.");
+                if (error || !user) throw new Error('Giriş yok.');
 
-                const { data: profile } = await window.supabaseClient.from('profiles').select('role').eq('id', user.id).single();
-                if (!profile || profile.role !== 'admin') throw new Error("Yetkisiz.");
+                const { data: profile } = await window.supabaseClient
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', user.id)
+                    .single();
+                if (!profile || profile.role !== 'admin') throw new Error('Yetkisiz.');
 
                 document.getElementById('loadingScreen').style.display = 'none';
-                await loadInitialData();
+                await loadTournaments();
             } catch (err) {
-                window.location.replace("index.html");
+                window.location.replace('index.html');
             }
         }
 
-        async function loadInitialData() {
+        async function loadTournaments() {
             const [{ data: tourneys }, { data: teams }] = await Promise.all([
-                window.supabaseClient.from('tournaments').select('id, name, bracket_type, status').order('created_at', { ascending: false }),
-                window.supabaseClient.from('teams').select('id, name, tag').order('name', { ascending: true })
+                window.supabaseClient.from('tournaments').select('*').order('created_at', { ascending: false }),
+                window.supabaseClient.from('teams').select('id, name, tag, logo_url')
             ]);
 
+            teamsMap = {};
+            (teams || []).forEach(t => { teamsMap[t.id] = t; });
             allTournaments = tourneys || [];
-            allTeams = teams || [];
-            teamMap = {};
-            allTeams.forEach(t => teamMap[t.id] = t.name);
 
-            const sel = document.getElementById('tourneyFilter');
+            const sel = document.getElementById('tourneySelect');
             if (allTournaments.length === 0) {
-                sel.innerHTML = '<option value="">Turnuva bulunamadı</option>';
+                sel.innerHTML = '<option value="">Turnuva Bulunamadı</option>';
+                document.getElementById('matchesList').innerHTML = '<div style="text-align:center; padding:32px; color:var(--wao-muted);">Henüz turnuva yok.</div>';
                 return;
             }
 
-            sel.innerHTML = allTournaments.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-            await onTourneyChange();
+            sel.innerHTML = allTournaments.map(t =>
+                `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${escapeHtml(t.game || 'VALORANT')})</option>`
+            ).join('');
+
+            const reqId = new URLSearchParams(window.location.search).get('tournament');
+            const initial = allTournaments.find(t => t.id === reqId) || allTournaments[0];
+            sel.value = initial.id;
+            await onTournamentSelected(initial.id);
         }
 
-        async function onTourneyChange() {
-            const tId = document.getElementById('tourneyFilter').value;
-            const tObj = allTournaments.find(t => t.id === tId);
-            const fmtDef = FORMAT_STAGES[tObj?.bracket_type] || FORMAT_STAGES.group;
-            document.getElementById('tourneyFormatTag').innerText = fmtDef.label;
+        async function onTournamentSelected(tourneyId) {
+            activeTournament = allTournaments.find(t => t.id === tourneyId) || allTournaments[0];
+            if (!activeTournament) return;
 
-            activeMatch = null;
-            activeMapId = null;
-            document.getElementById('matchEditorCard').innerHTML = `
-                <div class="empty-editor">
-                    <i class="fas fa-sliders"></i>
-                    Düzenlemek istediğiniz karşılaşmayı sol listeden seçin.
+            activeGameKey = normalizeGameKey(activeTournament.game);
+            const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+            document.getElementById('activeGamePill').textContent = cfg.label;
+
+            selectedMatch = null;
+            currentMaps = [];
+            tourneyRosterByTeam = {};
+            clubMembersByTeam = {};
+
+            document.getElementById('matchesList').innerHTML = '<div style="text-align:center; padding:28px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin"></i> Yükleniyor...</div>';
+            document.getElementById('editorPanel').innerHTML = `
+                <div style="text-align:center; padding:64px 20px; color:var(--wao-muted);">
+                    <i class="fas fa-hand-pointer fa-2x" style="color:var(--wao-cyan); margin-bottom:12px;"></i>
+                    <div style="font-family:var(--font-display); font-size:12px; letter-spacing:1.2px;">SOL LİSTEDEN BİR MAÇ SEÇİN</div>
                 </div>`;
 
-            const { data: matches } = await window.supabaseClient
-                .from('bracket_matches')
-                .select('*')
-                .eq('tournament_id', tId)
-                .order('round_name', { ascending: true })
-                .order('round_order', { ascending: true });
+            const [{ data: matches }, { data: apps }] = await Promise.all([
+                window.supabaseClient
+                    .from('bracket_matches')
+                    .select('*')
+                    .eq('tournament_id', activeTournament.id)
+                    .order('round_order', { ascending: true })
+                    .order('created_at', { ascending: true }),
+                window.supabaseClient
+                    .from('tournament_applications')
+                    .select('team_id, roster_snapshot, team_snapshot')
+                    .eq('tournament_id', activeTournament.id)
+                    .in('status', ['approved', 'pending'])
+            ]);
 
-            tourneyMatches = matches || [];
-            renderMatchList();
-        }
-
-        function renderMatchList() {
-            const panel = document.getElementById('matchListPanel');
-            const q = (document.getElementById('matchSearch').value || '').trim().toLowerCase();
-
-            const filtered = tourneyMatches.filter(m => {
-                if (!q) return true;
-                const a = (teamMap[m.team_a_id] || 'Belirlenmedi').toLowerCase();
-                const b = (teamMap[m.team_b_id] || 'Belirlenmedi').toLowerCase();
-                const r = (m.round_name || '').toLowerCase();
-                return a.includes(q) || b.includes(q) || r.includes(q);
+            currentMatches = matches || [];
+            (apps || []).forEach(a => {
+                if (!a.team_id) return;
+                if (Array.isArray(a.roster_snapshot) && a.roster_snapshot.length > 0) {
+                    tourneyRosterByTeam[a.team_id] = a.roster_snapshot;
+                }
             });
 
-            if (filtered.length === 0) {
-                panel.innerHTML = '<div style="text-align:center; color:var(--wao-muted); padding:28px; font-size:13px;">Bu turnuvada eşleşen maç bulunmuyor.</div>';
+            renderMatchesList();
+        }
+
+        function getTeamName(teamId) {
+            if (!teamId) return 'Belirlenmedi';
+            return teamsMap[teamId]?.name || 'Bilinmiyor';
+        }
+
+        function renderMatchesList() {
+            const listEl = document.getElementById('matchesList');
+            document.getElementById('matchCountBadge').textContent = `${currentMatches.length} Maç`;
+
+            if (currentMatches.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding:32px; color:var(--wao-muted); font-size:13px;">Bu turnuvada henüz eşleşme yok. Önce Fikstür (admin.html) sayfasından maç oluşturun.</div>';
                 return;
             }
 
-            panel.innerHTML = filtered.map(m => {
-                const nameA = teamMap[m.team_a_id] || 'Belirlenmedi';
-                const nameB = teamMap[m.team_b_id] || 'Belirlenmedi';
-                const stCls = m.status === 'completed' || m.status === 'finished' ? 'st-completed' : (m.status === 'live' ? 'st-live' : 'st-pending');
-                const isSelected = activeMatch && activeMatch.id === m.id;
+            listEl.innerHTML = currentMatches.map(m => {
+                const stCls = (m.status === 'completed' || m.status === 'finished') ? 'st-completed' : (m.status === 'live' ? 'st-live' : 'st-pending');
+                const stLbl = (m.status === 'completed' || m.status === 'finished') ? 'BİTTİ' : (m.status === 'live' ? 'CANLI' : 'BEKLİYOR');
+                const isActive = selectedMatch && selectedMatch.id === m.id;
 
                 return `
-                    <div class="match-item ${isSelected ? 'active' : ''}" onclick="selectMatch('${m.id}')">
-                        <div class="mi-top">
-                            <span>${m.round_name} #${m.round_order || 1} • ${m.match_format || 'BO1'}</span>
-                            <span class="mi-status ${stCls}">${m.status || 'pending'}</span>
+                    <div class="m-list-card ${isActive ? 'active' : ''}" onclick="selectMatch('${escapeHtml(m.id)}')">
+                        <div class="ml-top">
+                            <span>${escapeHtml(m.round_name || 'Maç')} • #${m.round_order || 1} (${escapeHtml(m.match_format || 'BO1')})</span>
+                            <span class="ml-status ${stCls}">${stLbl}</span>
                         </div>
-                        <div class="mi-teams">${nameA} (${m.series_score_a || 0} - ${m.series_score_b || 0}) ${nameB}</div>
-                        <div class="mi-sub">${m.match_date || 'Tarih belirtilmedi'}</div>
+                        <div class="ml-teams">
+                            <span title="${escapeHtml(getTeamName(m.team_a_id))}">${escapeHtml(getTeamName(m.team_a_id))}</span>
+                            <div class="ml-score">${Number(m.series_score_a) || 0} - ${Number(m.series_score_b) || 0}</div>
+                            <span style="text-align:right;" title="${escapeHtml(getTeamName(m.team_b_id))}">${escapeHtml(getTeamName(m.team_b_id))}</span>
+                        </div>
                     </div>`;
             }).join('');
         }
 
+        async function ensureTeamPoolLoaded(teamId) {
+            if (!teamId || clubMembersByTeam[teamId]) return;
+            const { data } = await window.supabaseClient
+                .from('team_members')
+                .select('user_id, role, status, profiles(id, username, ign, game_accounts)')
+                .eq('team_id', teamId)
+                .eq('status', 'accepted');
+
+            clubMembersByTeam[teamId] = (data || [])
+                .filter(r => r.profiles)
+                .map(r => {
+                    const ga = r.profiles.game_accounts || {};
+                    const nick = (ga[activeGameKey] || (activeGameKey === 'valorant' ? r.profiles.ign : '') || r.profiles.username || '').trim();
+                    return {
+                        user_id: r.user_id,
+                        username: r.profiles.username || 'Oyuncu',
+                        ign: nick && nick !== 'Belirlenmedi' ? nick : (r.profiles.username || 'Oyuncu'),
+                        slot_type: 'main'
+                    };
+                });
+        }
+
+        function getRosterPoolForTeam(teamId) {
+            const merged = new Map();
+            (tourneyRosterByTeam[teamId] || []).forEach(p => {
+                if (!p || !p.user_id) return;
+                merged.set(p.user_id, {
+                    user_id: p.user_id,
+                    username: p.username || 'Oyuncu',
+                    ign: p.ign || p.username || 'Oyuncu',
+                    slot_type: p.slot_type || 'main'
+                });
+            });
+            (clubMembersByTeam[teamId] || []).forEach(p => {
+                if (!merged.has(p.user_id)) merged.set(p.user_id, p);
+            });
+            return Array.from(merged.values());
+        }
+
         async function selectMatch(matchId) {
-            activeMatch = tourneyMatches.find(m => m.id === matchId);
-            if (!activeMatch) return;
-            renderMatchList();
+            const found = currentMatches.find(m => m.id === matchId);
+            if (!found) return;
+            selectedMatch = found;
+            renderMatchesList();
+
+            document.getElementById('editorPanel').innerHTML =
+                '<div style="text-align:center; padding:54px 20px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--wao-cyan);"></i></div>';
+
+            await Promise.all([
+                ensureTeamPoolLoaded(found.team_a_id),
+                ensureTeamPoolLoaded(found.team_b_id)
+            ]);
 
             const { data: maps } = await window.supabaseClient
                 .from('match_maps')
                 .select('*')
-                .eq('match_id', matchId)
+                .eq('match_id', found.id)
                 .order('map_order', { ascending: true });
 
-            activeMatchMaps = maps || [];
-            activeMapId = activeMatchMaps.length > 0 ? activeMatchMaps[0].id : null;
-
-            await renderMatchEditor();
+            currentMaps = maps || [];
+            activeMapOrder = 1;
+            await loadMapOrder(1);
         }
 
-        async function renderMatchEditor() {
-            const card = document.getElementById('matchEditorCard');
-            const tObj = allTournaments.find(t => t.id === activeMatch.tournament_id);
-            const fmtDef = FORMAT_STAGES[tObj?.bracket_type] || FORMAT_STAGES.group;
+        async function loadMapOrder(orderNum) {
+            activeMapOrder = orderNum;
+            const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+            const existingMap = currentMaps.find(m => Number(m.map_order) === Number(orderNum)) || null;
 
-            const stageOptions = fmtDef.stages.map(s =>
-                `<option value="${s.value}" ${activeMatch.round_name === s.value ? 'selected' : ''}>${s.value} (${s.format})</option>`
-            ).join('');
+            currentMapStatsA = [];
+            currentMapStatsB = [];
 
-            const teamOptions = (selectedId) => {
-                let html = '<option value="">-- Belirlenmedi --</option>';
-                allTeams.forEach(t => {
-                    html += `<option value="${t.id}" ${t.id === selectedId ? 'selected' : ''}>${t.name} [${t.tag}]</option>`;
-                });
-                return html;
-            };
+            if (cfg.hasPlayerStats) {
+                if (existingMap) {
+                    const { data: stats } = await window.supabaseClient
+                        .from('match_player_stats')
+                        .select('*')
+                        .eq('map_id', existingMap.id);
 
-            const mapsTabsHtml = activeMatchMaps.map(mp => `
-                <button type="button" class="map-pill ${mp.id === activeMapId ? 'active' : ''}" onclick="switchActiveMap('${mp.id}')">
-                    ${mp.map_order}. HARİTA: ${(mp.map_name || 'BELİRSİZ').toUpperCase()} (${mp.score_a}-${mp.score_b})
-                </button>`).join('');
+                    currentMapStatsA = (stats || []).filter(s => s.team_id === selectedMatch.team_a_id);
+                    currentMapStatsB = (stats || []).filter(s => s.team_id === selectedMatch.team_b_id);
+                }
 
-            card.innerHTML = `
-                <div class="block-title">
-                    <span><i class="fas fa-gamepad"></i> MAÇ GENEL BİLGİLERİ</span>
-                    <span style="font-size:10px; color:var(--wao-muted);">ID: ${activeMatch.id.slice(0, 8)}</span>
+                const defaultSlots = Number(activeTournament?.main_slots) || 5;
+
+                if (currentMapStatsA.length === 0) {
+                    const poolA = getRosterPoolForTeam(selectedMatch.team_a_id);
+                    const mainsA = poolA.filter(p => p.slot_type !== 'sub').slice(0, defaultSlots);
+                    const seedA = mainsA.length > 0 ? mainsA : poolA.slice(0, defaultSlots);
+                    currentMapStatsA = seedA.map(p => ({
+                        user_id: p.user_id, in_game_name: p.ign, agent_name: '', kills: 0, deaths: 0, assists: 0, acs: 0
+                    }));
+                }
+
+                if (currentMapStatsB.length === 0) {
+                    const poolB = getRosterPoolForTeam(selectedMatch.team_b_id);
+                    const mainsB = poolB.filter(p => p.slot_type !== 'sub').slice(0, defaultSlots);
+                    const seedB = mainsB.length > 0 ? mainsB : poolB.slice(0, defaultSlots);
+                    currentMapStatsB = seedB.map(p => ({
+                        user_id: p.user_id, in_game_name: p.ign, agent_name: '', kills: 0, deaths: 0, assists: 0, acs: 0
+                    }));
+                }
+            }
+
+            renderEditor(existingMap);
+        }
+
+        function getMaxMapCount(format) {
+            if (format === 'BO5') return 5;
+            if (format === 'BO3') return 3;
+            return 1;
+        }
+
+        function renderEditor(existingMap) {
+            const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+            const m = selectedMatch;
+            const fmt = m.match_format || 'BO1';
+            const maxMaps = getMaxMapCount(fmt);
+            const nameA = getTeamName(m.team_a_id);
+            const nameB = getTeamName(m.team_b_id);
+
+            let tabsHtml = '';
+            for (let i = 1; i <= maxMaps; i++) {
+                const saved = currentMaps.find(mp => Number(mp.map_order) === i);
+                const labelPrefix = activeGameKey === 'fifa' ? `${i}. MAÇ` : (activeGameKey === 'lol' ? `${i}. OYUN` : `${i}. HARİTA`);
+                const labelExtra = saved ? ` (${saved.score_a}-${saved.score_b})` : '';
+                tabsHtml += `
+                    <button type="button" class="map-tab-btn ${saved ? 'has-data' : ''} ${activeMapOrder === i ? 'active' : ''}" onclick="loadMapOrder(${i})">
+                        ${labelPrefix}${escapeHtml(labelExtra)}
+                    </button>`;
+            }
+
+            const curMapName = existingMap?.map_name || cfg.maps[activeMapOrder - 1] || cfg.maps[0] || '';
+            const mapSelectHtml = (activeGameKey === 'valorant' || activeGameKey === 'cs2')
+                ? `<select id="mapNameInput" class="form-control">
+                       ${cfg.maps.map(mp => `<option value="${escapeHtml(mp)}" ${mp.toLowerCase() === curMapName.toLowerCase() ? 'selected' : ''}>${escapeHtml(mp)}</option>`).join('')}
+                   </select>`
+                : `<input type="text" id="mapNameInput" class="form-control" value="${escapeHtml(curMapName)}" placeholder="${escapeHtml(cfg.mapLabel)}">`;
+
+            const statsAreaHtml = cfg.hasPlayerStats
+                ? `${renderTeamStatsTable('A', m.team_a_id, nameA, currentMapStatsA, cfg)}
+                   ${renderTeamStatsTable('B', m.team_b_id, nameB, currentMapStatsB, cfg)}`
+                : `<div class="fifa-notice-box">
+                       <strong><i class="fas fa-futbol"></i> FIFA / EA FC Modu Aktif:</strong> Bu oyunda oyuncu bazlı K/D veya ACS girişi yapılmaz. Yukarıdan maç gol skorlarını girip kaydettiğinizde <strong>Fikstür, FIFA Liderlik Tablosu (Galibiyet / Gol / Averaj) ve Oyuncu Künyesi</strong> otomatik güncellenir.
+                   </div>`;
+
+            document.getElementById('editorPanel').innerHTML = `
+                <div class="panel-head">
+                    <h2><i class="fas fa-sliders"></i> ${escapeHtml(nameA)} vs ${escapeHtml(nameB)}</h2>
+                    <span style="font-size:11px; color:var(--wao-muted);">${escapeHtml(m.round_name || '')} • #${m.round_order || 1}</span>
                 </div>
 
-                <div class="meta-grid">
+                <div class="match-meta-grid">
                     <div class="field-wrap">
-                        <label>Tur</label>
-                        <select id="edRoundName" class="form-control" onchange="syncFormatFromRound()">${stageOptions}</select>
-                    </div>
-                    <div class="field-wrap">
-                        <label>Maç Sırası</label>
-                        <input type="number" id="edRoundOrder" class="form-control" min="1" max="32" value="${activeMatch.round_order || 1}">
-                    </div>
-                    <div class="field-wrap">
-                        <label>Format</label>
-                        <select id="edFormat" class="form-control">
-                            <option value="BO1" ${activeMatch.match_format === 'BO1' ? 'selected' : ''}>BO1</option>
-                            <option value="BO3" ${activeMatch.match_format === 'BO3' ? 'selected' : ''}>BO3</option>
-                            <option value="BO5" ${activeMatch.match_format === 'BO5' ? 'selected' : ''}>BO5</option>
+                        <label>Maç Durumu</label>
+                        <select id="matchStatusSelect" class="form-control">
+                            <option value="pending" ${!['live', 'completed', 'finished'].includes(m.status) ? 'selected' : ''}>Bekliyor</option>
+                            <option value="live" ${m.status === 'live' ? 'selected' : ''}>Canlı</option>
+                            <option value="completed" ${m.status === 'completed' || m.status === 'finished' ? 'selected' : ''}>Tamamlandı</option>
                         </select>
                     </div>
                     <div class="field-wrap">
-                        <label>Durum</label>
-                        <select id="edStatus" class="form-control">
-                            <option value="pending" ${activeMatch.status === 'pending' ? 'selected' : ''}>Bekliyor (pending)</option>
-                            <option value="live" ${activeMatch.status === 'live' ? 'selected' : ''}>Canlı (live)</option>
-                            <option value="completed" ${activeMatch.status === 'completed' || activeMatch.status === 'finished' ? 'selected' : ''}>Tamamlandı (completed)</option>
-                            <option value="archived" ${activeMatch.status === 'archived' ? 'selected' : ''}>Arşiv (archived)</option>
+                        <label>Seri Formatı</label>
+                        <select id="matchFormatSelect" class="form-control" onchange="onMatchFormatChange(this.value)">
+                            <option value="BO1" ${fmt === 'BO1' ? 'selected' : ''}>BO1</option>
+                            <option value="BO3" ${fmt === 'BO3' ? 'selected' : ''}>BO3</option>
+                            <option value="BO5" ${fmt === 'BO5' ? 'selected' : ''}>BO5</option>
                         </select>
                     </div>
                     <div class="field-wrap">
-                        <label>Maç Tarihi</label>
-                        <input type="text" id="edMatchDate" class="form-control" value="${activeMatch.match_date || ''}" placeholder="Örn: Cmt 21:00">
+                        <label>Seri Skoru (${escapeHtml(nameA)})</label>
+                        <input type="number" id="seriesScoreA" class="form-control score-num-input" min="0" value="${Number(m.series_score_a) || 0}">
+                    </div>
+                    <div class="field-wrap">
+                        <label>Seri Skoru (${escapeHtml(nameB)})</label>
+                        <input type="number" id="seriesScoreB" class="form-control score-num-input" min="0" value="${Number(m.series_score_b) || 0}">
                     </div>
                 </div>
 
-                <div class="score-strip">
+                <div class="series-override-row">
+                    <span style="font-size:12px; color:var(--wao-silver);">Hükmen (FF) veya haritasız hızlı sonuç için üstteki seri skorunu doğrudan kaydedebilirsiniz.</span>
+                    <button type="button" class="hud-btn btn-ghost btn-mini" onclick="saveMatchSummaryOnly()">
+                        <i class="fas fa-bolt"></i> Sadece Durum/Seri Kaydet
+                    </button>
+                </div>
+
+                <div class="map-tabs-bar">${tabsHtml}</div>
+
+                <div class="map-header-grid">
                     <div class="field-wrap">
-                        <label style="color:var(--wao-cyan);">Sol Takım (Mavi)</label>
-                        <select id="edTeamA" class="form-control">${teamOptions(activeMatch.team_a_id)}</select>
+                        <label>${escapeHtml(cfg.mapLabel)}</label>
+                        ${mapSelectHtml}
                     </div>
                     <div class="field-wrap">
-                        <label>Skor A</label>
-                        <input type="number" id="edScoreA" class="form-control score-num" min="0" value="${activeMatch.series_score_a || 0}">
+                        <label>${escapeHtml(nameA)} ${activeGameKey === 'fifa' ? 'Gol' : 'Skor'}</label>
+                        <input type="number" id="mapScoreA" class="form-control score-num-input" style="width:100%;" min="0" value="${Number(existingMap?.score_a) || 0}">
                     </div>
                     <div class="field-wrap">
-                        <label>Skor B</label>
-                        <input type="number" id="edScoreB" class="form-control score-num" min="0" value="${activeMatch.series_score_b || 0}">
-                    </div>
-                    <div class="field-wrap">
-                        <label style="color:#ff6b8b;">Sağ Takım (Kırmızı)</label>
-                        <select id="edTeamB" class="form-control">${teamOptions(activeMatch.team_b_id)}</select>
+                        <label>${escapeHtml(nameB)} ${activeGameKey === 'fifa' ? 'Gol' : 'Skor'}</label>
+                        <input type="number" id="mapScoreB" class="form-control score-num-input" style="width:100%;" min="0" value="${Number(existingMap?.score_b) || 0}">
                     </div>
                 </div>
 
-                <div class="btn-row">
-                    <button type="button" class="hud-btn btn-save" onclick="saveMatchMeta()"><i class="fas fa-save"></i> Maç Bilgilerini Kaydet</button>
-                    <button type="button" class="hud-btn btn-danger" onclick="deleteEntireMatch()"><i class="fas fa-trash"></i> Maçı Tamamen Sil</button>
-                </div>
+                ${statsAreaHtml}
 
-                <div class="maps-bar">
-                    ${mapsTabsHtml}
-                    <button type="button" class="map-pill add-map" onclick="addNewMap()"><i class="fas fa-plus"></i> Yeni Harita Ekle</button>
-                </div>
-
-                <div id="mapEditorArea"></div>`;
-
-            if (activeMapId) {
-                await renderActiveMapEditor();
-            } else {
-                document.getElementById('mapEditorArea').innerHTML =
-                    '<p style="color:var(--wao-muted); font-size:13px; text-align:center; padding:24px;">Bu maça ait harita kaydı yok. Yukarıdan "Yeni Harita Ekle" ile harita ve 5v5 oyuncu istatistiği oluşturabilirsiniz.</p>';
-            }
-        }
-
-        function syncFormatFromRound() {
-            const r = document.getElementById('edRoundName').value;
-            const fmtEl = document.getElementById('edFormat');
-            if (r === 'Final') fmtEl.value = 'BO5';
-            else if (r === 'Yarı Final' || r === 'Çeyrek Final') fmtEl.value = 'BO3';
-            else fmtEl.value = 'BO1';
-        }
-
-        async function saveMatchMeta() {
-            const teamA = document.getElementById('edTeamA').value || null;
-            const teamB = document.getElementById('edTeamB').value || null;
-            const scoreA = parseInt(document.getElementById('edScoreA').value, 10) || 0;
-            const scoreB = parseInt(document.getElementById('edScoreB').value, 10) || 0;
-            const status = document.getElementById('edStatus').value;
-
-            let winnerId = null;
-            if (status === 'completed') {
-                if (scoreA > scoreB) winnerId = teamA;
-                else if (scoreB > scoreA) winnerId = teamB;
-            }
-
-            const payload = {
-                round_name: document.getElementById('edRoundName').value,
-                round_order: parseInt(document.getElementById('edRoundOrder').value, 10) || 1,
-                match_format: document.getElementById('edFormat').value,
-                status: status,
-                match_date: document.getElementById('edMatchDate').value.trim() || null,
-                team_a_id: teamA,
-                team_b_id: teamB,
-                series_score_a: scoreA,
-                series_score_b: scoreB,
-                winner_id: winnerId
-            };
-
-            const { error } = await window.supabaseClient.from('bracket_matches').update(payload).eq('id', activeMatch.id);
-            if (error) return showNotification("Maç güncellenemedi: " + error.message, "error");
-
-            Object.assign(activeMatch, payload);
-            renderMatchList();
-            showNotification("Maç bilgileri kaydedildi!", "success");
-        }
-
-        async function deleteEntireMatch() {
-            if (!confirm("Bu maçı ve bağlı tüm harita/istatistik kayıtlarını silmek istediğinize emin misiniz?")) return;
-
-            try {
-                const mapIds = activeMatchMaps.map(m => m.id);
-                if (mapIds.length > 0) {
-                    await window.supabaseClient.from('match_player_stats').delete().in('map_id', mapIds);
-                    await window.supabaseClient.from('match_maps').delete().in('id', mapIds);
-                }
-                const { error } = await window.supabaseClient.from('bracket_matches').delete().eq('id', activeMatch.id);
-                if (error) throw error;
-
-                showNotification("Maç tamamen silindi.", "success");
-                await onTourneyChange();
-            } catch (err) {
-                showNotification("Silme hatası: " + err.message, "error");
-            }
-        }
-
-        async function switchActiveMap(mapId) {
-            activeMapId = mapId;
-            await renderMatchEditor();
-        }
-
-        async function addNewMap() {
-            const nextOrder = activeMatchMaps.length + 1;
-            const mapName = prompt(`${nextOrder}. Haritanın adını girin (Örn: Ascent, Haven, Lotus):`, "Ascent");
-            if (!mapName || !mapName.trim()) return;
-
-            const { data, error } = await window.supabaseClient
-                .from('match_maps')
-                .insert([{ match_id: activeMatch.id, map_order: nextOrder, map_name: mapName.trim(), score_a: 0, score_b: 0 }])
-                .select()
-                .single();
-
-            if (error) return showNotification("Harita eklenemedi: " + error.message, "error");
-            activeMatchMaps.push(data);
-            activeMapId = data.id;
-            showNotification("Yeni harita eklendi.", "success");
-            await renderMatchEditor();
-        }
-
-        async function getTeamMembersList(teamId) {
-            if (!teamId) return [];
-            const { data } = await window.supabaseClient
-                .from('team_members')
-                .select('user_id, profiles(username, ign)')
-                .eq('team_id', teamId);
-            return (data || []).map(m => ({
-                id: m.user_id,
-                username: m.profiles?.username || 'Oyuncu',
-                ign: m.profiles?.ign || ''
-            }));
-        }
-
-        async function renderActiveMapEditor() {
-            const area = document.getElementById('mapEditorArea');
-            const mp = activeMatchMaps.find(m => m.id === activeMapId);
-            if (!mp) return;
-
-            area.innerHTML = '<div style="text-align:center; padding:24px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin"></i> Harita istatistikleri yükleniyor...</div>';
-
-            const [{ data: stats }, rosterA, rosterB] = await Promise.all([
-                window.supabaseClient.from('match_player_stats').select('*').eq('map_id', mp.id),
-                getTeamMembersList(activeMatch.team_a_id),
-                getTeamMembersList(activeMatch.team_b_id)
-            ]);
-
-            const statsA = (stats || []).filter(s => s.team_id === activeMatch.team_a_id);
-            const statsB = (stats || []).filter(s => s.team_id === activeMatch.team_b_id);
-
-            const buildTeamBlock = (side, teamId, roster, teamStats) => {
-                const name = teamMap[teamId] || (side === 'A' ? 'Sol Takım' : 'Sağ Takım');
-                let rowsHtml = `
-                    <div class="stat-row head">
-                        <div>AJAN</div><div>PROFİL EŞLEŞTİR</div><div>OYUN İÇİ NİCK</div><div>K</div><div>D</div><div>A</div><div>ACS</div>
-                    </div>`;
-
-                for (let i = 0; i < 5; i++) {
-                    const s = teamStats[i] || {};
-                    const agentRaw = s.agent_name && s.agent_name !== 'unknown' ? s.agent_name : '';
-                    let agentFile = agentRaw ? agentRaw.charAt(0).toUpperCase() + agentRaw.slice(1).toLowerCase() : 'unknown';
-                    if (agentFile.toLowerCase() === 'kayo') agentFile = 'Kayo';
-
-                    const opts = '<option value="">-- Manuel --</option>' + roster.map(u =>
-                        `<option value="${u.id}" ${s.user_id === u.id ? 'selected' : ''}>${u.ign ? `${u.ign} (${u.username})` : u.username}</option>`
-                    ).join('');
-
-                    rowsHtml += `
-                        <div class="stat-row" data-side="${side}">
-                            <div class="agent-cell">
-                                <img id="ag_${side}_${i}" src="img/imgagents/${agentFile}.webp" onerror="this.src='img/unknown.webp'" alt="">
-                                <input type="text" class="ag-in" value="${agentRaw}" placeholder="Ajan" onkeyup="previewAgent(this, 'ag_${side}_${i}')">
-                            </div>
-                            <select class="uid-in">${opts}</select>
-                            <input type="text" class="ign-in" value="${s.in_game_name || ''}" placeholder="IGN">
-                            <input type="number" class="k-in" value="${s.kills || 0}" min="0">
-                            <input type="number" class="d-in" value="${s.deaths || 0}" min="0">
-                            <input type="number" class="a-in" value="${s.assists || 0}" min="0">
-                            <input type="number" class="acs-in" value="${s.acs || 0}" min="0">
-                        </div>`;
-                }
-
-                return `<div class="stats-team-block ${side === 'B' ? 'team-b' : ''}"><h5>${name}</h5>${rowsHtml}</div>`;
-            };
-
-            area.innerHTML = `
-                <div class="meta-grid">
-                    <div class="field-wrap">
-                        <label>Harita Adı</label>
-                        <input type="text" id="edMapName" class="form-control" value="${mp.map_name || ''}">
+                <div class="action-footer">
+                    <div>
+                        ${existingMap ? `<button type="button" class="hud-btn btn-danger btn-mini" onclick="deleteCurrentMap('${escapeHtml(existingMap.id)}')"><i class="fas fa-trash"></i> Bu Haritayı Sil</button>` : ''}
                     </div>
-                    <div class="field-wrap">
-                        <label>Harita Skoru A</label>
-                        <input type="number" id="edMapScoreA" class="form-control" min="0" value="${mp.score_a || 0}">
-                    </div>
-                    <div class="field-wrap">
-                        <label>Harita Skoru B</label>
-                        <input type="number" id="edMapScoreB" class="form-control" min="0" value="${mp.score_b || 0}">
-                    </div>
-                </div>
-
-                <div class="stats-scroll">
-                    ${buildTeamBlock('A', activeMatch.team_a_id, rosterA, statsA)}
-                    ${buildTeamBlock('B', activeMatch.team_b_id, rosterB, statsB)}
-                </div>
-
-                <div class="btn-row" style="margin-top:16px; margin-bottom:0;">
-                    <button type="button" class="hud-btn btn-accent" onclick="saveMapAndStats()"><i class="fas fa-check-circle"></i> Harita ve İstatistikleri Kaydet</button>
-                    <button type="button" class="hud-btn btn-danger" onclick="deleteActiveMap()"><i class="fas fa-trash"></i> Bu Haritayı Sil</button>
+                    <button type="button" class="hud-btn btn-primary" id="btnSaveMapAll" onclick="saveCurrentMapAndStats()">
+                        <i class="fas fa-save"></i> ${activeGameKey === 'fifa' ? 'Maç Skorunu Kaydet' : 'Harita &amp; İstatistikleri Kaydet'}
+                    </button>
                 </div>`;
         }
 
-        function previewAgent(inputEl, imgId) {
-            const img = document.getElementById(imgId);
-            const val = inputEl.value.trim();
-            if (!val) { img.src = 'img/unknown.webp'; return; }
-            let formatted = val.charAt(0).toUpperCase() + val.slice(1).toLowerCase();
-            if (formatted.toLowerCase() === 'kayo') formatted = 'Kayo';
-            img.src = `img/imgagents/${formatted}.webp`;
-            img.onerror = () => { img.src = 'img/unknown.webp'; };
+        function renderTeamStatsTable(side, teamId, teamName, rows, cfg) {
+            const pool = getRosterPoolForTeam(teamId);
+            const bodyRows = rows.map((row, idx) => buildStatRowHtml(side, teamId, idx, row, pool, cfg)).join('');
+
+            return `
+                <div class="team-stats-box ${side === 'A' ? 'team-a' : 'team-b'}" data-team-side="${side}" data-team-id="${escapeHtml(teamId || '')}">
+                    <div class="team-box-head">
+                        <h3>${escapeHtml(teamName)}</h3>
+                        <button type="button" class="hud-btn btn-ghost btn-mini" onclick="addStatRow('${side}')">
+                            <i class="fas fa-plus"></i> Oyuncu Satırı Ekle
+                        </button>
+                    </div>
+                    <div class="stats-table-scroll">
+                        <table class="admin-stats-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:220px;">Oyuncu</th>
+                                    ${cfg.showChar ? `<th style="width:140px;">${escapeHtml(cfg.charLabel)}</th>` : ''}
+                                    <th>K</th>
+                                    <th>D</th>
+                                    <th>A</th>
+                                    <th>${escapeHtml(cfg.scoreMetric)}</th>
+                                    <th style="width:40px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="statsBody_${side}">${bodyRows}</tbody>
+                        </table>
+                    </div>
+                </div>`;
         }
 
-        async function saveMapAndStats() {
-            const mapName = document.getElementById('edMapName').value.trim() || 'Belirsiz';
-            const scoreA = parseInt(document.getElementById('edMapScoreA').value, 10) || 0;
-            const scoreB = parseInt(document.getElementById('edMapScoreB').value, 10) || 0;
+        function buildStatRowHtml(side, teamId, idx, row, pool, cfg) {
+            const hasInPool = pool.some(p => p.user_id === row.user_id);
+            let playerOpts = '<option value="">-- Oyuncu Seç --</option>';
+            pool.forEach(p => {
+                const subLbl = p.slot_type === 'sub' ? ' (Yedek)' : '';
+                playerOpts += `<option value="${escapeHtml(p.user_id)}" data-ign="${escapeHtml(p.ign)}" ${p.user_id === row.user_id ? 'selected' : ''}>${escapeHtml(p.username)} — ${escapeHtml(p.ign)}${subLbl}</option>`;
+            });
+            if (row.user_id && !hasInPool) {
+                playerOpts += `<option value="${escapeHtml(row.user_id)}" data-ign="${escapeHtml(row.in_game_name || '')}" selected>${escapeHtml(row.in_game_name || row.user_id)}</option>`;
+            }
+
+            let charCell = '';
+            if (cfg.showChar) {
+                if (cfg.charType === 'select') {
+                    const cur = (row.agent_name || '').toLowerCase();
+                    charCell = `
+                        <td>
+                            <select class="form-control st-char">
+                                <option value="">-- Seç --</option>
+                                ${cfg.chars.map(c => `<option value="${escapeHtml(c)}" ${c.toLowerCase() === cur ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                            </select>
+                        </td>`;
+                } else {
+                    charCell = `
+                        <td>
+                            <input type="text" class="form-control st-char" list="lolChampionsList" value="${escapeHtml(row.agent_name || '')}" placeholder="Şampiyon">
+                        </td>`;
+                }
+            }
+
+            return `
+                <tr class="stat-row">
+                    <td>
+                        <select class="form-control st-user">${playerOpts}</select>
+                    </td>
+                    ${charCell}
+                    <td><input type="number" class="form-control num-input st-k" min="0" value="${Number(row.kills) || 0}"></td>
+                    <td><input type="number" class="form-control num-input st-d" min="0" value="${Number(row.deaths) || 0}"></td>
+                    <td><input type="number" class="form-control num-input st-a" min="0" value="${Number(row.assists) || 0}"></td>
+                    <td><input type="number" class="form-control num-input st-acs" min="0" value="${Number(row.acs) || 0}"></td>
+                    <td>
+                        <button type="button" class="hud-btn btn-danger btn-mini" style="padding:5px 8px;" onclick="this.closest('tr').remove()" title="Satırı Kaldır">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>`;
+        }
+
+        function addStatRow(side) {
+            const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+            const teamId = side === 'A' ? selectedMatch.team_a_id : selectedMatch.team_b_id;
+            const pool = getRosterPoolForTeam(teamId);
+            const tbody = document.getElementById(`statsBody_${side}`);
+            if (!tbody) return;
+            tbody.insertAdjacentHTML('beforeend', buildStatRowHtml(side, teamId, tbody.children.length, {}, pool, cfg));
+        }
+
+        function onMatchFormatChange(newFmt) {
+            if (!selectedMatch) return;
+            selectedMatch.match_format = newFmt;
+            const existingMap = currentMaps.find(m => Number(m.map_order) === Number(activeMapOrder)) || null;
+            renderEditor(existingMap);
+        }
+
+        function collectTeamRows(side, teamId) {
+            const tbody = document.getElementById(`statsBody_${side}`);
+            if (!tbody) return [];
+            const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+            const rows = [];
+
+            tbody.querySelectorAll('tr.stat-row').forEach(tr => {
+                const userSel = tr.querySelector('.st-user');
+                const uid = userSel ? userSel.value : '';
+                if (!uid) return;
+                const opt = userSel.selectedOptions[0];
+                const ign = opt?.dataset?.ign || opt?.textContent?.split('—')[1]?.trim() || 'Oyuncu';
+                const charVal = cfg.showChar ? (tr.querySelector('.st-char')?.value || '').trim() : null;
+
+                rows.push({
+                    user_id: uid,
+                    team_id: teamId,
+                    in_game_name: ign,
+                    agent_name: charVal || null,
+                    kills: Math.max(0, parseInt(tr.querySelector('.st-k')?.value, 10) || 0),
+                    deaths: Math.max(0, parseInt(tr.querySelector('.st-d')?.value, 10) || 0),
+                    assists: Math.max(0, parseInt(tr.querySelector('.st-a')?.value, 10) || 0),
+                    acs: Math.max(0, parseInt(tr.querySelector('.st-acs')?.value, 10) || 0)
+                });
+            });
+            return rows;
+        }
+
+        async function saveMatchSummaryOnly() {
+            if (!selectedMatch) return;
+            const status = document.getElementById('matchStatusSelect').value;
+            const fmt = document.getElementById('matchFormatSelect').value;
+            const sA = Math.max(0, parseInt(document.getElementById('seriesScoreA').value, 10) || 0);
+            const sB = Math.max(0, parseInt(document.getElementById('seriesScoreB').value, 10) || 0);
+            const winnerId = status === 'completed' && sA !== sB ? (sA > sB ? selectedMatch.team_a_id : selectedMatch.team_b_id) : null;
+
+            const { error } = await window.supabaseClient
+                .from('bracket_matches')
+                .update({ status, match_format: fmt, series_score_a: sA, series_score_b: sB, winner_id: winnerId })
+                .eq('id', selectedMatch.id);
+
+            if (error) return showNotification('Güncellenemedi: ' + error.message, 'error');
+
+            selectedMatch.status = status;
+            selectedMatch.match_format = fmt;
+            selectedMatch.series_score_a = sA;
+            selectedMatch.series_score_b = sB;
+            selectedMatch.winner_id = winnerId;
+            clearPublicCaches();
+            renderMatchesList();
+            showNotification('Maç durumu ve seri skoru güncellendi!', 'success');
+        }
+
+        async function saveCurrentMapAndStats() {
+            if (!selectedMatch) return;
+            const btn = document.getElementById('btnSaveMapAll');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...';
 
             try {
-                const { error: mpErr } = await window.supabaseClient
-                    .from('match_maps')
-                    .update({ map_name: mapName, score_a: scoreA, score_b: scoreB })
-                    .eq('id', activeMapId);
-                if (mpErr) throw mpErr;
+                const cfg = GAME_PRESETS[activeGameKey] || GAME_PRESETS.valorant;
+                const mapName = (document.getElementById('mapNameInput').value || '').trim() || `${activeMapOrder}. Harita`;
+                const scoreA = Math.max(0, parseInt(document.getElementById('mapScoreA').value, 10) || 0);
+                const scoreB = Math.max(0, parseInt(document.getElementById('mapScoreB').value, 10) || 0);
+                const status = document.getElementById('matchStatusSelect').value;
+                const fmt = document.getElementById('matchFormatSelect').value;
 
-                await window.supabaseClient.from('match_player_stats').delete().eq('map_id', activeMapId);
+                let existingMap = currentMaps.find(mp => Number(mp.map_order) === Number(activeMapOrder));
+                let mapId = existingMap?.id || null;
 
-                const rows = [];
-                document.querySelectorAll('#mapEditorArea .stat-row[data-side]').forEach(row => {
-                    const side = row.dataset.side;
-                    const teamId = side === 'A' ? activeMatch.team_a_id : activeMatch.team_b_id;
-                    const ign = row.querySelector('.ign-in').value.trim();
-                    const agent = row.querySelector('.ag-in').value.trim();
-                    const uid = row.querySelector('.uid-in').value || null;
-                    const k = parseInt(row.querySelector('.k-in').value, 10) || 0;
-                    const d = parseInt(row.querySelector('.d-in').value, 10) || 0;
-                    const a = parseInt(row.querySelector('.a-in').value, 10) || 0;
-                    const acs = parseInt(row.querySelector('.acs-in').value, 10) || 0;
-
-                    if (ign || uid || k > 0 || d > 0 || acs > 0) {
-                        rows.push({
-                            map_id: activeMapId,
-                            team_id: teamId,
-                            user_id: uid,
-                            in_game_name: ign || 'Bilinmiyor',
-                            agent_name: agent || 'unknown',
-                            kills: k, deaths: d, assists: a, acs: acs
-                        });
-                    }
-                });
-
-                if (rows.length > 0) {
-                    const { error: stErr } = await window.supabaseClient.from('match_player_stats').insert(rows);
-                    if (stErr) throw stErr;
+                if (mapId) {
+                    const { error: uErr } = await window.supabaseClient
+                        .from('match_maps')
+                        .update({ map_name: mapName, score_a: scoreA, score_b: scoreB })
+                        .eq('id', mapId);
+                    if (uErr) throw uErr;
+                    existingMap.map_name = mapName;
+                    existingMap.score_a = scoreA;
+                    existingMap.score_b = scoreB;
+                } else {
+                    const { data: insertedMap, error: iErr } = await window.supabaseClient
+                        .from('match_maps')
+                        .insert([{ match_id: selectedMatch.id, map_order: activeMapOrder, map_name: mapName, score_a: scoreA, score_b: scoreB }])
+                        .select()
+                        .single();
+                    if (iErr) throw iErr;
+                    mapId = insertedMap.id;
+                    currentMaps.push(insertedMap);
+                    currentMaps.sort((a, b) => a.map_order - b.map_order);
                 }
 
-                const targetMap = activeMatchMaps.find(m => m.id === activeMapId);
-                if (targetMap) { targetMap.map_name = mapName; targetMap.score_a = scoreA; targetMap.score_b = scoreB; }
+                if (cfg.hasPlayerStats) {
+                    const rowsA = collectTeamRows('A', selectedMatch.team_a_id);
+                    const rowsB = collectTeamRows('B', selectedMatch.team_b_id);
+                    const allRows = [...rowsA, ...rowsB].map(r => ({ ...r, map_id: mapId }));
 
-                showNotification("Harita ve 5v5 istatistikler güncellendi!", "success");
-                await renderMatchEditor();
+                    const { error: delErr } = await window.supabaseClient
+                        .from('match_player_stats')
+                        .delete()
+                        .eq('map_id', mapId);
+                    if (delErr) throw delErr;
+
+                    if (allRows.length > 0) {
+                        const { error: insErr } = await window.supabaseClient
+                            .from('match_player_stats')
+                            .insert(allRows);
+                        if (insErr) throw insErr;
+                    }
+                }
+
+                let seriesA = 0, seriesB = 0;
+                if (fmt === 'BO1') {
+                    const first = currentMaps.find(mp => Number(mp.map_order) === 1) || currentMaps[0];
+                    seriesA = Number(first?.score_a) || 0;
+                    seriesB = Number(first?.score_b) || 0;
+                } else {
+                    currentMaps.forEach(mp => {
+                        if ((Number(mp.score_a) || 0) > (Number(mp.score_b) || 0)) seriesA++;
+                        else if ((Number(mp.score_b) || 0) > (Number(mp.score_a) || 0)) seriesB++;
+                    });
+                }
+
+                const winnerId = status === 'completed' && seriesA !== seriesB
+                    ? (seriesA > seriesB ? selectedMatch.team_a_id : selectedMatch.team_b_id)
+                    : null;
+
+                const { error: mErr } = await window.supabaseClient
+                    .from('bracket_matches')
+                    .update({
+                        status,
+                        match_format: fmt,
+                        series_score_a: seriesA,
+                        series_score_b: seriesB,
+                        winner_id: winnerId
+                    })
+                    .eq('id', selectedMatch.id);
+                if (mErr) throw mErr;
+
+                selectedMatch.status = status;
+                selectedMatch.match_format = fmt;
+                selectedMatch.series_score_a = seriesA;
+                selectedMatch.series_score_b = seriesB;
+                selectedMatch.winner_id = winnerId;
+
+                clearPublicCaches();
+                renderMatchesList();
+                await loadMapOrder(activeMapOrder);
+                showNotification('Skor ve istatistikler başarıyla kaydedildi!', 'success');
             } catch (err) {
-                showNotification("Kaydetme hatası: " + err.message, "error");
+                console.error(err);
+                showNotification('Kayıt hatası: ' + err.message, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Kaydet';
             }
         }
 
-        async function deleteActiveMap() {
-            if (!confirm("Bu haritayı ve oyuncu istatistiklerini silmek istediğinize emin misiniz?")) return;
+        async function deleteCurrentMap(mapId) {
+            if (!confirm('Bu harita ve bağlı istatistik kayıtlarını silmek istediğinize emin misiniz?')) return;
             try {
-                await window.supabaseClient.from('match_player_stats').delete().eq('map_id', activeMapId);
-                await window.supabaseClient.from('match_maps').delete().eq('id', activeMapId);
-                activeMatchMaps = activeMatchMaps.filter(m => m.id !== activeMapId);
-                activeMapId = activeMatchMaps.length > 0 ? activeMatchMaps[0].id : null;
-                showNotification("Harita silindi.", "success");
-                await renderMatchEditor();
+                await window.supabaseClient.from('match_player_stats').delete().eq('map_id', mapId);
+                const { error } = await window.supabaseClient.from('match_maps').delete().eq('id', mapId);
+                if (error) throw error;
+
+                currentMaps = currentMaps.filter(mp => mp.id !== mapId);
+                clearPublicCaches();
+                showNotification('Harita silindi.', 'info');
+                await loadMapOrder(activeMapOrder);
             } catch (err) {
-                showNotification("Harita silinemedi: " + err.message, "error");
+                showNotification('Silinemedi: ' + err.message, 'error');
             }
         }
 

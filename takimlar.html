@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Takımlar | WE ARE ONE</title>
 
-    <meta name="description" content="WE ARE ONE topluluk takımları, güncel kadrolar ve turnuva başarıları.">
-    <meta name="keywords" content="we are one takımlar, valorant takımları, e-spor kadroları">
+    <meta name="description" content="WE ARE ONE topluluk takımları, güncel kadrolar ve oyun bazlı turnuva başarıları.">
+    <meta name="keywords" content="we are one takımlar, valorant takımları, cs2, fifa, e-spor kadroları">
     <meta name="author" content="WE ARE ONE">
     <meta name="theme-color" content="#392667">
 
@@ -34,9 +34,7 @@
             flex: 1;
         }
 
-        .teams-head {
-            margin-bottom: 26px;
-        }
+        .teams-head { margin-bottom: 26px; }
 
         .teams-kicker {
             font-family: var(--font-display);
@@ -66,10 +64,7 @@
             margin-bottom: 28px;
         }
 
-        .search-box {
-            position: relative;
-            flex: 1;
-        }
+        .search-box { position: relative; flex: 1; }
 
         .search-box i {
             position: absolute;
@@ -133,13 +128,8 @@
             box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(116, 86, 241, 0.18);
         }
 
-        .team-card.is-champ {
-            border-color: rgba(251, 191, 36, 0.36);
-        }
-
-        .team-card.is-champ:hover {
-            border-color: rgba(251, 191, 36, 0.65);
-        }
+        .team-card.is-champ { border-color: rgba(251, 191, 36, 0.36); }
+        .team-card.is-champ:hover { border-color: rgba(251, 191, 36, 0.65); }
 
         .card-hero {
             position: relative;
@@ -169,10 +159,7 @@
             transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
         }
 
-        .team-card:hover .card-backdrop {
-            transform: scale(1.06);
-            opacity: 0.48;
-        }
+        .team-card:hover .card-backdrop { transform: scale(1.06); opacity: 0.48; }
 
         .card-left {
             position: relative;
@@ -198,17 +185,8 @@
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
         }
 
-        .team-logo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .team-meta {
-            min-width: 0;
-            flex: 1;
-        }
+        .team-logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .team-meta { min-width: 0; flex: 1; }
 
         .team-title-line {
             display: flex;
@@ -235,11 +213,7 @@
             letter-spacing: 0.5px;
         }
 
-        .team-sub {
-            font-size: 13px;
-            color: var(--wao-muted);
-            font-weight: 500;
-        }
+        .team-sub { font-size: 13px; color: var(--wao-muted); font-weight: 500; }
 
         .card-right {
             position: relative;
@@ -250,6 +224,7 @@
             justify-content: space-between;
             gap: 14px;
             flex-shrink: 0;
+            max-width: 44%;
         }
 
         .award-pills {
@@ -264,35 +239,16 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-family: var(--font-display);
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 800;
             letter-spacing: 0.5px;
             white-space: nowrap;
         }
 
-        .pill-gold {
-            background: rgba(251, 191, 36, 0.14);
-            border: 1px solid rgba(251, 191, 36, 0.5);
-            color: #fde68a;
-        }
-
-        .pill-silver {
-            background: rgba(226, 232, 240, 0.12);
-            border: 1px solid rgba(226, 232, 240, 0.36);
-            color: #f1f5f9;
-        }
-
-        .pill-bronze {
-            background: rgba(251, 146, 60, 0.14);
-            border: 1px solid rgba(251, 146, 60, 0.45);
-            color: #fdba74;
-        }
-
-        .pill-tourney {
-            background: rgba(116, 86, 241, 0.18);
-            border: 1px solid rgba(157, 134, 255, 0.4);
-            color: var(--wao-accent-bright);
-        }
+        .pill-gold { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; }
+        .pill-silver { background: rgba(226, 232, 240, 0.12); border: 1px solid rgba(226, 232, 240, 0.36); color: #f1f5f9; }
+        .pill-bronze { background: rgba(251, 146, 60, 0.14); border: 1px solid rgba(251, 146, 60, 0.45); color: #fdba74; }
+        .pill-tourney { background: rgba(116, 86, 241, 0.18); border: 1px solid rgba(157, 134, 255, 0.4); color: var(--wao-accent-bright); }
 
         .view-team-cta {
             background: none;
@@ -311,10 +267,7 @@
             transition: color 0.2s ease, transform 0.2s ease;
         }
 
-        .team-card:hover .view-team-cta {
-            color: var(--wao-white);
-            transform: translateX(3px);
-        }
+        .team-card:hover .view-team-cta { color: var(--wao-white); transform: translateX(3px); }
 
         .roster-toggle {
             width: 100%;
@@ -335,16 +288,8 @@
             transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .roster-toggle:hover {
-            background: rgba(116, 86, 241, 0.12);
-            color: var(--wao-white);
-        }
-
-        .roster-toggle-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-        }
+        .roster-toggle:hover { background: rgba(116, 86, 241, 0.12); color: var(--wao-white); }
+        .roster-toggle-left { display: inline-flex; align-items: center; gap: 9px; }
 
         .roster-count-dot {
             min-width: 22px;
@@ -361,15 +306,8 @@
             justify-content: center;
         }
 
-        .roster-chevron {
-            font-size: 11px;
-            transition: transform 0.25s ease;
-        }
-
-        .team-card.drawer-open .roster-chevron {
-            transform: rotate(180deg);
-            color: var(--wao-cyan);
-        }
+        .roster-chevron { font-size: 11px; transition: transform 0.25s ease; }
+        .team-card.drawer-open .roster-chevron { transform: rotate(180deg); color: var(--wao-cyan); }
 
         .roster-drawer {
             display: none;
@@ -378,15 +316,8 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .team-card.drawer-open .roster-drawer {
-            display: block;
-            animation: drawerFade 0.22s ease;
-        }
-
-        @keyframes drawerFade {
-            from { opacity: 0; transform: translateY(-4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .team-card.drawer-open .roster-drawer { display: block; animation: drawerFade 0.22s ease; }
+        @keyframes drawerFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
         .drawer-roster-grid {
             display: grid;
@@ -403,6 +334,14 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 8px;
             min-width: 0;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .drawer-player:hover {
+            border-color: var(--wao-cyan);
+            background: rgba(57, 38, 103, 0.36);
+            transform: translateY(-1px);
         }
 
         .drawer-player img {
@@ -414,35 +353,10 @@
             flex-shrink: 0;
         }
 
-        .dp-info {
-            min-width: 0;
-            flex: 1;
-        }
-
-        .dp-ign {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--wao-white);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .dp-user {
-            display: block;
-            font-size: 11px;
-            color: var(--wao-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .cap-icon {
-            color: #fbbf24;
-            font-size: 11px;
-            flex-shrink: 0;
-        }
+        .dp-info { min-width: 0; flex: 1; }
+        .dp-ign { display: block; font-size: 12.5px; font-weight: 700; color: var(--wao-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dp-user { display: block; font-size: 11px; color: var(--wao-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cap-icon { color: #fbbf24; font-size: 11px; flex-shrink: 0; }
 
         .empty-state {
             grid-column: 1 / -1;
@@ -515,28 +429,9 @@
             flex-shrink: 0;
         }
 
-        .modal-banner-info {
-            position: relative;
-            z-index: 2;
-            min-width: 0;
-        }
-
-        .modal-banner-info h2 {
-            font-family: var(--font-display);
-            font-size: clamp(1.1rem, 2.4vw, 1.5rem);
-            font-weight: 900;
-            color: var(--wao-white);
-            margin: 0 0 6px;
-        }
-
-        .modal-banner-sub {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--wao-silver);
-        }
+        .modal-banner-info { position: relative; z-index: 2; min-width: 0; }
+        .modal-banner-info h2 { font-family: var(--font-display); font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 900; color: var(--wao-white); margin: 0 0 6px; }
+        .modal-banner-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--wao-silver); }
 
         .modal-tag-pill {
             padding: 3px 10px;
@@ -567,10 +462,7 @@
         }
 
         .modal-close:hover { background: rgba(255, 30, 86, 0.22); color: #ff6b8b; }
-
-        .modal-body {
-            padding: 24px 26px 28px;
-        }
+        .modal-body { padding: 24px 26px 28px; }
 
         .modal-section-title {
             font-family: var(--font-display);
@@ -585,12 +477,14 @@
             gap: 8px;
         }
 
-        .achievements-list {
+        .modal-trophy-summary {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 26px;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
         }
+
+        .achievements-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
 
         .ach-row {
             display: flex;
@@ -606,58 +500,24 @@
             transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .ach-row:hover {
-            border-color: var(--wao-cyan);
-            background: rgba(57, 38, 103, 0.26);
-        }
+        .ach-row:hover { border-color: var(--wao-cyan); background: rgba(57, 38, 103, 0.26); }
+        .ach-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .ach-name { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--wao-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ach-game { font-size: 11.5px; color: var(--wao-muted); }
 
-        .ach-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
+        .modal-roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
-        .ach-name {
-            font-family: var(--font-display);
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--wao-white);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .ach-game {
-            font-size: 11.5px;
-            color: var(--wao-muted);
-        }
-
-        .modal-roster-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        @media (max-width: 980px) {
-            .teams-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 980px) { .teams-grid { grid-template-columns: 1fr; } }
 
         @media (max-width: 680px) {
             .search-row { flex-direction: column; align-items: stretch; gap: 10px; }
             .search-box input { font-size: 16px; }
             .teams-count-label { text-align: right; }
 
-            .card-hero {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 16px;
-                gap: 14px;
-            }
-
+            .card-hero { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
             .card-backdrop { width: 100%; opacity: 0.22; }
-
             .card-right {
+                max-width: none;
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
@@ -716,85 +576,53 @@
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
 
-<script>
-        const TEAMS_CACHE_KEY = 'wao_teams_dir_v2';
+    <script>
+        const TEAMS_CACHE_KEY = 'wao_teams_dir_v3';
         let allTeamsData = [];
         const openDrawers = new Set();
 
-        const DEFAULT_TEAM_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
-            '<defs>' +
-            '<radialGradient id="bg" cx="50%" cy="35%" r="70%">' +
-            '<stop offset="0%" stop-color="#271952"/>' +
-            '<stop offset="100%" stop-color="#090614"/>' +
-            '</radialGradient>' +
-            '<linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">' +
-            '<stop offset="0%" stop-color="#00f0ff"/>' +
-            '<stop offset="55%" stop-color="#7456f1"/>' +
-            '<stop offset="100%" stop-color="#392667"/>' +
-            '</linearGradient>' +
-            '</defs>' +
-            '<rect width="128" height="128" fill="url(#bg)"/>' +
-            '<path d="M12 24V12h12M116 24V12h-12M12 104v12h12M116 104v12h-12" fill="none" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="2.5" stroke-linecap="round"/>' +
-            '<path d="M64 22 L98 35 L98 63 C98 85 83.5 101.5 64 108 C44.5 101.5 30 85 30 63 L30 35 Z" fill="#130c29" stroke="url(#shield)" stroke-width="3.5"/>' +
-            '<path d="M53 53 C53 45 58 42 64.5 42 C71 42 75 46 75 51.5 C75 56.5 71 59 67.5 61 C65 62.5 64 64 64 67.5 L64 69" fill="none" stroke="#f8f9fc" stroke-width="5" stroke-linecap="round"/>' +
-            '<circle cx="64" cy="79" r="3.5" fill="#00f0ff"/>' +
-            '</svg>'
-        );
-
-        const DEFAULT_PLAYER_AVATAR = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
-            '<defs>' +
-            '<radialGradient id="pbg" cx="50%" cy="30%" r="75%">' +
-            '<stop offset="0%" stop-color="#2b1b59"/>' +
-            '<stop offset="100%" stop-color="#0a0716"/>' +
-            '</radialGradient>' +
-            '</defs>' +
-            '<rect width="96" height="96" fill="url(#pbg)"/>' +
-            '<circle cx="48" cy="36" r="15" fill="#cbd0e0" fill-opacity="0.88" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.5"/>' +
-            '<path d="M20 84 C20 65 32 56 48 56 C64 56 76 65 76 84" fill="#cbd0e0" fill-opacity="0.88"/>' +
-            '</svg>'
-        );
-
-        window.applyDefaultLogo = function(img) {
-            img.onerror = null;
-            img.src = DEFAULT_TEAM_LOGO;
-        };
-
-        window.applyDefaultAvatar = function(img) {
-            img.onerror = null;
-            img.src = DEFAULT_PLAYER_AVATAR;
-        };
-
-        function escapeHtml(val) {
-            return String(val ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function safeImgUrl(url, fallback) {
-            if (!url || typeof url !== 'string') return fallback;
-            const trimmed = url.trim();
-            if (!trimmed || /["'<>]/.test(trimmed) || /unknown\.webp$/i.test(trimmed)) return fallback;
-            if (/^https:\/\//i.test(trimmed) || /^img\//i.test(trimmed)) return escapeHtml(trimmed);
-            return fallback;
+        function formatTeamGamesSub(team) {
+            const games = Array.isArray(team.games) && team.games.length > 0
+                ? team.games.map(g => window.waoGameFull(g))
+                : [];
+            const gameText = games.length > 0 ? games.join(' · ') : 'Çoklu Oyun';
+            return `${gameText} • ${Number(team.player_count) || 0} oyuncu`;
         }
 
         function buildAwardPillsHtml(t) {
-            const pills = [];
-            if (t.first_count > 0) pills.push(`<span class="award-pill pill-gold">1.lik × ${t.first_count}</span>`);
-            if (t.second_count > 0) pills.push(`<span class="award-pill pill-silver">2.lik × ${t.second_count}</span>`);
-            if (t.third_count > 0) pills.push(`<span class="award-pill pill-bronze">3.lik × ${t.third_count}</span>`);
-            if (pills.length === 0 && t.tournaments_count > 0) {
-                pills.push(`<span class="award-pill pill-tourney">${t.tournaments_count} Turnuva</span>`);
+            const esc = window.waoEscapeHtml;
+            const groups = window.waoBuildAchievementGroups(t.achievements || []);
+            const pills = groups.slice(0, 3).map(g => {
+                const cls = g.placement === 1 ? 'pill-gold' : (g.placement === 2 ? 'pill-silver' : 'pill-bronze');
+                return `<span class="award-pill ${cls}">${esc(g.short)} ${g.placement}.lik × ${g.count}</span>`;
+            });
+            if (pills.length === 0 && (Number(t.tournaments_count) || 0) > 0) {
+                pills.push(`<span class="award-pill pill-tourney">${Number(t.tournaments_count)} Turnuva</span>`);
             }
             return pills.join('');
         }
 
+        function buildPlayerItemHtml(p) {
+            const esc = window.waoEscapeHtml;
+            const display = p.ign || p.username || 'Oyuncu';
+            const sub = p.ign ? `@${p.username}` : '';
+            const av = esc(window.getSafePlayerAvatar(p.avatar_url));
+            const uidAttr = p.user_id ? `data-player-id="${esc(p.user_id)}"` : '';
+            const unameAttr = `data-player-username="${esc(p.username || '')}"`;
+
+            return `
+                <div class="drawer-player" ${uidAttr} ${unameAttr} title="Oyuncu künyesini gör">
+                    <img src="${av}" loading="lazy" decoding="async" onerror="applyDefaultAvatar(this)" alt="">
+                    <div class="dp-info">
+                        <span class="dp-ign">${esc(display)}</span>
+                        ${sub ? `<span class="dp-user">${esc(sub)}</span>` : ''}
+                    </div>
+                    ${p.is_captain ? '<i class="fas fa-crown cap-icon" title="Takım Kaptanı"></i>' : ''}
+                </div>`;
+        }
+
         function renderTeams() {
+            const esc = window.waoEscapeHtml;
             const grid = document.getElementById('teamsGrid');
             const countLabel = document.getElementById('teamsCountLabel');
             const q = (document.getElementById('teamSearchInput').value || '').trim().toLowerCase();
@@ -803,45 +631,29 @@
                 if (!q) return true;
                 const nameMatch = (t.name || '').toLowerCase().includes(q);
                 const tagMatch = (t.tag || '').toLowerCase().includes(q);
-                const gameMatch = (t.game || '').toLowerCase().includes(q);
+                const gamesMatch = (t.games || []).some(g => String(g).toLowerCase().includes(q));
                 const rosterMatch = (t.roster || []).some(p =>
                     (p.username || '').toLowerCase().includes(q) || (p.ign || '').toLowerCase().includes(q)
                 );
-                return nameMatch || tagMatch || gameMatch || rosterMatch;
+                return nameMatch || tagMatch || gamesMatch || rosterMatch;
             });
 
             countLabel.textContent = `${filtered.length} takım`;
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">${q ? `"${escapeHtml(q)}" aramasına uygun takım bulunamadı.` : 'Henüz kayıtlı takım bulunmuyor.'}</div>`;
+                grid.innerHTML = `<div class="empty-state">${q ? `"${esc(q)}" aramasına uygun takım bulunamadı.` : 'Henüz kayıtlı takım bulunmuyor.'}</div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(t => {
-                const logo = safeImgUrl(t.logo_url, DEFAULT_TEAM_LOGO);
-                const safeName = escapeHtml(t.name);
-                const safeTag = escapeHtml(t.tag);
-                const safeGame = escapeHtml(t.game || 'Valorant');
-                const safeId = escapeHtml(t.id);
+                const logo = esc(window.getSafeTeamLogo(t.logo_url));
+                const safeName = esc(t.name);
+                const safeTag = esc(t.tag);
+                const safeId = esc(t.id);
                 const playerCount = Number(t.player_count) || 0;
                 const isOpen = openDrawers.has(t.id);
                 const isChamp = (Number(t.first_count) || 0) > 0;
-
-                const rosterHtml = (t.roster || []).map(p => {
-                    const display = p.ign || p.username || 'Oyuncu';
-                    const sub = p.ign ? `@${p.username}` : '';
-                    const av = safeImgUrl(p.avatar_url, DEFAULT_PLAYER_AVATAR);
-
-                    return `
-                        <div class="drawer-player">
-                            <img src="${av}" loading="lazy" decoding="async" onerror="applyDefaultAvatar(this)" alt="">
-                            <div class="dp-info">
-                                <span class="dp-ign" title="${escapeHtml(display)}">${escapeHtml(display)}</span>
-                                ${sub ? `<span class="dp-user">${escapeHtml(sub)}</span>` : ''}
-                            </div>
-                            ${p.is_captain ? '<i class="fas fa-crown cap-icon" title="Takım Kaptanı"></i>' : ''}
-                        </div>`;
-                }).join('');
+                const rosterHtml = (t.roster || []).map(buildPlayerItemHtml).join('');
 
                 return `
                     <article class="team-card ${isChamp ? 'is-champ' : ''} ${isOpen ? 'drawer-open' : ''}" data-card-id="${safeId}">
@@ -857,7 +669,7 @@
                                         <span class="team-name">${safeName}</span>
                                         <span class="team-tag">[${safeTag}]</span>
                                     </div>
-                                    <div class="team-sub">${safeGame} • ${playerCount} oyuncu</div>
+                                    <div class="team-sub">${esc(formatTeamGamesSub(t))}</div>
                                 </div>
                             </div>
 
@@ -902,12 +714,22 @@
             const t = allTeamsData.find(item => item.id === teamId);
             if (!t) return;
 
-            const logo = safeImgUrl(t.logo_url, DEFAULT_TEAM_LOGO);
-            const safeName = escapeHtml(t.name);
-            const safeTag = escapeHtml(t.tag);
-            const safeGame = escapeHtml(t.game || 'Valorant');
+            const esc = window.waoEscapeHtml;
+            const logo = esc(window.getSafeTeamLogo(t.logo_url));
+            const safeName = esc(t.name);
+            const safeTag = esc(t.tag);
             const achievements = Array.isArray(t.achievements) ? t.achievements : [];
             const roster = Array.isArray(t.roster) ? t.roster : [];
+
+            const groups = window.waoBuildAchievementGroups(achievements);
+            const summaryHtml = groups.length > 0
+                ? `<div class="modal-trophy-summary">
+                       ${groups.map(g => {
+                           const cls = g.placement === 1 ? 'pill-gold' : (g.placement === 2 ? 'pill-silver' : 'pill-bronze');
+                           return `<span class="award-pill ${cls}" style="padding:5px 12px; font-size:10px;"><i class="fas fa-trophy" style="margin-right:4px;"></i>${esc(g.label)}</span>`;
+                       }).join('')}
+                   </div>`
+                : '';
 
             const achHtml = achievements.length > 0
                 ? achievements.map(a => {
@@ -921,30 +743,14 @@
                             <div class="ach-left">
                                 ${badge}
                                 <div style="min-width:0;">
-                                    <div class="ach-name">${escapeHtml(a.tournament_name)}</div>
-                                    <div class="ach-game">${escapeHtml(a.game || 'Valorant')}</div>
+                                    <div class="ach-name">${esc(a.tournament_name)}</div>
+                                    <div class="ach-game">${esc(window.waoGameFull(a.game))}</div>
                                 </div>
                             </div>
                             <i class="fas fa-chevron-right" style="color:var(--wao-cyan); font-size:12px;"></i>
                         </a>`;
                 }).join('')
                 : '<div style="color:var(--wao-muted); font-size:13px; padding:12px 14px; background:rgba(5,3,10,0.5); border:1px solid var(--wao-border); border-radius:10px;">Henüz tamamlanmış bir turnuva kaydı bulunmuyor.</div>';
-
-            const rosterHtml = roster.map(p => {
-                const display = p.ign || p.username || 'Oyuncu';
-                const sub = p.ign ? `@${p.username}` : '';
-                const av = safeImgUrl(p.avatar_url, DEFAULT_PLAYER_AVATAR);
-
-                return `
-                    <div class="drawer-player">
-                        <img src="${av}" decoding="async" onerror="applyDefaultAvatar(this)" alt="">
-                        <div class="dp-info">
-                            <span class="dp-ign">${escapeHtml(display)}</span>
-                            ${sub ? `<span class="dp-user">${escapeHtml(sub)}</span>` : ''}
-                        </div>
-                        ${p.is_captain ? '<i class="fas fa-crown cap-icon" title="Takım Kaptanı"></i>' : ''}
-                    </div>`;
-            }).join('');
 
             document.getElementById('teamModalContent').innerHTML = `
                 <div class="modal-banner">
@@ -954,17 +760,18 @@
                         <h2>${safeName}</h2>
                         <div class="modal-banner-sub">
                             <span class="modal-tag-pill">[${safeTag}]</span>
-                            <span>${safeGame} • ${Number(t.player_count) || 0} Oyuncu</span>
+                            <span>${esc(formatTeamGamesSub(t))}</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="modal-body">
                     <h3 class="modal-section-title"><i class="fas fa-trophy"></i> Turnuva Başarıları</h3>
+                    ${summaryHtml}
                     <div class="achievements-list">${achHtml}</div>
 
-                    <h3 class="modal-section-title"><i class="fas fa-users"></i> Güncel Kadro</h3>
-                    <div class="modal-roster-grid">${rosterHtml}</div>
+                    <h3 class="modal-section-title"><i class="fas fa-users"></i> Güncel Kadro <span style="font-size:9px; color:var(--wao-muted); font-weight:600; letter-spacing:0.6px; margin-left:auto;">KÜNYE İÇİN OYUNCUYA TIKLA</span></h3>
+                    <div class="modal-roster-grid">${roster.map(buildPlayerItemHtml).join('')}</div>
                 </div>`;
 
             document.getElementById('teamProfileModal').classList.add('open');
@@ -973,8 +780,19 @@
 
         function closeTeamModal() {
             document.getElementById('teamProfileModal').classList.remove('open');
-            document.body.style.overflow = '';
+            const pc = document.getElementById('waoPlayerCardOverlay');
+            if (!pc || !pc.classList.contains('open')) document.body.style.overflow = '';
         }
+
+        document.addEventListener('click', (e) => {
+            const playerEl = e.target.closest('.drawer-player[data-player-id], .drawer-player[data-player-username]');
+            if (!playerEl) return;
+            e.stopPropagation();
+            window.openPlayerCard({
+                userId: playerEl.dataset.playerId || null,
+                username: playerEl.dataset.playerUsername || null
+            });
+        });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && document.getElementById('teamProfileModal').classList.contains('open')) {

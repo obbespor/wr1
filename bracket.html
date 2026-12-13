@@ -1126,7 +1126,7 @@
         </section>
 
         <div id="emptyTourneyNotice" style="display:none; text-align:center; padding:64px 20px; color:var(--wao-muted);">
-            Şu an listelenecek bir turnuva bulunmuyor.
+            Şu an fikstürü yayınlanmış aktif veya tamamlanan bir turnuva bulunmuyor.
         </div>
     </main>
 
@@ -1152,7 +1152,7 @@
     <script src="js/app.js"></script>
 
     <script>
-        const BRACKET_CACHE_PREFIX = 'wao_bracket_v3_';
+        const BRACKET_CACHE_PREFIX = 'wao_bracket_v4_';
 
         const KNOCKOUT_CONFIGS = {
             single_16: {
@@ -1209,12 +1209,18 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function safeImgUrl(url, fallback = 'img/unknown.webp') {
-            if (!url || typeof url !== 'string') return fallback;
+        function getDefaultTeamLogo() {
+            return window.WAO_DEFAULT_TEAM_LOGO || 'img/wao-logo.png';
+        }
+
+        function safeLogoUrl(url) {
+            if (window.getSafeTeamLogo) return escapeHtml(window.getSafeTeamLogo(url));
+            const fb = getDefaultTeamLogo();
+            if (!url || typeof url !== 'string') return fb;
             const trimmed = url.trim();
-            if (/["'<>]/.test(trimmed)) return fallback;
+            if (/["'<>()]/.test(trimmed) || /unknown\.webp/i.test(trimmed)) return fb;
             if (/^https:\/\//i.test(trimmed) || /^img\//i.test(trimmed)) return escapeHtml(trimmed);
-            return fallback;
+            return fb;
         }
 
         function getStatusLabel(status) {
@@ -1225,12 +1231,13 @@
         }
 
         function getTeamDisplay(teamId) {
-            if (!teamId) return { name: 'Belirlenmedi', logo_url: 'img/unknown.webp', isTbd: true };
+            const fb = getDefaultTeamLogo();
+            if (!teamId) return { name: 'Belirlenmedi', logo_url: fb, isTbd: true };
             const found = currentTourneyTeamMap[teamId] || globalTeamMap[teamId];
-            if (!found) return { name: 'Belirlenmedi', logo_url: 'img/unknown.webp', isTbd: true };
+            if (!found) return { name: 'Belirlenmedi', logo_url: fb, isTbd: true };
             return {
                 name: found.name || 'Takım',
-                logo_url: safeImgUrl(found.logo_url, 'img/unknown.webp'),
+                logo_url: safeLogoUrl(found.logo_url),
                 isTbd: false
             };
         }
@@ -1265,7 +1272,9 @@
             allTournaments = Array.isArray(bundle.tournaments) ? bundle.tournaments : [];
 
             if (allTournaments.length === 0) {
-                document.getElementById('tourneySubtitle').innerText = 'Henüz turnuva bulunmuyor';
+                document.getElementById('tourneySubtitle').innerText = 'Aktif fikstür bulunmuyor';
+                document.getElementById('formatPill').style.display = 'none';
+                document.getElementById('tourneySwitcherBar').style.display = 'none';
                 document.getElementById('emptyTourneyNotice').style.display = 'block';
                 document.getElementById('knockoutToolbar').style.display = 'none';
                 document.getElementById('knockoutSection').style.display = 'none';
@@ -1318,7 +1327,7 @@
                     id: app.team_id,
                     name: snap?.name || live.name || 'Bilinmiyor',
                     tag: snap?.tag || live.tag || '',
-                    logo_url: snap?.logo_url || live.logo_url || 'img/unknown.webp'
+                    logo_url: snap?.logo_url || live.logo_url || null
                 };
             });
 
@@ -1455,6 +1464,7 @@
             const canvas = document.getElementById('treeCanvas');
             const totalRounds = currentBracketRounds.length;
             const q = currentSearchQuery.trim().toLowerCase();
+            const fbLogo = getDefaultTeamLogo();
 
             canvas.innerHTML = currentBracketRounds.map((roundObj, rIdx) => {
                 const isFirst = rIdx === 0;
@@ -1474,14 +1484,14 @@
                                     </div>
                                     <div class="tm-team-row">
                                         <div class="tm-team-ident">
-                                            <img src="img/unknown.webp" loading="lazy" decoding="async" alt="">
+                                            <img src="${fbLogo}" loading="lazy" decoding="async" alt="">
                                             <span class="tm-team-name is-tbd">Bekleniyor</span>
                                         </div>
                                         <span class="tm-score">-</span>
                                     </div>
                                     <div class="tm-team-row">
                                         <div class="tm-team-ident">
-                                            <img src="img/unknown.webp" loading="lazy" decoding="async" alt="">
+                                            <img src="${fbLogo}" loading="lazy" decoding="async" alt="">
                                             <span class="tm-team-name is-tbd">Bekleniyor</span>
                                         </div>
                                         <span class="tm-score">-</span>
@@ -1521,14 +1531,14 @@
                                 </div>
                                 <div class="tm-team-row ${aWin ? 'is-winner' : (bWin ? 'is-loser' : '')}">
                                     <div class="tm-team-ident">
-                                        <img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt="">
+                                        <img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="">
                                         <span class="tm-team-name ${tA.isTbd ? 'is-tbd' : ''}" title="${safeNameA}">${safeNameA}</span>
                                     </div>
                                     <span class="tm-score">${match.isCompleted || match.isLive ? match.display_score_a : '-'}</span>
                                 </div>
                                 <div class="tm-team-row ${bWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                                     <div class="tm-team-ident">
-                                        <img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt="">
+                                        <img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="">
                                         <span class="tm-team-name ${tB.isTbd ? 'is-tbd' : ''}" title="${safeNameB}">${safeNameB}</span>
                                     </div>
                                     <span class="tm-score">${match.isCompleted || match.isLive ? match.display_score_b : '-'}</span>
@@ -1589,6 +1599,7 @@
 
         function buildMobileMatchCard(roundObj, match, order) {
             const isFinal = roundObj.key === 'FINAL';
+            const fbLogo = getDefaultTeamLogo();
 
             if (!match) {
                 return `
@@ -1598,11 +1609,11 @@
                             <span>${escapeHtml(roundObj.format)} • BEKLENİYOR</span>
                         </div>
                         <div class="mm-row">
-                            <div class="mm-team"><img src="img/unknown.webp" loading="lazy" decoding="async" alt=""><span class="is-tbd">Eşleşme Bekleniyor</span></div>
+                            <div class="mm-team"><img src="${fbLogo}" loading="lazy" decoding="async" alt=""><span class="is-tbd">Eşleşme Bekleniyor</span></div>
                             <span class="mm-score">-</span>
                         </div>
                         <div class="mm-row">
-                            <div class="mm-team"><img src="img/unknown.webp" loading="lazy" decoding="async" alt=""><span class="is-tbd">Eşleşme Bekleniyor</span></div>
+                            <div class="mm-team"><img src="${fbLogo}" loading="lazy" decoding="async" alt=""><span class="is-tbd">Eşleşme Bekleniyor</span></div>
                             <span class="mm-score">-</span>
                         </div>
                     </div>`;
@@ -1629,14 +1640,14 @@
                     </div>
                     <div class="mm-row ${aWin ? 'is-winner' : (bWin ? 'is-loser' : '')}">
                         <div class="mm-team">
-                            <img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt="">
+                            <img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="">
                             <span class="${tA.isTbd ? 'is-tbd' : ''}">${escapeHtml(tA.name)}</span>
                         </div>
                         <span class="mm-score">${match.isCompleted || match.isLive ? match.display_score_a : '-'}</span>
                     </div>
                     <div class="mm-row ${bWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                         <div class="mm-team">
-                            <img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt="">
+                            <img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt="">
                             <span class="${tB.isTbd ? 'is-tbd' : ''}">${escapeHtml(tB.name)}</span>
                         </div>
                         <span class="mm-score">${match.isCompleted || match.isLive ? match.display_score_b : '-'}</span>
@@ -1778,7 +1789,7 @@
 
             tbody.innerHTML = arr.map((team, idx) => `
                 <tr class="${idx < 2 ? 'qualified' : ''}">
-                    <td class="team-cell"><img src="${team.logo}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt=""> ${escapeHtml(team.name)}</td>
+                    <td class="team-cell"><img src="${team.logo}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt=""> ${escapeHtml(team.name)}</td>
                     <td>${team.played}</td>
                     <td>${team.wins}</td>
                     <td>${team.losses}</td>
@@ -1813,9 +1824,9 @@
                     <div class="match-card ${m.isClickable ? 'clickable-card' : 'match-pending'} ${isFinal ? 'hud-pulse' : ''}" ${dataAttr}>
                         ${dateStr ? `<div class="match-date">${dateStr}</div>` : ''}
                         <div class="match-teams">
-                            <div class="m-team"><img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt=""><span>${escapeHtml(tA.name)}</span></div>
+                            <div class="m-team"><img src="${tA.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt=""><span>${escapeHtml(tA.name)}</span></div>
                             ${scoreArea}
-                            <div class="m-team right"><img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt=""><span>${escapeHtml(tB.name)}</span></div>
+                            <div class="m-team right"><img src="${tB.logo_url}" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt=""><span>${escapeHtml(tB.name)}</span></div>
                         </div>
                     </div>`;
             }
@@ -1847,10 +1858,8 @@
                 if (!rawMatch) throw new Error("Maç verisi bulunamadı.");
 
                 const rKey = normalizeRoundKey(rawMatch.round_name);
-                let correctFormat = rawMatch.match_format || 'BO1';
-                if (rKey === 'FINAL') correctFormat = 'BO5';
-                else if (rKey === 'SF' || rKey === 'QF') correctFormat = 'BO3';
-                else if (['R64', 'R32', 'R16', 'GA', 'GB'].includes(rKey)) correctFormat = 'BO1';
+                const correctFormat = rawMatch.match_format
+                    || (rKey === 'FINAL' ? 'BO5' : (rKey === 'SF' || rKey === 'QF' ? 'BO3' : 'BO1'));
 
                 globalCurrentDetailedMatch = { ...rawMatch, match_format: correctFormat };
 
@@ -1932,37 +1941,78 @@
             }
         }
 
+        function getActiveBracketGameKey() {
+            const g = String(activeTournament?.game || 'VALORANT').toUpperCase();
+            if (g.includes('CS')) return 'cs2';
+            if (g.includes('FIFA') || g.includes('FC')) return 'fifa';
+            if (g.includes('LOL') || g.includes('LEAGUE')) return 'lol';
+            return 'valorant';
+        }
+
         async function loadDetailedStats(mapId) {
             const tableArea = document.getElementById('modalStatsTableContainer');
-            tableArea.innerHTML = '<div style="color:var(--wao-muted); text-align:center; padding:24px;"><i class="fas fa-spinner fa-spin"></i> Oyuncu Verileri Çekiliyor...</div>';
+            tableArea.innerHTML = '<div style="color:var(--wao-muted); text-align:center; padding:24px;"><i class="fas fa-spinner fa-spin"></i> Veriler Çekiliyor...</div>';
 
             try {
+                const gameKey = getActiveBracketGameKey();
                 const teamAId = globalCurrentDetailedMatch.team_a_id;
                 const teamBId = globalCurrentDetailedMatch.team_b_id;
-
-                const [{ data: mapData }, { data: allStats, error: statsError }] = await Promise.all([
-                    window.supabaseClient.from('match_maps').select('score_a, score_b, map_name').eq('id', mapId).single(),
-                    window.supabaseClient.from('match_player_stats').select('user_id, team_id, agent_name, in_game_name, kills, deaths, assists, acs').eq('map_id', mapId)
-                ]);
-
-                if (statsError) throw statsError;
-                updateModalHeaderScore(mapData.map_name, mapData.score_a, mapData.score_b);
-
-                const teamAStats = (allStats || []).filter(s => s.team_id === teamAId).sort((a, b) => (b.acs || 0) - (a.acs || 0));
-                const teamBStats = (allStats || []).filter(s => s.team_id === teamBId).sort((a, b) => (b.acs || 0) - (a.acs || 0));
-
                 const tA = getTeamDisplay(teamAId);
                 const tB = getTeamDisplay(teamBId);
+
+                const { data: mapData, error: mapErr } = await window.supabaseClient
+                    .from('match_maps')
+                    .select('score_a, score_b, map_name')
+                    .eq('id', mapId)
+                    .single();
+                if (mapErr) throw mapErr;
+
+                updateModalHeaderScore(mapData.map_name, mapData.score_a, mapData.score_b);
+
+                if (gameKey === 'fifa') {
+                    tableArea.innerHTML = `
+                        <div style="text-align:center; padding:36px 18px; background:rgba(255,255,255,0.02); border:1px solid var(--wao-border);">
+                            <div style="display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; margin-bottom:14px;">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <img src="${tA.logo_url}" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" onerror="applyDefaultLogo(this)" alt="">
+                                    <strong style="font-family:var(--font-display); font-size:15px; color:var(--grup-a-renk);">${escapeHtml(tA.name)}</strong>
+                                </div>
+                                <div style="font-family:var(--font-display); font-size:28px; font-weight:900; color:var(--wao-white);">
+                                    ${Number(mapData.score_a) || 0} - ${Number(mapData.score_b) || 0}
+                                </div>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <strong style="font-family:var(--font-display); font-size:15px; color:var(--grup-b-renk);">${escapeHtml(tB.name)}</strong>
+                                    <img src="${tB.logo_url}" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" onerror="applyDefaultLogo(this)" alt="">
+                                </div>
+                            </div>
+                            <p style="color:var(--wao-muted); font-size:13px; margin:0;">FIFA / EA FC karşılaşması resmi maç skoru.</p>
+                        </div>`;
+                    return;
+                }
+
+                const { data: allStats, error: statsError } = await window.supabaseClient
+                    .from('match_player_stats')
+                    .select('user_id, team_id, agent_name, in_game_name, kills, deaths, assists, acs')
+                    .eq('map_id', mapId);
+
+                if (statsError) throw statsError;
+
+                const sortFn = gameKey === 'lol'
+                    ? (a, b) => ((b.kills || 0) + (b.assists || 0)) - ((a.kills || 0) + (a.assists || 0))
+                    : (a, b) => (b.acs || 0) - (a.acs || 0);
+
+                const teamAStats = (allStats || []).filter(s => s.team_id === teamAId).sort(sortFn);
+                const teamBStats = (allStats || []).filter(s => s.team_id === teamBId).sort(sortFn);
 
                 tableArea.innerHTML = `
                     <div class="teams-scoreboard-container">
                         <div class="team-a-col">
                             <div class="team-title-row team-a">${escapeHtml(tA.name)}</div>
-                            ${createStatsTableHtml(teamAStats)}
+                            ${createStatsTableHtml(teamAStats, gameKey)}
                         </div>
                         <div class="team-b-col">
                             <div class="team-title-row team-b">${escapeHtml(tB.name)}</div>
-                            ${createStatsTableHtml(teamBStats)}
+                            ${createStatsTableHtml(teamBStats, gameKey)}
                         </div>
                     </div>`;
             } catch (err) {
@@ -1971,37 +2021,59 @@
             }
         }
 
-        function createStatsTableHtml(statsArray) {
+        function createStatsTableHtml(statsArray, gameKey = 'valorant') {
+            const isCs2 = gameKey === 'cs2';
+            const isLol = gameKey === 'lol';
+            const metricHead = isCs2 ? 'ADR' : (isLol ? 'KDA' : 'ACS');
+            const colSpan = isCs2 ? 5 : 6;
+
             let html = `
                 <table class="scoreboard-table">
                     <thead>
                         <tr>
-                            <th class="td-agent">AJAN</th>
+                            ${isCs2 ? '' : `<th class="td-agent">${isLol ? 'ŞAMP.' : 'AJAN'}</th>`}
                             <th class="td-name">OYUNCU</th>
                             <th class="k-cell">K</th>
                             <th class="d-cell">D</th>
                             <th class="a-cell">A</th>
-                            <th class="acs-cell">ACS</th>
+                            <th class="acs-cell">${metricHead}</th>
                         </tr>
                     </thead>
                     <tbody>`;
 
             if (!statsArray || statsArray.length === 0) {
-                html += '<tr><td colspan="6" style="text-align:center; color:var(--wao-muted); padding:20px;">Bu harita için oyuncu verisi girilmemiş.</td></tr>';
+                html += `<tr><td colspan="${colSpan}" style="text-align:center; color:var(--wao-muted); padding:20px;">Bu maç için oyuncu verisi girilmemiş.</td></tr>`;
             } else {
                 statsArray.forEach(p => {
-                    const cleanAgent = (p.agent_name || 'unknown').replace(/[^a-zA-Z0-9]/g, '');
-                    let agentName = cleanAgent ? cleanAgent.charAt(0).toUpperCase() + cleanAgent.slice(1).toLowerCase() : 'Unknown';
-                    if (agentName.toLowerCase() === 'kayo') agentName = 'Kayo';
+                    let firstCell = '';
+                    if (!isCs2) {
+                        if (isLol) {
+                            firstCell = `<td class="td-agent" style="font-size:11px; color:var(--wao-cyan); font-weight:700;">${escapeHtml(p.agent_name || '-')}</td>`;
+                        } else {
+                            const cleanAgent = (p.agent_name || 'unknown').replace(/[^a-zA-Z0-9]/g, '');
+                            let agentName = cleanAgent ? cleanAgent.charAt(0).toUpperCase() + cleanAgent.slice(1).toLowerCase() : 'Unknown';
+                            if (agentName.toLowerCase() === 'kayo') agentName = 'Kayo';
+                            firstCell = `<td class="td-agent"><img src="img/imgagents/${escapeHtml(agentName)}.webp" class="agent-score-icon" loading="lazy" decoding="async" onerror="applyDefaultLogo(this)" alt=""></td>`;
+                        }
+                    }
+
+                    const k = Number(p.kills) || 0;
+                    const d = Number(p.deaths) || 0;
+                    const a = Number(p.assists) || 0;
+                    const lastMetric = isLol
+                        ? (d > 0 ? ((k + a) / d).toFixed(2) : (k + a).toFixed(1))
+                        : (Number(p.acs) || 0);
+
+                    const clickAttr = p.user_id ? `style="cursor:pointer;" onclick="openPlayerCard({ userId: '${escapeHtml(p.user_id)}' })" title="Oyuncu künyesini gör"` : '';
 
                     html += `
-                        <tr>
-                            <td class="td-agent"><img src="img/imgagents/${escapeHtml(agentName)}.webp" class="agent-score-icon" loading="lazy" decoding="async" onerror="this.src='img/unknown.webp'" alt=""></td>
+                        <tr ${clickAttr}>
+                            ${firstCell}
                             <td class="td-name">${escapeHtml(p.in_game_name || 'Bilinmiyor')}</td>
-                            <td class="k-cell">${Number(p.kills) || 0}</td>
-                            <td class="d-cell">${Number(p.deaths) || 0}</td>
-                            <td class="a-cell">${Number(p.assists) || 0}</td>
-                            <td class="acs-cell">${Number(p.acs) || 0}</td>
+                            <td class="k-cell">${k}</td>
+                            <td class="d-cell">${d}</td>
+                            <td class="a-cell">${a}</td>
+                            <td class="acs-cell">${lastMetric}</td>
                         </tr>`;
                 });
             }
@@ -2024,7 +2096,9 @@
                 if (e.target === this) closeScoreboardModal();
             });
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && document.getElementById('scoreboardModal').classList.contains('open')) closeScoreboardModal();
+                if (e.key === 'Escape' && document.getElementById('scoreboardModal').classList.contains('open')) {
+                    closeScoreboardModal();
+                }
             });
 
             const requestedId = new URLSearchParams(window.location.search).get('tournament');

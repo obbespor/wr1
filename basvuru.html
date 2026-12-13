@@ -1,48 +1,85 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9VH0LHNCS3"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9VH0LHNCS3');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Turnuva Başvurusu | WE ARE ONE</title>
     <meta name="theme-color" content="#392667">
+
     <link rel="icon" type="image/png" href="img/wao-logo.png">
     <link rel="apple-touch-icon" href="img/wao-logo.png">
 
+    <link rel="preconnect" href="https://zvhtznxretxgofnbcbko.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
 
     <style>
-        /* =========================================================
-           BASVURU.HTML — FPS HUD ÇOKLU TURNUVA BAŞVURU MERKEZİ
-           ========================================================= */
-
-        .main-content {
-            flex: 1;
+        .apply-wrapper {
             width: 100%;
             max-width: 960px;
             margin: 0 auto;
-            padding: clamp(36px, 6vw, 68px) clamp(16px, 4vw, 32px) clamp(56px, 7vw, 88px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            padding: clamp(34px, 5vw, 60px) clamp(14px, 4vw, 32px) clamp(64px, 8vw, 96px);
+            flex: 1;
         }
 
-        .state-box {
+        .apply-head {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .apply-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .apply-head h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+            color: var(--wao-white);
+        }
+
+        .apply-head h1 span {
+            background: linear-gradient(135deg, #ffffff 10%, var(--wao-accent-bright) 55%, var(--wao-cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apply-head p { color: var(--wao-muted); font-size: 14px; margin: 0; }
+
+        .apply-card {
             position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at top, rgba(116, 86, 241, 0.28) 0%, transparent 65%),
-                linear-gradient(155deg, rgba(18, 13, 38, 0.95) 0%, rgba(8, 6, 18, 0.99) 100%);
+            background: linear-gradient(155deg, rgba(18, 13, 38, 0.94) 0%, rgba(8, 6, 18, 0.99) 100%);
             border: 1px solid var(--wao-border-royal);
             clip-path: var(--hud-cut);
-            padding: clamp(26px, 5vw, 46px) clamp(18px, 4vw, 40px);
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 38px rgba(116, 86, 241, 0.2);
-            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: clamp(20px, 3.8vw, 34px);
+            margin-bottom: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
         }
 
-        .state-box::before {
+        .apply-card::before {
             content: "";
             position: absolute;
             top: 0;
@@ -52,262 +89,276 @@
             background: linear-gradient(90deg, var(--wao-cyan), var(--wao-accent), var(--wao-red));
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .centered-box { text-align: center; max-width: 640px; margin: 0 auto; width: 100%; }
-
-        .eyebrow-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 15px;
-            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-            background: rgba(0, 240, 255, 0.08);
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            color: var(--wao-cyan);
-            font-family: var(--font-display);
-            font-size: 9.5px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-
-        .icon-orb {
-            width: 68px;
-            height: 68px;
-            margin: 0 auto 20px;
-            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            color: var(--wao-cyan);
-        }
-
-        .box-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.45rem, 3.4vw, 2.2rem);
-            font-weight: 900;
-            margin: 0 0 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--wao-white);
-            line-height: 1.2;
-        }
-
-        .box-title span {
-            background: linear-gradient(135deg, #ffffff 10%, var(--wao-accent-bright) 55%, var(--wao-cyan) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .box-desc {
-            color: var(--wao-silver);
-            font-size: 14.5px;
-            line-height: 1.7;
-            margin: 0 auto 28px;
-            max-width: 540px;
-        }
-
-        /* --- ADIM BLOKLARI --- */
-        .step-block {
-            background: rgba(5, 3, 10, 0.52);
-            border: 1px solid var(--wao-border);
-            clip-path: var(--hud-cut-sm);
-            padding: 22px;
-            margin-bottom: 20px;
-        }
-
-        .step-label {
-            font-family: var(--font-display);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: var(--wao-cyan);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .tourney-select {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(14, 10, 31, 0.92);
-            border: 1px solid var(--wao-border-royal);
-            color: var(--wao-white);
-            font-family: var(--font-body);
-            font-size: 14.5px;
-            font-weight: 700;
-            outline: none;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .tourney-select option { background: #0d0a1a; color: var(--wao-white); }
-        .tourney-select:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
-
-        .selected-tourney-summary {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-top: 16px;
-            padding: 14px 16px;
-            background: rgba(14, 10, 31, 0.72);
-            border: 1px solid var(--wao-border);
-        }
-
-        .selected-tourney-summary img {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            flex-shrink: 0;
-        }
-
-        .selected-tourney-meta h4 { font-family: var(--font-display); font-size: 14.5px; color: var(--wao-white); margin: 0 0 4px; }
-        .selected-tourney-meta p { font-size: 12.5px; color: var(--wao-muted); margin: 0; }
-
-        /* --- TAKIM & SNAPSHOT ÖNİZLEME --- */
-        .team-preview-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-            padding-bottom: 16px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--wao-border);
-        }
-
-        .team-ident { display: flex; align-items: center; gap: 14px; }
-        .team-ident img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--wao-cyan); background: var(--wao-bg-void); }
-        .team-ident h3 { font-family: var(--font-display); font-size: 17px; color: var(--wao-white); margin: 0 0 4px; }
-        .team-ident span { font-family: var(--font-display); font-size: 11px; color: var(--wao-cyan); font-weight: 700; }
-
-        .roster-count-badge {
-            padding: 6px 14px;
-            font-family: var(--font-display);
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-        }
-        .roster-count-badge.ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
-        .roster-count-badge.warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; }
-
-        .roster-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .roster-chip {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            background: rgba(14, 10, 31, 0.72);
-            border: 1px solid var(--wao-border);
-        }
-
-        .roster-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.16); flex-shrink: 0; }
-        .roster-chip-info { min-width: 0; flex: 1; }
-        .roster-chip-info strong { display: block; font-size: 13px; color: var(--wao-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .roster-chip-info span { font-size: 11px; color: var(--wao-muted); }
-
-        .snapshot-note {
-            font-size: 12px;
-            color: var(--wao-silver);
-            background: rgba(0, 240, 255, 0.06);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            border-left: 3px solid var(--wao-cyan);
-            padding: 11px 14px;
-            line-height: 1.55;
-        }
-
-        /* --- DURUM BANNERLARI --- */
-        .app-status-banner {
-            padding: 18px 20px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .app-status-banner.pending { background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.4); color: #cffafe; }
-        .app-status-banner.approved { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
-        .app-status-banner.rejected { background: rgba(255, 30, 86, 0.12); border: 1px solid rgba(255, 30, 86, 0.45); color: #fecdd3; }
-
-        /* --- HUD BUTONLAR --- */
-        .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-        .action-btn {
-            min-height: 48px;
-            padding: 14px 30px;
-            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        .step-title {
             font-family: var(--font-display);
             font-size: 12px;
             font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--wao-cyan);
+            margin: 0 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(5, 3, 10, 0.92);
+            border: 1px solid var(--wao-border-royal);
+            color: var(--wao-white);
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control option { background: #0d0a1a; color: var(--wao-white); }
+        .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
+
+        .tourney-summary-bar {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .ts-box {
+            padding: 12px 14px;
+            background: rgba(5, 3, 10, 0.65);
+            border: 1px solid var(--wao-border);
+        }
+
+        .ts-box span {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 9px;
+            color: var(--wao-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .ts-box strong {
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            color: var(--wao-white);
+        }
+
+        .team-header-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            background: rgba(5, 3, 10, 0.65);
+            border: 1px solid var(--wao-border);
+            margin-bottom: 18px;
+        }
+
+        .team-ident { display: flex; align-items: center; gap: 12px; }
+        .team-ident img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid var(--wao-cyan); }
+        .team-ident strong { display: block; font-family: var(--font-display); font-size: 14px; color: var(--wao-white); }
+        .team-ident span { font-size: 12px; color: var(--wao-muted); }
+
+        .slots-section-label {
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .slots-section-label.main { color: var(--wao-cyan); }
+        .slots-section-label.sub { color: var(--wao-accent-bright); }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .slot-card {
+            padding: 12px 14px;
+            background: rgba(5, 3, 10, 0.72);
+            border: 1px solid var(--wao-border);
+            transition: border-color 0.2s ease;
+        }
+
+        .slot-card.is-filled { border-color: rgba(0, 240, 255, 0.42); }
+        .slot-card.is-error { border-color: rgba(255, 30, 86, 0.65); background: rgba(255, 30, 86, 0.06); }
+
+        .slot-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .slot-tag-main { color: var(--wao-cyan); }
+        .slot-tag-sub { color: var(--wao-accent-bright); }
+
+        .slot-nick-status {
+            margin-top: 7px;
+            font-size: 11.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nick-ok { color: #34d399; font-weight: 600; }
+        .nick-miss { color: #ff6b8b; font-weight: 600; }
+
+        .roster-health-box {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: rgba(116, 86, 241, 0.08);
+            border: 1px solid var(--wao-border-royal);
+            font-size: 12.5px;
+            color: var(--wao-silver);
+            line-height: 1.55;
+        }
+
+        .rules-viewer-box {
+            max-height: 280px;
+            overflow-y: auto;
+            padding: 16px 18px;
+            background: rgba(5, 3, 10, 0.85);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 13.5px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 14px;
+        }
+
+        .pdf-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 30, 86, 0.08);
+            border: 1px solid rgba(255, 30, 86, 0.35);
+            margin-bottom: 16px;
+        }
+
+        .pdf-bar a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 30, 86, 0.2);
+            border: 1px solid rgba(255, 30, 86, 0.55);
+            color: #fff;
             text-decoration: none;
-            border: 1px solid transparent;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pdf-bar a:hover { background: var(--wao-red); }
+
+        .rules-consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--wao-white);
+            margin-bottom: 18px;
+        }
+
+        .rules-consent-label input {
+            width: 19px;
+            height: 19px;
+            margin-top: 2px;
+            accent-color: var(--wao-cyan);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 50px;
+            padding: 15px 24px;
+            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            color: var(--wao-white);
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             transition: var(--transition-smooth);
+            box-shadow: 0 12px 30px rgba(116, 86, 241, 0.42);
         }
 
-        .btn-primary-wao {
-            background: linear-gradient(135deg, var(--wao-royal) 0%, var(--wao-accent) 100%);
-            border-color: rgba(0, 240, 255, 0.38);
-            color: var(--wao-white);
-            box-shadow: 0 10px 28px rgba(116, 86, 241, 0.45);
+        .submit-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--wao-cyan); box-shadow: 0 16px 38px rgba(0, 240, 255, 0.3); }
+        .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+        .notice-box {
+            text-align: center;
+            padding: 44px 24px;
         }
-        .btn-primary-wao:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--wao-cyan); box-shadow: 0 14px 36px rgba(0, 240, 255, 0.35); }
-        .btn-primary-wao:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        .btn-live { background: rgba(255, 30, 86, 0.16); color: var(--wao-white); border-color: rgba(255, 30, 86, 0.55); }
-        .btn-live:hover { background: var(--wao-red); transform: translateY(-2px); }
-
-        .btn-withdraw { min-height: 42px; background: rgba(255, 30, 86, 0.14); border-color: rgba(255, 30, 86, 0.5); color: #ff6b8b; padding: 10px 20px; font-size: 10.5px; }
-        .btn-withdraw:hover { background: var(--wao-red); color: #fff; }
-
-        .btn-secondary-wao { background: rgba(255, 255, 255, 0.04); border-color: var(--wao-border-royal); color: var(--wao-white); }
-        .btn-secondary-wao:hover { background: rgba(116, 86, 241, 0.22); border-color: var(--wao-cyan); }
+        .notice-box i { font-size: 36px; color: var(--wao-cyan); margin-bottom: 14px; display: block; }
+        .notice-box h2 { font-family: var(--font-display); font-size: 18px; color: var(--wao-white); margin: 0 0 10px; }
+        .notice-box p { color: var(--wao-muted); font-size: 14px; max-width: 500px; margin: 0 auto 22px; line-height: 1.6; }
 
         @media (max-width: 768px) {
-            .state-box { clip-path: var(--hud-cut-sm); }
-            .tourney-select { font-size: 16px; }
-            .roster-preview-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 640px) {
-            .btn-group { flex-direction: column; }
-            .action-btn { width: 100%; }
-            .selected-tourney-summary { flex-direction: column; text-align: center; }
+            .apply-card { clip-path: var(--hud-cut-sm); }
+            .tourney-summary-bar, .slots-grid { grid-template-columns: 1fr; }
+            .form-control { font-size: 16px; }
         }
     </style>
 </head>
 <body>
 
     <div id="header-alani"></div>
+    <div id="toast-container"></div>
 
-    <main class="main-content" id="applicationRoot">
-        <div class="state-box centered-box">
-            <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--wao-cyan); margin-bottom:14px;"></i>
-            <p style="color:var(--wao-muted); margin:0;">Başvuru sistemi kontrol ediliyor...</p>
+    <main class="apply-wrapper">
+        <div class="apply-head">
+            <div class="apply-eyebrow"><i class="fas fa-file-signature"></i> TURNUVA KAYIT</div>
+            <h1>TURNUVAYA <span>BAŞVUR</span></h1>
+            <p>Turnuvayı seçin, kulüp kadronuzdan ilgili oyun için asil ve opsiyonel yedek oyuncuları yerleştirin.</p>
+        </div>
+
+        <div id="applyStateRoot">
+            <div class="apply-card notice-box">
+                <i class="fas fa-circle-notch fa-spin"></i>
+                <h2>Kontrol Ediliyor...</h2>
+                <p>Takım ve turnuva bilgileri yükleniyor.</p>
+            </div>
         </div>
     </main>
 
@@ -320,385 +371,387 @@
     <script src="js/app.js"></script>
 
     <script>
-        let openTournaments = [];
-        let selectedTournamentId = null;
         let currentUser = null;
-        let myTeam = null;
-        let isCaptain = false;
-        let acceptedRoster = [];
-        let myApplicationsMap = {};
+        let captainTeam = null;
+        let clubMembers = [];
+        let openTournaments = [];
+        let existingAppMap = {};
+        let selectedTournament = null;
+        let mainSelections = [];
+        let subSelections = [];
 
-        function getMinRosterSize(game) {
-            const g = (game || '').toUpperCase();
-            if (g.includes('FIFA') || g.includes('FC')) return 2;
-            return 5;
+        function getGameKey(game) {
+            const g = String(game || '').toUpperCase();
+            if (g.includes('VALO')) return 'valorant';
+            if (g.includes('CS')) return 'cs2';
+            if (g.includes('FIFA') || g.includes('FC')) return 'fifa';
+            if (g.includes('LOL') || g.includes('LEAGUE')) return 'lol';
+            return null;
+        }
+
+        function getPlayerNickForGame(member, game) {
+            const key = getGameKey(game);
+            const ga = member.game_accounts || {};
+            if (key === 'valorant') {
+                const v = (ga.valorant || member.ign || '').trim();
+                return v && v !== 'Belirlenmedi' ? v : '';
+            }
+            if (key) {
+                return (ga[key] || '').trim();
+            }
+            return (member.ign || member.username || '').trim();
+        }
+
+        function renderBlockingNotice(icon, title, desc, btnHref, btnText) {
+            const esc = window.waoEscapeHtml;
+            document.getElementById('applyStateRoot').innerHTML = `
+                <div class="apply-card notice-box">
+                    <i class="${icon}"></i>
+                    <h2>${esc(title)}</h2>
+                    <p>${esc(desc)}</p>
+                    ${btnHref ? `<a href="${btnHref}" class="nav-btn">${esc(btnText)}</a>` : ''}
+                </div>`;
         }
 
         async function initApplicationPage() {
-            const root = document.getElementById('applicationRoot');
-
             try {
-                const { data: tourneys, error: tErr } = await window.supabaseClient
-                    .from('tournaments')
-                    .select('*')
-                    .eq('status', 'upcoming')
-                    .eq('registration_open', true)
-                    .order('created_at', { ascending: false });
-
-                if (tErr) throw tErr;
-                openTournaments = tourneys || [];
-
-                if (openTournaments.length === 0) {
-                    renderClosedState();
+                const { data: { user } } = await window.supabaseClient.auth.getUser();
+                if (!user) {
+                    renderBlockingNotice('fas fa-lock', 'Giriş Yapmalısınız', 'Turnuvaya başvuru yapabilmek için önce oyuncu hesabınızla giriş yapın.', 'kayit.html', 'Giriş Yap');
                     return;
                 }
-
-                const urlParams = new URLSearchParams(window.location.search);
-                const reqId = urlParams.get('tournament');
-                const matched = openTournaments.find(t => t.id === reqId);
-                selectedTournamentId = matched ? matched.id : openTournaments[0].id;
-
-                const { data: { user } } = await window.supabaseClient.auth.getUser();
                 currentUser = user;
 
-                if (!currentUser) {
-                    renderLoginRequired();
+                const { data: team } = await window.supabaseClient
+                    .from('teams')
+                    .select('id, name, tag, logo_url, captain_id')
+                    .eq('captain_id', user.id)
+                    .maybeSingle();
+
+                if (!team) {
+                    renderBlockingNotice(
+                        'fas fa-crown',
+                        'Yalnızca Takım Kaptanları Başvurabilir',
+                        'Aktif olarak kaptanı olduğunuz bir takım bulunmuyor. Önce takımınızı kurun veya kaptanınızdan başvuru yapmasını isteyin.',
+                        'takimim.html',
+                        'Takım Lobisine Git'
+                    );
+                    return;
+                }
+                captainTeam = team;
+
+                const [{ data: members }, { data: capProf }, { data: tourneys }, { data: myApps }] = await Promise.all([
+                    window.supabaseClient
+                        .from('team_members')
+                        .select('user_id, role, status, profiles(id, username, ign, avatar_url, game_accounts)')
+                        .eq('team_id', team.id)
+                        .eq('status', 'accepted'),
+                    window.supabaseClient
+                        .from('profiles')
+                        .select('id, username, ign, avatar_url, game_accounts')
+                        .eq('id', user.id)
+                        .single(),
+                    window.supabaseClient
+                        .from('tournaments')
+                        .select('*')
+                        .eq('status', 'upcoming')
+                        .eq('registration_open', true)
+                        .order('created_at', { ascending: false }),
+                    window.supabaseClient
+                        .from('tournament_applications')
+                        .select('tournament_id, status')
+                        .eq('team_id', team.id)
+                        .in('status', ['pending', 'approved'])
+                ]);
+
+                const memberMap = new Map();
+                if (capProf) {
+                    memberMap.set(capProf.id, {
+                        user_id: capProf.id,
+                        username: capProf.username || 'Kaptan',
+                        ign: capProf.ign || '',
+                        avatar_url: capProf.avatar_url || null,
+                        game_accounts: capProf.game_accounts || {},
+                        is_captain: true
+                    });
+                }
+                (members || []).forEach(m => {
+                    if (!m.profiles) return;
+                    if (!memberMap.has(m.user_id)) {
+                        memberMap.set(m.user_id, {
+                            user_id: m.user_id,
+                            username: m.profiles.username || 'Oyuncu',
+                            ign: m.profiles.ign || '',
+                            avatar_url: m.profiles.avatar_url || null,
+                            game_accounts: m.profiles.game_accounts || {},
+                            is_captain: m.user_id === team.captain_id
+                        });
+                    }
+                });
+                clubMembers = Array.from(memberMap.values());
+
+                existingAppMap = {};
+                (myApps || []).forEach(a => { existingAppMap[a.tournament_id] = a.status; });
+
+                openTournaments = tourneys || [];
+                if (openTournaments.length === 0) {
+                    renderBlockingNotice(
+                        'fas fa-calendar-times',
+                        'Açık Turnuva Başvurusu Yok',
+                        'Şu an kayıtları açık bir turnuva bulunmuyor. Yeni turnuva duyuruları için turnuvalar sayfasını takip edin.',
+                        'turnuvalar.html',
+                        'Turnuvaları Gör'
+                    );
                     return;
                 }
 
-                await loadUserTeamAndApps();
-                renderApplicationWorkspace();
-
+                const reqId = new URLSearchParams(window.location.search).get('tournament');
+                selectedTournament = openTournaments.find(t => t.id === reqId) || openTournaments[0];
+                initSelectionsForTournament();
+                renderFullForm();
             } catch (err) {
-                console.error("Başvuru sayfası hatası:", err);
-                root.innerHTML = `
-                    <div class="state-box centered-box">
-                        <div class="icon-orb"><i class="fas fa-exclamation-triangle"></i></div>
-                        <h1 class="box-title">Bağlantı Hatası</h1>
-                        <p class="box-desc">Başvuru verileri alınırken bir sorun oluştu. Lütfen sayfayı yenileyip tekrar deneyin.</p>
-                    </div>`;
+                console.error(err);
+                renderBlockingNotice('fas fa-exclamation-triangle', 'Bağlantı Hatası', 'Sayfa yüklenirken bir sorun oluştu. Lütfen sayfayı yenileyin.');
             }
         }
 
-        async function loadUserTeamAndApps() {
-            myTeam = null;
-            isCaptain = false;
-            acceptedRoster = [];
-            myApplicationsMap = {};
+        function initSelectionsForTournament() {
+            const mainCount = Number(selectedTournament?.main_slots) || 5;
+            const subCount = Number(selectedTournament?.sub_slots) ?? 2;
+            mainSelections = new Array(mainCount).fill('');
+            subSelections = new Array(subCount).fill('');
 
-            const { data: capTeam } = await window.supabaseClient
-                .from('teams')
-                .select('*')
-                .eq('captain_id', currentUser.id)
-                .maybeSingle();
-
-            if (capTeam) {
-                myTeam = capTeam;
-                isCaptain = true;
-            } else {
-                const { data: membership } = await window.supabaseClient
-                    .from('team_members')
-                    .select('team_id')
-                    .eq('user_id', currentUser.id)
-                    .eq('status', 'accepted')
-                    .maybeSingle();
-
-                if (membership) {
-                    const { data: teamData } = await window.supabaseClient
-                        .from('teams')
-                        .select('*')
-                        .eq('id', membership.team_id)
-                        .maybeSingle();
-                    myTeam = teamData;
-                }
+            const eligible = clubMembers.filter(m => getPlayerNickForGame(m, selectedTournament.game) !== '');
+            for (let i = 0; i < mainCount && i < eligible.length; i++) {
+                mainSelections[i] = eligible[i].user_id;
             }
-
-            if (!myTeam) return;
-
-            const { data: members } = await window.supabaseClient
-                .from('team_members')
-                .select('user_id, role, status, profiles(username, ign, avatar_url)')
-                .eq('team_id', myTeam.id)
-                .eq('status', 'accepted');
-
-            const rosterMap = new Map();
-            (members || []).forEach(m => {
-                const p = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
-                rosterMap.set(m.user_id, {
-                    user_id: m.user_id,
-                    username: p?.username || 'Oyuncu',
-                    ign: p?.ign || '',
-                    avatar_url: p?.avatar_url || 'img/wao-logo.png',
-                    isCaptain: m.user_id === myTeam.captain_id
-                });
-            });
-
-            if (!rosterMap.has(myTeam.captain_id)) {
-                const { data: capProf } = await window.supabaseClient
-                    .from('profiles')
-                    .select('username, ign, avatar_url')
-                    .eq('id', myTeam.captain_id)
-                    .maybeSingle();
-                rosterMap.set(myTeam.captain_id, {
-                    user_id: myTeam.captain_id,
-                    username: capProf?.username || 'Kaptan',
-                    ign: capProf?.ign || '',
-                    avatar_url: capProf?.avatar_url || 'img/wao-logo.png',
-                    isCaptain: true
-                });
-            }
-
-            acceptedRoster = Array.from(rosterMap.values()).sort((a, b) => (b.isCaptain ? 1 : 0) - (a.isCaptain ? 1 : 0));
-
-            const openIds = openTournaments.map(t => t.id);
-            const { data: apps } = await window.supabaseClient
-                .from('tournament_applications')
-                .select('*')
-                .eq('team_id', myTeam.id)
-                .in('tournament_id', openIds)
-                .order('created_at', { ascending: false });
-
-            (apps || []).forEach(a => {
-                if (!myApplicationsMap[a.tournament_id]) {
-                    myApplicationsMap[a.tournament_id] = a;
-                }
-            });
         }
 
-        function renderClosedState() {
-            document.getElementById('applicationRoot').innerHTML = `
-                <div class="state-box centered-box">
-                    <div class="eyebrow-pill"><i class="fas fa-flag-checkered"></i><span>WE ARE ONE • KAYIT DÖNEMİ</span></div>
-                    <div class="icon-orb"><i class="fas fa-lock"></i></div>
-                    <h1 class="box-title">Başvurular <span>Kapalı</span></h1>
-                    <p class="box-desc">Şu an aktif kayıt alan bir turnuvamız bulunmuyor. Yeni turnuva duyuruları açıldığı an bu ekran otomatik aktif olacaktır.</p>
-                    <div class="btn-group">
-                        <a href="turnuvalar.html" class="action-btn btn-primary-wao"><i class="fas fa-trophy"></i> TURNUVALAR</a>
-                        <a href="bracket.html" class="action-btn btn-secondary-wao"><i class="fas fa-sitemap"></i> FİKSTÜR</a>
-                        <a href="canli.html" class="action-btn btn-live"><i class="fas fa-broadcast-tower"></i> CANLI YAYIN</a>
-                    </div>
-                </div>`;
+        function onTournamentSelectChange(tourneyId) {
+            selectedTournament = openTournaments.find(t => t.id === tourneyId) || openTournaments[0];
+            window.history.replaceState({}, '', `${window.location.pathname}?tournament=${encodeURIComponent(selectedTournament.id)}`);
+            initSelectionsForTournament();
+            renderFullForm();
         }
 
-        function renderLoginRequired() {
-            document.getElementById('applicationRoot').innerHTML = `
-                <div class="state-box centered-box hud-pulse">
-                    <div class="eyebrow-pill"><i class="fas fa-user-lock"></i><span>KAYITLAR AÇIK</span></div>
-                    <div class="icon-orb"><i class="fas fa-right-to-bracket"></i></div>
-                    <h1 class="box-title">Arenaya <span>Giriş Yap</span></h1>
-                    <p class="box-desc">Şu an <strong>${openTournaments.length}</strong> aktif turnuvada kayıtlar açık! Takımınla başvuru yapabilmek için önce hesabına giriş yapmalısın.</p>
-                    <div class="btn-group">
-                        <a href="kayit.html" class="action-btn btn-primary-wao"><i class="fas fa-sign-in-alt"></i> GİRİŞ YAP / KAYIT OL</a>
-                        <a href="turnuvalar.html" class="action-btn btn-secondary-wao"><i class="fas fa-trophy"></i> TURNUVALARI GÖR</a>
-                    </div>
-                </div>`;
+        function onSlotChange(type, index, userId) {
+            if (type === 'main') mainSelections[index] = userId;
+            else subSelections[index] = userId;
+            renderSlotsAndValidation();
         }
 
-        function onSelectTournament(newId) {
-            selectedTournamentId = newId;
-            window.history.replaceState({}, '', `${window.location.pathname}?tournament=${encodeURIComponent(newId)}`);
-            renderApplicationWorkspace();
-        }
+        function renderFullForm() {
+            const esc = window.waoEscapeHtml;
+            const t = selectedTournament;
+            const mainCount = Number(t.main_slots) || 5;
+            const subCount = Number(t.sub_slots) ?? 2;
+            const alreadyStatus = existingAppMap[t.id];
+            const teamLogo = esc(window.getSafeTeamLogo(captainTeam.logo_url));
 
-        function renderApplicationWorkspace() {
-            const root = document.getElementById('applicationRoot');
-            const tourney = openTournaments.find(t => t.id === selectedTournamentId) || openTournaments[0];
-            selectedTournamentId = tourney.id;
-
-            const optionsHtml = openTournaments.map(t =>
-                `<option value="${t.id}" ${t.id === selectedTournamentId ? 'selected' : ''}>${t.name} (${t.game || 'VALORANT'})</option>`
+            const optionsHtml = openTournaments.map(item =>
+                `<option value="${esc(item.id)}" ${item.id === t.id ? 'selected' : ''}>${esc(item.name)} (${esc(window.waoGameFull(item.game))})</option>`
             ).join('');
 
-            const dateStr = tourney.start_date
-                ? new Date(tourney.start_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
-                : 'Yakında Duyurulacak';
+            const rulesText = (t.rules_text || '').trim();
+            const rulesPdf = (t.rules_pdf_url || '').trim();
 
-            if (!myTeam) {
-                root.innerHTML = `
-                    <div class="state-box centered-box">
-                        <div class="eyebrow-pill"><i class="fas fa-users"></i><span>TAKIM GEREKLİ</span></div>
-                        <div class="icon-orb"><i class="fas fa-shield-halved"></i></div>
-                        <h1 class="box-title">Önce Takımını <span>Kur</span></h1>
-                        <p class="box-desc"><strong>${tourney.name}</strong> turnuvasına başvurabilmek için önce kendi takımını oluşturmalı veya bir takımın davetini kabul etmelisin.</p>
-                        <div class="btn-group">
-                            <a href="takimim.html" class="action-btn btn-primary-wao"><i class="fas fa-plus-circle"></i> TAKIM LOBİSİNE GİT</a>
-                        </div>
+            let rulesBodyHtml = '';
+            if (rulesPdf) {
+                rulesBodyHtml += `
+                    <div class="pdf-bar">
+                        <span style="font-size:13px; color:var(--wao-silver);"><i class="fas fa-file-pdf" style="color:#ff6b8b; margin-right:8px;"></i>Resmi Turnuva Kural Kitapçığı (PDF)</span>
+                        <a href="${esc(rulesPdf)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> PDF'yi Aç / İndir</a>
                     </div>`;
-                return;
+            }
+            if (rulesText) {
+                rulesBodyHtml += `<div class="rules-viewer-box">${esc(rulesText)}</div>`;
+            }
+            if (!rulesText && !rulesPdf) {
+                rulesBodyHtml = `<div class="rules-viewer-box">WE ARE ONE genel turnuva kuralları geçerlidir. Tüm oyuncuların fair-play ilkelerine uyması, maç saatinden en az 15 dakika önce hazır bulunması ve profilindeki oyun nicki ile maça katılması zorunludur.</div>`;
             }
 
-            const existingApp = myApplicationsMap[tourney.id];
-            const minPlayers = getMinRosterSize(tourney.game);
-            const hasEnoughPlayers = acceptedRoster.length >= minPlayers;
+            const lowerBodyHtml = alreadyStatus
+                ? `<div class="apply-card notice-box">
+                       <i class="fas fa-check-circle" style="color:#34d399;"></i>
+                       <h2>${alreadyStatus === 'approved' ? 'Başvurunuz Onaylandı' : 'Başvurunuz İnceleniyor'}</h2>
+                       <p><strong>${esc(captainTeam.name)}</strong> takımının <strong>${esc(t.name)}</strong> turnuvası için aktif başvurusu zaten bulunuyor.</p>
+                       <a href="my-tournaments.html" class="nav-btn">Turnuvalarıma Git</a>
+                   </div>`
+                : `<div class="apply-card">
+                       <div class="step-title">
+                           <span>2. TAKIM KADROSU (${mainCount} Asil${subCount > 0 ? ` + ${subCount} Yedek` : ''})</span>
+                           <span style="font-size:10px; color:var(--wao-muted);">Kaptan Oynama Zorunluluğu Yok</span>
+                       </div>
 
-            let statusAreaHtml = '';
-            let submitAreaHtml = '';
+                       <div class="team-header-strip">
+                           <div class="team-ident">
+                               <img src="${teamLogo}" onerror="applyDefaultLogo(this)" alt="">
+                               <div>
+                                   <strong>${esc(captainTeam.name)} [${esc(captainTeam.tag)}]</strong>
+                                   <span>Kulüp havuzunda ${clubMembers.length} onaylı oyuncu bulunuyor</span>
+                               </div>
+                           </div>
+                           <a href="takimim.html" style="color:var(--wao-cyan); font-size:12px; font-weight:700; text-decoration:none;"><i class="fas fa-user-plus"></i> Oyuncu Davet Et</a>
+                       </div>
 
-            if (existingApp && existingApp.status === 'approved') {
-                statusAreaHtml = `
-                    <div class="app-status-banner approved">
-                        <div>
-                            <strong style="display:block; font-size:15px;"><i class="fas fa-check-circle"></i> Başvurunuz Onaylandı!</strong>
-                            <span style="font-size:13px;">Takımınız bu turnuva için resmi olarak kabul edildi. Kadro snapshot'ı kilitlendi.</span>
-                        </div>
-                        <a href="bracket.html?tournament=${tourney.id}" class="action-btn btn-primary-wao" style="min-height:42px; padding:10px 20px; font-size:11px;">
-                            <i class="fas fa-sitemap"></i> Fikstüre Git
-                        </a>
-                    </div>`;
-            } else if (existingApp && existingApp.status === 'pending') {
-                statusAreaHtml = `
-                    <div class="app-status-banner pending">
-                        <div>
-                            <strong style="display:block; font-size:15px;"><i class="fas fa-hourglass-half"></i> Başvurunuz İncelemede</strong>
-                            <span style="font-size:13px;">Yönetici onayı bekleniyor. Kadroda değişiklik yapmak isterseniz başvuruyu geri çekebilirsiniz.</span>
-                        </div>
-                        ${isCaptain ? `<button type="button" class="action-btn btn-withdraw" onclick="withdrawApplication('${existingApp.id}')"><i class="fas fa-undo"></i> Başvuruyu Geri Çek</button>` : ''}
-                    </div>`;
-            } else {
-                if (existingApp && existingApp.status === 'rejected') {
-                    statusAreaHtml = `
-                        <div class="app-status-banner rejected">
-                            <div>
-                                <strong style="display:block; font-size:15px;"><i class="fas fa-times-circle"></i> Önceki Başvurunuz Reddedildi</strong>
-                                <span style="font-size:13px;">Eksikleri giderdikten sonra güncel kadronuzla tekrar başvuru gönderebilirsiniz.</span>
-                            </div>
-                        </div>`;
-                }
+                       <div id="slotsContainer"></div>
 
-                if (!isCaptain) {
-                    submitAreaHtml = `
-                        <div class="snapshot-note" style="border-left-color:#fbbf24; background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.3); color:#fde68a;">
-                            <i class="fas fa-crown"></i> Turnuva başvurusunu yalnızca <strong>Takım Kaptanı</strong> gönderebilir. Kaptanınız başvuru yaptığında durumunuz burada ve <strong>Turnuvalarım</strong> sayfasında anlık görünecektir.
-                        </div>`;
-                } else {
-                    submitAreaHtml = `
-                        <div class="btn-group" style="margin-top: 22px;">
-                            <button type="button" id="btnSubmitApp" class="action-btn btn-primary-wao ${hasEnoughPlayers ? 'hud-pulse' : ''}" onclick="submitApplication()" ${!hasEnoughPlayers ? 'disabled' : ''}>
-                                <i class="fas fa-paper-plane"></i>
-                                <span>${hasEnoughPlayers ? 'BU TURNUVAYA BAŞVUR' : `EN AZ ${minPlayers} ONAYLI OYUNCU GEREKLİ`}</span>
-                            </button>
-                            <a href="takimim.html" class="action-btn btn-secondary-wao">
-                                <i class="fas fa-users-gear"></i> Kadroyu Düzenle
-                            </a>
-                        </div>`;
-                }
-            }
+                       <div class="roster-health-box">
+                           <strong>Not:</strong> Başvuru anında seçtiğiniz asil ve yedek oyuncular bu turnuvaya özel kaydedilir; turnuva başarımları yalnızca bu kadroda yer alan oyuncuların künyesine işlenir.
+                       </div>
+                   </div>
 
-            const rosterCardsHtml = acceptedRoster.map(m => `
-                <div class="roster-chip">
-                    <img src="${m.avatar_url}" onerror="this.src='img/wao-logo.png'" alt="${m.username}">
-                    <div class="roster-chip-info">
-                        <strong>${m.ign || m.username} ${m.isCaptain ? '<i class="fas fa-crown" style="color:#fbbf24; font-size:11px;"></i>' : ''}</strong>
-                        <span>@${m.username}</span>
+                   <div class="apply-card">
+                       <div class="step-title"><span>3. TURNUVA KURAL KİTAPÇIĞI &amp; ONAY</span></div>
+                       ${rulesBodyHtml}
+
+                       <label class="rules-consent-label">
+                           <input type="checkbox" id="rulesConsentCheck" onchange="updateSubmitState()">
+                           <span>Turnuva kural kitapçığını okudum, anladım ve <strong>${esc(captainTeam.name)}</strong> takımı adına tüm kuralları kabul ediyorum.</span>
+                       </label>
+
+                       <button type="button" class="submit-btn" id="btnSubmitApp" onclick="submitApplication()" disabled>
+                           <i class="fas fa-paper-plane"></i> BAŞVURUYU GÖNDER
+                       </button>
+                   </div>`;
+
+            document.getElementById('applyStateRoot').innerHTML = `
+                <div class="apply-card">
+                    <div class="step-title"><span>1. TURNUVA SEÇİMİ</span></div>
+                    <select id="tourneySelect" class="form-control" onchange="onTournamentSelectChange(this.value)">${optionsHtml}</select>
+                    <div class="tourney-summary-bar">
+                        <div class="ts-box"><span>Oyun</span><strong style="color:var(--wao-cyan);">${esc(window.waoGameFull(t.game))}</strong></div>
+                        <div class="ts-box"><span>Kadro Formatı</span><strong>${mainCount} Asil${subCount > 0 ? ` + 0–${subCount} Yedek` : ''}</strong></div>
+                        <div class="ts-box"><span>Ödül Havuzu</span><strong>${esc(t.prize_pool || 'Duyurulacak')}</strong></div>
                     </div>
                 </div>
-            `).join('');
+                ${lowerBodyHtml}`;
 
-            root.innerHTML = `
-                <div class="state-box">
-                    <div style="text-align:center; margin-bottom:28px;">
-                        <div class="eyebrow-pill"><i class="fas fa-bolt"></i><span>WE ARE ONE • TURNUVA BAŞVURUSU</span></div>
-                        <h1 class="box-title">ARENAYA <span>BAŞVUR</span></h1>
-                        <p class="box-desc" style="margin-bottom:0;">Katılmak istediğin turnuvayı seç, güncel kadronu kontrol et ve tek tıkla kaydını tamamla.</p>
-                    </div>
+            if (!alreadyStatus) renderSlotsAndValidation();
+        }
 
-                    <div class="step-block">
-                        <div class="step-label"><i class="fas fa-trophy"></i> 01 // Başvurulacak Turnuvayı Seçin</div>
-                        <select class="tourney-select" onchange="onSelectTournament(this.value)">
-                            ${optionsHtml}
+        function renderSlotsAndValidation() {
+            const esc = window.waoEscapeHtml;
+            const container = document.getElementById('slotsContainer');
+            if (!container) return;
+
+            const game = selectedTournament.game;
+            const gameFull = window.waoGameFull(game);
+            const allChosen = new Set([...mainSelections, ...subSelections].filter(Boolean));
+
+            const buildOptions = (currentVal) => {
+                let html = '<option value="">-- Oyuncu Seçin --</option>';
+                clubMembers.forEach(m => {
+                    const isUsedElsewhere = allChosen.has(m.user_id) && m.user_id !== currentVal;
+                    const nick = getPlayerNickForGame(m, game);
+                    const capLabel = m.is_captain ? ' ★' : '';
+                    const nickSuffix = nick ? ` — ${nick}` : ` — (${gameFull} Nicki Eksik)`;
+                    html += `<option value="${esc(m.user_id)}" ${m.user_id === currentVal ? 'selected' : ''} ${isUsedElsewhere ? 'disabled' : ''}>${esc(m.username)}${capLabel}${esc(nickSuffix)}</option>`;
+                });
+                return html;
+            };
+
+            const buildSlotCard = (type, idx, val) => {
+                const member = clubMembers.find(m => m.user_id === val);
+                const nick = member ? getPlayerNickForGame(member, game) : '';
+                const hasError = member && !nick;
+                const filledCls = member ? (hasError ? 'is-error' : 'is-filled') : '';
+
+                const statusHtml = member
+                    ? (nick
+                        ? `<div class="slot-nick-status nick-ok"><i class="fas fa-check-circle"></i> ${esc(gameFull)}: ${esc(nick)}</div>`
+                        : `<div class="slot-nick-status nick-miss"><i class="fas fa-exclamation-circle"></i> ${esc(member.username)} profilinden ${esc(gameFull)} nicki eklemeli</div>`)
+                    : `<div class="slot-nick-status" style="color:var(--wao-muted);">${type === 'main' ? 'Doldurulması zorunlu slot' : 'Opsiyonel yedek slot'}</div>`;
+
+                return `
+                    <div class="slot-card ${filledCls}">
+                        <div class="slot-top">
+                            <span class="${type === 'main' ? 'slot-tag-main' : 'slot-tag-sub'}">${type === 'main' ? `ASİL #${idx + 1}` : `YEDEK #${idx + 1}`}</span>
+                            <span style="color:var(--wao-muted);">${type === 'main' ? 'ZORUNLU' : 'OPSİYONEL'}</span>
+                        </div>
+                        <select class="form-control" onchange="onSlotChange('${type}', ${idx}, this.value)">
+                            ${buildOptions(val)}
                         </select>
+                        ${statusHtml}
+                    </div>`;
+            };
 
-                        <div class="selected-tourney-summary">
-                            <img src="${tourney.image_url || 'img/minivalo.webp'}" onerror="this.src='img/minivalo.webp'" alt="${tourney.name}">
-                            <div class="selected-tourney-meta">
-                                <h4>${tourney.name}</h4>
-                                <p><i class="fas fa-gift" style="color:var(--wao-cyan);"></i> ${tourney.prize_pool || 'Sürpriz Ödüller'} &nbsp;•&nbsp; <i class="fas fa-calendar" style="color:var(--wao-cyan);"></i> ${dateStr}</p>
-                            </div>
-                        </div>
-                    </div>
+            const filledMains = mainSelections.filter(Boolean).length;
+            const filledSubs = subSelections.filter(Boolean).length;
 
-                    ${statusAreaHtml}
-
-                    <div class="step-block">
-                        <div class="step-label"><i class="fas fa-users"></i> 02 // Başvuracak Takım &amp; Kadro Fotoğrafı</div>
-
-                        <div class="team-preview-header">
-                            <div class="team-ident">
-                                <img src="${myTeam.logo_url || 'img/unknown.webp'}" onerror="this.src='img/unknown.webp'" alt="${myTeam.name}">
-                                <div>
-                                    <h3>${myTeam.name}</h3>
-                                    <span>[${myTeam.tag}]</span>
-                                </div>
-                            </div>
-                            <span class="roster-count-badge ${hasEnoughPlayers ? 'ok' : 'warn'}">
-                                ${acceptedRoster.length} / ${minPlayers}+ Onaylı Oyuncu
-                            </span>
-                        </div>
-
-                        <div class="roster-preview-grid">
-                            ${rosterCardsHtml}
-                        </div>
-
-                        <div class="snapshot-note">
-                            <i class="fas fa-shield-halved" style="color:var(--wao-cyan); margin-right:5px;"></i>
-                            <strong>Kadro Arşiv Koruması:</strong> Başvuru gönderdiğinizde yukarıdaki kadro bu turnuvaya özel olarak dondurulur. İleride farklı turnuvalar için takım kadronuzu güncelleseniz bile bu turnuvadaki kaydınız bozulmaz.
-                        </div>
-                    </div>
-
-                    ${submitAreaHtml}
+            let html = `
+                <div class="slots-section-label main">
+                    <span>Asil Kadro</span>
+                    <span>${filledMains} / ${mainSelections.length} Dolu</span>
+                </div>
+                <div class="slots-grid">
+                    ${mainSelections.map((v, i) => buildSlotCard('main', i, v)).join('')}
                 </div>`;
+
+            if (subSelections.length > 0) {
+                html += `
+                    <div class="slots-section-label sub">
+                        <span>Yedek Kadro (Opsiyonel)</span>
+                        <span>${filledSubs} / ${subSelections.length} Seçili</span>
+                    </div>
+                    <div class="slots-grid">
+                        ${subSelections.map((v, i) => buildSlotCard('sub', i, v)).join('')}
+                    </div>`;
+            }
+
+            container.innerHTML = html;
+            updateSubmitState();
+        }
+
+        function updateSubmitState() {
+            const btn = document.getElementById('btnSubmitApp');
+            const consent = document.getElementById('rulesConsentCheck');
+            if (!btn || !consent) return;
+
+            const game = selectedTournament.game;
+            const allMainsFilled = mainSelections.every(Boolean);
+            const selectedIds = [...mainSelections, ...subSelections].filter(Boolean);
+            const allNicksValid = selectedIds.every(uid => {
+                const m = clubMembers.find(item => item.user_id === uid);
+                return m && getPlayerNickForGame(m, game) !== '';
+            });
+
+            btn.disabled = !(allMainsFilled && allNicksValid && consent.checked);
         }
 
         async function submitApplication() {
-            if (!isCaptain || !myTeam || !selectedTournamentId) return;
-
             const btn = document.getElementById('btnSubmitApp');
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> BAŞVURU GÖNDERİLİYOR...';
+            const consent = document.getElementById('rulesConsentCheck');
+            if (!consent?.checked) {
+                return showNotification("Lütfen turnuva kural kitapçığını okuyup onaylayın.", "error");
             }
 
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> BAŞVURU GÖNDERİLİYOR...';
+
             try {
-                const { error } = await window.supabaseClient
-                    .from('tournament_applications')
-                    .insert([{
-                        tournament_id: selectedTournamentId,
-                        team_id: myTeam.id,
-                        status: 'pending'
-                    }]);
+                const cleanMains = mainSelections.filter(Boolean);
+                const cleanSubs = subSelections.filter(Boolean);
+
+                const { error } = await window.supabaseClient.rpc('submit_tournament_application', {
+                    p_tournament_id: selectedTournament.id,
+                    p_team_id: captainTeam.id,
+                    p_main_user_ids: cleanMains,
+                    p_sub_user_ids: cleanSubs,
+                    p_rules_accepted: true
+                });
 
                 if (error) throw error;
 
-                showNotification("Turnuva başvurunuz başarıyla alındı! Yönetici onayı bekleniyor.", "success");
-                await loadUserTeamAndApps();
-                renderApplicationWorkspace();
+                showNotification("Turnuva başvurunuz başarıyla alındı!", "success");
+                existingAppMap[selectedTournament.id] = 'pending';
+                renderFullForm();
             } catch (err) {
-                console.error("Başvuru hatası:", err);
+                console.error(err);
                 showNotification(err.message || "Başvuru gönderilemedi.", "error");
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> BU TURNUVAYA BAŞVUR';
-                }
-            }
-        }
-
-        async function withdrawApplication(appId) {
-            if (!confirm("Bu turnuvadaki bekleyen başvurunuzu geri çekmek istediğinize emin misiniz? Geri çektiğinizde kadro kilidiniz açılır.")) return;
-
-            try {
-                const { error } = await window.supabaseClient
-                    .from('tournament_applications')
-                    .delete()
-                    .eq('id', appId);
-
-                if (error) throw error;
-
-                showNotification("Başvurunuz geri çekildi. Artık kadronuzda değişiklik yapabilirsiniz.", "info");
-                await loadUserTeamAndApps();
-                renderApplicationWorkspace();
-            } catch (err) {
-                console.error("Geri çekme hatası:", err);
-                showNotification("Başvuru geri çekilemedi: " + err.message, "error");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> BAŞVURUYU GÖNDER';
+                updateSubmitState();
             }
         }
 
