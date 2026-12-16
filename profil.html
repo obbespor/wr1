@@ -41,7 +41,7 @@
         }
 
         .hero-banner {
-            height: 170px;
+            height: 190px;
             background-size: cover;
             background-position: center;
             background-color: var(--wao-royal-deep);
@@ -52,8 +52,35 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(7, 5, 16, 0.25) 0%, rgba(12, 9, 26, 0.96) 100%);
+            background: linear-gradient(180deg, rgba(7, 5, 16, 0.2) 0%, rgba(12, 9, 26, 0.95) 100%);
         }
+
+        .banner-change-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: rgba(7, 5, 16, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 240, 255, 0.42);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            color: var(--wao-white);
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .banner-change-btn i { color: var(--wao-cyan); }
+        .banner-change-btn:hover { background: rgba(57, 38, 103, 0.9); border-color: var(--wao-cyan); transform: translateY(-1px); }
 
         .hero-body {
             padding: 0 clamp(18px, 3.5vw, 32px) 24px;
@@ -210,10 +237,7 @@
             transition: border-color 0.2s ease;
         }
 
-        .game-input-card:focus-within {
-            border-color: var(--wao-cyan);
-            background: rgba(16, 12, 34, 0.85);
-        }
+        .game-input-card:focus-within { border-color: var(--wao-cyan); background: rgba(16, 12, 34, 0.85); }
 
         .game-input-head {
             display: flex;
@@ -261,28 +285,37 @@
             transition: var(--transition-smooth);
         }
 
+        .form-control option { background: #0d0a1a; color: var(--wao-white); }
         .form-control:focus { border-color: var(--wao-cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.16); }
         textarea.form-control { min-height: 92px; resize: vertical; line-height: 1.55; }
 
-        .banner-presets {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            margin-top: 8px;
+        .banner-mini-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(5, 3, 10, 0.72);
+            border: 1px solid var(--wao-border-royal);
+            border-radius: 10px;
         }
 
-        .banner-opt {
+        .banner-mini-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .banner-mini-thumb {
+            width: 78px;
             height: 44px;
             border-radius: 6px;
             background-size: cover;
             background-position: center;
-            border: 2px solid var(--wao-border);
-            cursor: pointer;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            border: 1px solid var(--wao-cyan);
+            flex-shrink: 0;
         }
-
-        .banner-opt:hover { transform: translateY(-2px); border-color: var(--wao-accent-bright); }
-        .banner-opt.active { border-color: var(--wao-cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.35); }
 
         .hud-btn {
             min-height: 42px;
@@ -328,34 +361,388 @@
 
         .btn-danger:hover { background: var(--wao-red); color: #fff; }
 
-        .trophy-showcase {
+        .btn-mini { min-height: 34px; padding: 7px 13px; font-size: 9.5px; }
+
+        .trophy-showcase { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .privacy-note { font-size: 11.5px; color: var(--wao-muted); margin-top: 6px; line-height: 1.5; }
+
+        /* =========================================================
+           BANNER SEÇME EKRANI (MODAL)
+           ========================================================= */
+        .bp-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 1, 7, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100040;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .bp-overlay.open { display: flex; }
+
+        .bp-modal {
+            width: 100%;
+            max-width: 880px;
+            max-height: min(92vh, 92dvh);
+            background: linear-gradient(180deg, #15102b 0%, #070510 100%);
+            border: 1px solid var(--wao-border-royal);
+            clip-path: var(--hud-cut);
+            box-shadow: 0 32px 84px rgba(0, 0, 0, 0.94);
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .bp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 24px;
+            background: rgba(57, 38, 103, 0.25);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+        }
+
+        .bp-head h2 {
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: var(--wao-white);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-transform: uppercase;
+        }
+
+        .bp-head h2 i { color: var(--wao-cyan); }
+
+        .bp-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--wao-border);
+            color: var(--wao-silver);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bp-close:hover { background: rgba(255, 30, 86, 0.24); color: #ff6b8b; }
+
+        .bp-mode-tabs {
+            display: flex;
             gap: 8px;
+            padding: 12px 24px 0;
+            border-bottom: 1px solid var(--wao-border);
+            background: rgba(5, 3, 10, 0.55);
+        }
+
+        .bp-mode-tab {
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--wao-muted);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .bp-mode-tab.active { color: var(--wao-cyan); border-bottom-color: var(--wao-cyan); }
+
+        .bp-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bp-preview-card {
+            position: relative;
+            height: 146px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--wao-border-royal);
+            overflow: hidden;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px 20px;
+        }
+
+        .bp-preview-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(5, 3, 10, 0.1) 0%, rgba(5, 3, 10, 0.88) 100%);
+        }
+
+        .bp-preview-overlay {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .bp-preview-overlay img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--wao-cyan);
+            background: var(--wao-bg-void);
+        }
+
+        .bp-preview-meta strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 15px;
+            color: var(--wao-white);
+        }
+
+        .bp-preview-meta span {
+            font-size: 12px;
+            color: var(--wao-cyan);
+            font-weight: 600;
+        }
+
+        .bp-section-label {
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--wao-cyan);
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .bp-section-label.exclusive { color: #fde68a; margin-top: 24px; }
+
+        .bp-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .bp-grid.exclusive-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .bp-tile {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0a0716;
+            border: 2px solid var(--wao-border);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bp-tile:hover:not(.is-locked) {
+            transform: translateY(-2px);
+            border-color: var(--wao-accent-bright);
+        }
+
+        .bp-tile.is-selected {
+            border-color: var(--wao-cyan);
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.32);
+        }
+
+        .bp-tile.is-exclusive:not(.is-locked) {
+            border-color: rgba(251, 191, 36, 0.52);
+        }
+
+        .bp-tile.is-exclusive.is-selected {
+            border-color: #fbbf24;
+            box-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+        }
+
+        .bp-tile.is-locked {
+            cursor: not-allowed;
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .bp-tile-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .bp-tile.is-locked .bp-tile-img {
+            filter: grayscale(0.75) brightness(0.45);
+        }
+
+        .bp-lock-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: #fde68a;
+            background: rgba(5, 3, 10, 0.38);
+            text-align: center;
+            padding: 8px;
+        }
+
+        .bp-lock-overlay i { font-size: 18px; }
+        .bp-lock-overlay span { font-family: var(--font-display); font-size: 8.5px; letter-spacing: 1px; text-transform: uppercase; }
+
+        .bp-check-badge {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--wao-cyan);
+            color: #05030a;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(0, 240, 255, 0.5);
+        }
+
+        .bp-tile.is-selected .bp-check-badge { display: flex; }
+
+        .bp-tile-foot {
+            padding: 8px 10px;
+            background: rgba(5, 3, 10, 0.88);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .bp-tile-name {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 9.5px;
+            font-weight: 800;
+            color: var(--wao-white);
+            text-transform: uppercase;
+        }
+
+        .bp-tile-desc {
+            display: block;
+            font-size: 11px;
+            color: var(--wao-muted);
+            margin-top: 3px;
+            line-height: 1.35;
+        }
+
+        .bp-status-pill {
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+        }
+
+        .bp-status-pill.open { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .bp-status-pill.locked { background: rgba(255, 30, 86, 0.14); color: #ff6b8b; border: 1px solid rgba(255, 30, 86, 0.35); }
+
+        .bp-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 24px;
+            background: rgba(5, 3, 10, 0.85);
+            border-top: 1px solid var(--wao-border);
+        }
+
+        .admin-box {
+            padding: 16px;
+            background: rgba(5, 3, 10, 0.65);
+            border: 1px solid var(--wao-border);
+            border-radius: 10px;
             margin-bottom: 16px;
         }
 
-        .privacy-note {
-            font-size: 11.5px;
-            color: var(--wao-muted);
-            margin-top: 6px;
-            line-height: 1.5;
+        .admin-box h4 {
+            font-family: var(--font-display);
+            font-size: 10.5px;
+            color: #fde68a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+
+        .admin-inline-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .admin-inline-row .form-control { flex: 1; min-width: 180px; }
+
+        .holder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .holder-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(18, 13, 38, 0.72);
+            border: 1px solid var(--wao-border);
+            border-radius: 8px;
         }
 
         @media (max-width: 860px) {
             .profile-grid, .games-form-grid { grid-template-columns: 1fr; }
+            .bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bp-grid.exclusive-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 680px) {
-            .profile-hero { clip-path: var(--hud-cut-sm); }
-            .hero-banner { height: 120px; }
+            .profile-hero, .bp-modal { clip-path: var(--hud-cut-sm); }
+            .hero-banner { height: 142px; }
             .hero-body { margin-top: -42px; flex-direction: column; align-items: stretch; }
             .hero-left { flex-direction: column; align-items: flex-start; gap: 12px; }
             .avatar-upload-wrap { width: 84px; height: 84px; }
             .hero-actions { width: 100%; }
             .hero-actions .hud-btn { flex: 1; }
             .form-control { font-size: 16px; }
-            .banner-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bp-body { padding: 14px 16px 18px; }
+            .bp-head, .bp-footer { padding: 14px 16px; }
+            .bp-footer .hud-btn { width: 100%; }
         }
     </style>
 </head>
@@ -371,6 +758,29 @@
         </div>
     </main>
 
+    <div class="bp-overlay" id="bannerPickerModal" onclick="if(event.target === this) closeBannerModal()">
+        <div class="bp-modal" role="dialog" aria-modal="true" aria-label="Banner Seçme Ekranı">
+            <div class="bp-head">
+                <h2><i class="fas fa-images"></i> Profil Bannerı Seç</h2>
+                <button type="button" class="bp-close" onclick="closeBannerModal()" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="bp-mode-tabs" id="bpModeTabs" style="display:none;">
+                <button type="button" class="bp-mode-tab active" data-bp-tab="select" onclick="switchBannerModalTab('select')">Banner Seç</button>
+                <button type="button" class="bp-mode-tab" data-bp-tab="admin" onclick="switchBannerModalTab('admin')"><i class="fas fa-shield-alt"></i> Admin: Özel Banner Dağıt</button>
+            </div>
+            <div class="bp-body" id="bpModalBody"></div>
+            <div class="bp-footer" id="bpModalFooter">
+                <span style="font-size:12px; color:var(--wao-muted);" id="bpFooterInfo">Bir banner seçip uygulayın.</span>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="hud-btn btn-ghost btn-mini" onclick="closeBannerModal()">Vazgeç</button>
+                    <button type="button" class="hud-btn btn-primary btn-mini" id="btnApplyBanner" onclick="applySelectedBanner()">
+                        <i class="fas fa-check"></i> Bannerı Uygula
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="footer-alani"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -380,18 +790,28 @@
     <script src="js/app.js"></script>
 
     <script>
-        const BANNER_PRESETS = [
-            'img/banner1001.webp',
-            'img/backgroundmor.webp',
-            'img/minivalo.webp',
-            'img/toplulukmor.webp'
+        const FALLBACK_BANNERS = [
+            { id: 'banner1', name: 'Standart #1', description: 'Herkese açık profil bannerı', image_url: 'img/banner1.webp', is_public: true, unlocked: true },
+            { id: 'banner2', name: 'Standart #2', description: 'Herkese açık profil bannerı', image_url: 'img/banner2.webp', is_public: true, unlocked: true },
+            { id: 'banner3', name: 'Standart #3', description: 'Herkese açık profil bannerı', image_url: 'img/banner3.webp', is_public: true, unlocked: true },
+            { id: 'banner4', name: 'Standart #4', description: 'Herkese açık profil bannerı', image_url: 'img/banner4.webp', is_public: true, unlocked: true },
+            { id: 'banner5', name: 'Standart #5', description: 'Herkese açık profil bannerı', image_url: 'img/banner5.webp', is_public: true, unlocked: true },
+            { id: 'banner6', name: 'Standart #6', description: 'Herkese açık profil bannerı', image_url: 'img/banner6.webp', is_public: true, unlocked: true },
+            { id: 'banner7', name: 'Standart #7', description: 'Herkese açık profil bannerı', image_url: 'img/banner7.webp', is_public: true, unlocked: true },
+            { id: 'banner8', name: 'Standart #8', description: 'Herkese açık profil bannerı', image_url: 'img/banner8.webp', is_public: true, unlocked: true },
+            { id: 'bannerobb', name: 'WR1 Topluluk Özel', description: 'WR1 Topluluk Turnuvası katılımcılarına özel banner', image_url: 'img/bannerobb.webp', is_public: false, unlocked: false }
         ];
 
         let currentUser = null;
         let currentProfile = null;
         let currentContact = null;
         let currentCardData = null;
-        let selectedBannerUrl = 'img/banner1001.webp';
+        let allBanners = [];
+        let selectedBannerUrl = 'img/banner1.webp';
+        let pendingBannerUrl = 'img/banner1.webp';
+        let activeBannerModalTab = 'select';
+        let adminTourneysCache = [];
+        let activeAdminBannerId = 'bannerobb';
 
         async function initProfilePage() {
             try {
@@ -402,7 +822,7 @@
                 }
                 currentUser = user;
 
-                const [{ data: profile, error: pErr }, { data: contact }, { data: cardData }] = await Promise.all([
+                const [{ data: profile, error: pErr }, { data: contact }, { data: cardData }, { data: bannersData, error: bErr }] = await Promise.all([
                     window.supabaseClient
                         .from('profiles')
                         .select('id, username, ign, bio, avatar_url, banner_url, role, game_accounts, created_at')
@@ -413,14 +833,17 @@
                         .select('phone, email')
                         .eq('user_id', user.id)
                         .maybeSingle(),
-                    window.supabaseClient.rpc('get_public_player_card', { p_user_id: user.id })
+                    window.supabaseClient.rpc('get_public_player_card', { p_user_id: user.id }),
+                    window.supabaseClient.rpc('get_my_banners')
                 ]);
 
                 if (pErr) throw pErr;
                 currentProfile = profile;
                 currentContact = contact || {};
                 currentCardData = cardData || null;
-                selectedBannerUrl = profile.banner_url || 'img/banner1001.webp';
+                allBanners = (!bErr && Array.isArray(bannersData) && bannersData.length > 0) ? bannersData : FALLBACK_BANNERS;
+                selectedBannerUrl = profile.banner_url || 'img/banner1.webp';
+                pendingBannerUrl = selectedBannerUrl;
 
                 renderProfileUI();
             } catch (err) {
@@ -430,7 +853,12 @@
             }
         }
 
-      function renderProfileUI() {
+        function getBannerLabel(url) {
+            const found = allBanners.find(b => b.image_url === url);
+            return found ? found.name : 'Özel Banner';
+        }
+
+        function renderProfileUI() {
             const esc = window.waoEscapeHtml;
             const p = currentProfile;
             const ga = p.game_accounts || {};
@@ -463,6 +891,8 @@
                 ? `<section class="hud-card full-span">${profileStatsBlock}</section>`
                 : '';
 
+            const unlockedExclusiveCount = allBanners.filter(b => !b.is_public && b.unlocked).length;
+
             const histHtml = achievements.length > 0
                 ? `<div class="wao-pc-history">
                        ${achievements.map(a => {
@@ -486,13 +916,14 @@
                    </div>`
                 : '<p style="font-size:13px; color:var(--wao-muted); margin:0;">Henüz tamamlanmış turnuva başarımınız bulunmuyor. Kadrosunda yer aldığınız turnuvaların dereceleri burada otomatik görünür.</p>';
 
-            const bannerPresetsHtml = BANNER_PRESETS.map(url =>
-                `<button type="button" class="banner-opt ${selectedBannerUrl === url ? 'active' : ''}" style="background-image:url('${esc(url)}');" onclick="selectBannerPreset('${esc(url)}', this)" aria-label="Banner Seç"></button>`
-            ).join('');
-
             document.getElementById('profileRoot').innerHTML = `
                 <section class="profile-hero">
-                    <div class="hero-banner" id="heroBannerEl" style="background-image:url('${bannerUrl}');"></div>
+                    <div class="hero-banner" id="heroBannerEl" style="background-image:url('${bannerUrl}');">
+                        <button type="button" class="banner-change-btn" onclick="openBannerModal()">
+                            <i class="fas fa-images"></i>
+                            <span>Banner Değiştir</span>
+                        </button>
+                    </div>
                     <div class="hero-body">
                         <div class="hero-left">
                             <div class="avatar-upload-wrap">
@@ -601,8 +1032,19 @@
                             </div>
 
                             <div class="field-group">
-                                <label>Profil Banner Teması</label>
-                                <div class="banner-presets">${bannerPresetsHtml}</div>
+                                <label>Aktif Profil Bannerı</label>
+                                <div class="banner-mini-row">
+                                    <div class="banner-mini-left">
+                                        <div class="banner-mini-thumb" id="miniBannerThumb" style="background-image:url('${bannerUrl}');"></div>
+                                        <div style="min-width:0;">
+                                            <strong id="miniBannerName" style="display:block; font-family:var(--font-display); font-size:11px; color:var(--wao-white);">${esc(getBannerLabel(selectedBannerUrl))}</strong>
+                                            <span style="font-size:11.5px; color:var(--wao-muted);">8 standart${unlockedExclusiveCount > 0 ? ` + ${unlockedExclusiveCount} özel açık` : ''}</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="hud-btn btn-ghost btn-mini" onclick="openBannerModal()">
+                                        <i class="fas fa-images"></i> Seç
+                                    </button>
+                                </div>
                             </div>
 
                             <button type="submit" class="hud-btn btn-primary" id="btnSaveProfile" style="width:100%;">
@@ -637,13 +1079,354 @@
                     </section>
                 </div>`;
         }
-        function selectBannerPreset(url, btn) {
-            selectedBannerUrl = url;
-            document.getElementById('heroBannerEl').style.backgroundImage = `url('${url}')`;
-            document.querySelectorAll('.banner-opt').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
+
+        // =========================================================
+        // BANNER SEÇME EKRANI (MODAL)
+        // =========================================================
+        async function refreshBannersList() {
+            const { data, error } = await window.supabaseClient.rpc('get_my_banners');
+            if (!error && Array.isArray(data) && data.length > 0) {
+                allBanners = data;
+            }
         }
 
+        async function openBannerModal() {
+            pendingBannerUrl = selectedBannerUrl;
+            activeBannerModalTab = 'select';
+
+            const isAdmin = currentProfile?.role === 'admin';
+            document.getElementById('bpModeTabs').style.display = isAdmin ? 'flex' : 'none';
+            document.querySelectorAll('.bp-mode-tab').forEach(b => b.classList.toggle('active', b.dataset.bpTab === 'select'));
+            document.getElementById('bpModalFooter').style.display = 'flex';
+
+            document.getElementById('bannerPickerModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            renderBannerSelectionView();
+            await refreshBannersList();
+            if (activeBannerModalTab === 'select') renderBannerSelectionView();
+        }
+
+        function closeBannerModal() {
+            document.getElementById('bannerPickerModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        async function switchBannerModalTab(tab) {
+            activeBannerModalTab = tab;
+            document.querySelectorAll('.bp-mode-tab').forEach(b => b.classList.toggle('active', b.dataset.bpTab === tab));
+            document.getElementById('bpModalFooter').style.display = tab === 'select' ? 'flex' : 'none';
+
+            if (tab === 'select') {
+                await refreshBannersList();
+                renderBannerSelectionView();
+            } else {
+                await renderAdminBannerManager();
+            }
+        }
+
+        function selectBannerTile(imageUrl, unlocked, name, lockReason) {
+            if (!unlocked) {
+                showNotification(lockReason || `${name} bannerının kilidi henüz açılmadı.`, 'info');
+                return;
+            }
+            pendingBannerUrl = imageUrl;
+            renderBannerSelectionView();
+        }
+
+        function renderBannerSelectionView() {
+            const esc = window.waoEscapeHtml;
+            const avatar = esc(window.getSafePlayerAvatar(currentProfile?.avatar_url));
+            const uname = esc(currentProfile?.username || 'Oyuncu');
+            const previewUrl = esc(window.getSafeBannerUrl(pendingBannerUrl));
+            const activeObj = allBanners.find(b => b.image_url === pendingBannerUrl);
+
+            const publicBanners = allBanners.filter(b => b.is_public);
+            const exclusiveBanners = allBanners.filter(b => !b.is_public);
+
+            const buildTile = (b, isExclusive) => {
+                const isSelected = pendingBannerUrl === b.image_url;
+                const isUnlocked = b.is_public || b.unlocked === true;
+                const lockMsg = b.tournament_name
+                    ? `Yalnızca ${b.tournament_name} katılımcılarına özeldir.`
+                    : (b.description || 'Bu özel banner henüz hesabınıza tanımlanmadı.');
+
+                return `
+                    <div class="bp-tile ${isExclusive ? 'is-exclusive' : ''} ${isSelected ? 'is-selected' : ''} ${!isUnlocked ? 'is-locked' : ''}"
+                         onclick="selectBannerTile('${esc(b.image_url)}', ${isUnlocked ? 'true' : 'false'}, '${esc(b.name)}', '${esc(lockMsg)}')">
+                        <div class="bp-tile-img" style="background-image:url('${esc(b.image_url)}');">
+                            ${!isUnlocked ? '<div class="bp-lock-overlay"><i class="fas fa-lock"></i><span>Kilitli</span></div>' : ''}
+                            <span class="bp-check-badge"><i class="fas fa-check"></i></span>
+                        </div>
+                        <div class="bp-tile-foot">
+                            <div class="bp-tile-name">
+                                <span>${esc(b.name)}</span>
+                                ${isExclusive ? `<span class="bp-status-pill ${isUnlocked ? 'open' : 'locked'}">${isUnlocked ? 'AÇIK' : 'KİLİTLİ'}</span>` : ''}
+                            </div>
+                            ${isExclusive ? `<span class="bp-tile-desc">${esc(b.tournament_name ? `${b.tournament_name} Katılımcıları` : (b.description || 'Özel Seri'))}</span>` : ''}
+                        </div>
+                    </div>`;
+            };
+
+            document.getElementById('bpModalBody').innerHTML = `
+                <div class="bp-preview-card" style="background-image:url('${previewUrl}');">
+                    <div class="bp-preview-overlay">
+                        <img src="${avatar}" onerror="applyDefaultAvatar(this)" alt="">
+                        <div class="bp-preview-meta">
+                            <strong>${uname}</strong>
+                            <span>Canlı Önizleme • ${esc(activeObj?.name || 'Seçili Banner')}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bp-section-label">
+                    <span><i class="fas fa-layer-group"></i> Standart Bannerlar (${publicBanners.length})</span>
+                    <span style="font-size:9px; color:var(--wao-muted);">HERKESE AÇIK</span>
+                </div>
+                <div class="bp-grid">
+                    ${publicBanners.map(b => buildTile(b, false)).join('')}
+                </div>
+
+                <div class="bp-section-label exclusive">
+                    <span><i class="fas fa-crown"></i> Özel &amp; Turnuva Bannerları (${exclusiveBanners.filter(b => b.unlocked).length}/${exclusiveBanners.length} Açık)</span>
+                    <span style="font-size:9px; color:#fde68a;">KATILIMCI ÖDÜLÜ</span>
+                </div>
+                <div class="bp-grid exclusive-grid">
+                    ${exclusiveBanners.map(b => buildTile(b, true)).join('')}
+                </div>`;
+
+            document.getElementById('bpFooterInfo').textContent =
+                pendingBannerUrl === selectedBannerUrl
+                    ? `Aktif banner: ${activeObj?.name || ''}`
+                    : `Seçildi: ${activeObj?.name || ''} — Kaydetmek için uygula butonuna basın.`;
+        }
+
+        async function applySelectedBanner() {
+            const btn = document.getElementById('btnApplyBanner');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...';
+
+            try {
+                const { error } = await window.supabaseClient
+                    .from('profiles')
+                    .update({ banner_url: pendingBannerUrl })
+                    .eq('id', currentUser.id);
+
+                if (error) throw error;
+
+                selectedBannerUrl = pendingBannerUrl;
+                currentProfile.banner_url = selectedBannerUrl;
+
+                const heroEl = document.getElementById('heroBannerEl');
+                if (heroEl) heroEl.style.backgroundImage = `url('${selectedBannerUrl}')`;
+                const thumbEl = document.getElementById('miniBannerThumb');
+                if (thumbEl) thumbEl.style.backgroundImage = `url('${selectedBannerUrl}')`;
+                const nameEl = document.getElementById('miniBannerName');
+                if (nameEl) nameEl.textContent = getBannerLabel(selectedBannerUrl);
+
+                if (typeof window.clearPlayerCardCache === 'function') window.clearPlayerCardCache();
+                showNotification('Profil bannerınız güncellendi!', 'success');
+                closeBannerModal();
+            } catch (err) {
+                console.error(err);
+                showNotification(err.message || 'Banner kaydedilemedi.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-check"></i> Bannerı Uygula';
+            }
+        }
+
+        // =========================================================
+        // ADMİN ÖZEL BANNER DAĞITIM PANELİ (YALNIZCA ADMİNLER)
+        // =========================================================
+        async function renderAdminBannerManager() {
+            if (currentProfile?.role !== 'admin') return;
+            const body = document.getElementById('bpModalBody');
+            body.innerHTML = '<div style="text-align:center; padding:40px; color:var(--wao-muted);"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--wao-cyan);"></i></div>';
+
+            await refreshBannersList();
+            if (adminTourneysCache.length === 0) {
+                const { data: tourneys } = await window.supabaseClient
+                    .from('tournaments')
+                    .select('id, name, game, status')
+                    .order('created_at', { ascending: false });
+                adminTourneysCache = tourneys || [];
+            }
+
+            const exclusiveBanners = allBanners.filter(b => !b.is_public);
+            if (!exclusiveBanners.some(b => b.id === activeAdminBannerId) && exclusiveBanners.length > 0) {
+                activeAdminBannerId = exclusiveBanners[0].id;
+            }
+            const curBanner = exclusiveBanners.find(b => b.id === activeAdminBannerId) || null;
+
+            let holders = [];
+            if (curBanner) {
+                const { data: hData } = await window.supabaseClient.rpc('admin_get_banner_holders', { p_banner_id: curBanner.id });
+                holders = Array.isArray(hData) ? hData : [];
+            }
+
+            const esc = window.waoEscapeHtml;
+
+            const bannerOpts = exclusiveBanners.map(b =>
+                `<option value="${esc(b.id)}" ${b.id === activeAdminBannerId ? 'selected' : ''}>${esc(b.name)} (${esc(b.image_url)})</option>`
+            ).join('');
+
+            const tourneyOpts = '<option value="">-- Hiçbir Turnuvaya Bağlı Değil (Sadece Manuel) --</option>' +
+                adminTourneysCache.map(t =>
+                    `<option value="${esc(t.id)}" ${curBanner?.tournament_id === t.id ? 'selected' : ''}>${esc(t.name)} (${esc(t.game || 'VALORANT')})</option>`
+                ).join('');
+
+            const holdersHtml = holders.length > 0
+                ? holders.map(h => `
+                    <div class="holder-row">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${esc(window.getSafePlayerAvatar(h.avatar_url))}" style="width:28px; height:28px; border-radius:50%; object-fit:cover;" onerror="applyDefaultAvatar(this)" alt="">
+                            <strong style="font-size:13px; color:var(--wao-white);">${esc(h.username)}</strong>
+                        </div>
+                        <button type="button" class="hud-btn btn-danger btn-mini" onclick="adminRevokeBanner('${esc(h.user_id)}', '${esc(curBanner.id)}')">
+                            <i class="fas fa-times"></i> Kaldır
+                        </button>
+                    </div>`).join('')
+                : '<div style="font-size:12px; color:var(--wao-muted); padding:6px 2px;">Bu bannera manuel eklenmiş üye yok.</div>';
+
+            body.innerHTML = `
+                <div class="admin-box">
+                    <h4><i class="fas fa-crown"></i> 1. Yönetilecek Özel Banner</h4>
+                    <div class="admin-inline-row">
+                        <select id="adminBannerSelect" class="form-control" onchange="activeAdminBannerId=this.value; renderAdminBannerManager();">
+                            ${bannerOpts}
+                        </select>
+                    </div>
+                </div>
+
+                ${curBanner ? `
+                <div class="admin-box">
+                    <h4><i class="fas fa-trophy"></i> 2. Turnuva Katılımcılarına Otomatik Aç</h4>
+                    <p style="font-size:12px; color:var(--wao-muted); margin:0 0 10px;">Seçtiğiniz turnuvada onaylı kadroda yer alan veya maç oynayan tüm oyuncular bu bannerın kilidini otomatik açar.</p>
+                    <div class="admin-inline-row">
+                        <select id="adminLinkTourneySelect" class="form-control">${tourneyOpts}</select>
+                        <button type="button" class="hud-btn btn-primary btn-mini" onclick="adminSaveBannerTournamentLink()">
+                            <i class="fas fa-link"></i> Bağlantıyı Kaydet
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-box">
+                    <h4><i class="fas fa-user-plus"></i> 3. Belirli Üyeye Manuel Banner Ver (${esc(curBanner.name)})</h4>
+                    <div class="admin-inline-row">
+                        <input type="text" id="adminBannerUserSearch" class="form-control" placeholder="Kullanıcı adı ara..." oninput="adminSearchUsersForBanner()">
+                        <button type="button" class="hud-btn btn-ghost btn-mini" onclick="adminSearchUsersForBanner()"><i class="fas fa-search"></i> Ara</button>
+                    </div>
+                    <div id="adminBannerSearchResults" class="holder-list"></div>
+
+                    <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--wao-border);">
+                        <span style="font-family:var(--font-display); font-size:9.5px; color:var(--wao-cyan); letter-spacing:1px;">MANUEL VERİLEN ÜYELER (${holders.length})</span>
+                        <div class="holder-list">${holdersHtml}</div>
+                    </div>
+                </div>` : ''}
+
+                <div class="admin-box">
+                    <h4><i class="fas fa-plus-circle"></i> 4. Yeni Özel Banner Ekle (Gelecek Turnuvalar İçin)</h4>
+                    <form onsubmit="adminCreateBanner(event)" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <input type="text" id="newExclId" class="form-control" placeholder="Kod (örn: bannercs2)" required>
+                        <input type="text" id="newExclName" class="form-control" placeholder="Ad (örn: CS2 Kış Kupası)" required>
+                        <input type="text" id="newExclUrl" class="form-control" placeholder="Dosya yolu (örn: img/bannercs2.webp)" required>
+                        <input type="text" id="newExclDesc" class="form-control" placeholder="Kısa açıklama">
+                        <button type="submit" class="hud-btn btn-primary btn-mini" style="grid-column:1 / -1;">
+                            <i class="fas fa-plus"></i> Özel Banner Oluştur
+                        </button>
+                    </form>
+                </div>`;
+        }
+
+        async function adminSaveBannerTournamentLink() {
+            const tourneyId = document.getElementById('adminLinkTourneySelect').value || null;
+            const { error } = await window.supabaseClient.rpc('admin_link_banner_tournament', {
+                p_banner_id: activeAdminBannerId,
+                p_tournament_id: tourneyId
+            });
+            if (error) return showNotification('Bağlanamadı: ' + error.message, 'error');
+            showNotification('Turnuva bağlantısı güncellendi! Katılımcılara banner otomatik açıldı.', 'success');
+            await renderAdminBannerManager();
+        }
+
+        let adminSearchTimer = null;
+        function adminSearchUsersForBanner() {
+            clearTimeout(adminSearchTimer);
+            adminSearchTimer = setTimeout(async () => {
+                const q = (document.getElementById('adminBannerUserSearch')?.value || '').trim();
+                const box = document.getElementById('adminBannerSearchResults');
+                if (!box) return;
+                if (q.length < 2) { box.innerHTML = ''; return; }
+
+                const { data: users } = await window.supabaseClient
+                    .from('profiles')
+                    .select('id, username, avatar_url')
+                    .ilike('username', `%${q}%`)
+                    .limit(6);
+
+                const esc = window.waoEscapeHtml;
+                if (!users || users.length === 0) {
+                    box.innerHTML = '<div style="font-size:12px; color:var(--wao-muted);">Kullanıcı bulunamadı.</div>';
+                    return;
+                }
+
+                box.innerHTML = users.map(u => `
+                    <div class="holder-row">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${esc(window.getSafePlayerAvatar(u.avatar_url))}" style="width:28px; height:28px; border-radius:50%; object-fit:cover;" onerror="applyDefaultAvatar(this)" alt="">
+                            <strong style="font-size:13px; color:var(--wao-white);">${esc(u.username)}</strong>
+                        </div>
+                        <button type="button" class="hud-btn btn-primary btn-mini" onclick="adminGrantBanner('${esc(u.id)}', '${esc(u.username)}')">
+                            <i class="fas fa-gift"></i> Ver
+                        </button>
+                    </div>`).join('');
+            }, 280);
+        }
+
+        async function adminGrantBanner(userId, username) {
+            const { error } = await window.supabaseClient.rpc('admin_grant_user_banner', {
+                p_user_id: userId,
+                p_banner_id: activeAdminBannerId
+            });
+            if (error) return showNotification('Verilemedi: ' + error.message, 'error');
+            showNotification(`${username} kullanıcısına özel banner tanımlandı!`, 'success');
+            await renderAdminBannerManager();
+        }
+
+        async function adminRevokeBanner(userId, bannerId) {
+            const { error } = await window.supabaseClient.rpc('admin_revoke_user_banner', {
+                p_user_id: userId,
+                p_banner_id: bannerId
+            });
+            if (error) return showNotification('Kaldırılamadı: ' + error.message, 'error');
+            showNotification('Kullanıcıdan manuel banner yetkisi kaldırıldı.', 'info');
+            await renderAdminBannerManager();
+        }
+
+        async function adminCreateBanner(e) {
+            e.preventDefault();
+            const id = document.getElementById('newExclId').value.trim();
+            const name = document.getElementById('newExclName').value.trim();
+            const url = document.getElementById('newExclUrl').value.trim();
+            const desc = document.getElementById('newExclDesc').value.trim();
+
+            const { error } = await window.supabaseClient.rpc('admin_create_exclusive_banner', {
+                p_id: id,
+                p_name: name,
+                p_image_url: url,
+                p_description: desc || null,
+                p_tournament_id: null
+            });
+            if (error) return showNotification('Eklenemedi: ' + error.message, 'error');
+            activeAdminBannerId = id.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            showNotification('Yeni özel banner oluşturuldu!', 'success');
+            await renderAdminBannerManager();
+        }
+
+        // =========================================================
+        // AVATAR, OYUN NİCKLERİ, BİYO VE ŞİFRE İŞLEMLERİ
+        // =========================================================
         async function compressImageToBlob(file, maxSize = 420) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -703,6 +1486,7 @@
                 document.getElementById('userAvatar').src = newUrl + '?t=' + Date.now();
                 localStorage.removeItem('obb_profile_cache');
                 localStorage.removeItem('wao_teams_dir_v3');
+                if (typeof window.clearPlayerCardCache === 'function') window.clearPlayerCardCache();
                 if (typeof checkUserStatus === 'function') checkUserStatus();
                 showNotification('Profil fotoğrafınız güncellendi!', 'success');
             } catch (err) {
@@ -754,6 +1538,7 @@
                 currentProfile.game_accounts = gameAccounts;
                 if (val) currentProfile.ign = val;
                 localStorage.removeItem('wao_teams_dir_v3');
+                if (typeof window.clearPlayerCardCache === 'function') window.clearPlayerCardCache();
                 showNotification('Oyun hesaplarınız kaydedildi!', 'success');
             } catch (err) {
                 console.error(err);
@@ -776,7 +1561,7 @@
 
                 const { error: pErr } = await window.supabaseClient
                     .from('profiles')
-                    .update({ bio: bio || null, banner_url: selectedBannerUrl })
+                    .update({ bio: bio || null })
                     .eq('id', currentUser.id);
 
                 if (pErr) throw pErr;
@@ -789,7 +1574,7 @@
                 }
 
                 currentProfile.bio = bio;
-                currentProfile.banner_url = selectedBannerUrl;
+                if (typeof window.clearPlayerCardCache === 'function') window.clearPlayerCardCache();
                 showNotification('Profil bilgileriniz güncellendi!', 'success');
             } catch (err) {
                 console.error(err);
@@ -825,6 +1610,12 @@
                 btn.innerHTML = '<i class="fas fa-key"></i> Şifreyi Güncelle';
             }
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('bannerPickerModal').classList.contains('open')) {
+                closeBannerModal();
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', initProfilePage);
     </script>
