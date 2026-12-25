@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
 
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
     <style>
         /* =========================================================
            KAYIT.HTML — FPS HUD AUTH PORTAL & LEGAL MODALS
@@ -234,6 +236,13 @@
             padding: 10px 12px;
         }
 
+        .turnstile-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 14px 0 4px;
+            min-height: 65px;
+        }
+
         /* --- HUD AKSİYON BUTONLARI --- */
         .register-btn {
             width: 100%;
@@ -250,7 +259,7 @@
             cursor: pointer;
             text-transform: uppercase;
             transition: var(--transition-smooth);
-            margin: 18px 0 22px;
+            margin: 14px 0 22px;
             box-shadow: 0 10px 28px rgba(116, 86, 241, 0.42);
         }
 
@@ -489,6 +498,17 @@
                         </label>
                     </div>
 
+                    <div class="turnstile-wrap">
+                        <div id="turnstileWidget"
+                             class="cf-turnstile"
+                             data-sitekey="0x4AAAAAAHBBocmmm8dTWDP_"
+                             data-theme="dark"
+                             data-language="tr"
+                             data-callback="onTurnstileSuccess"
+                             data-expired-callback="onTurnstileExpired"
+                             data-error-callback="onTurnstileError"></div>
+                    </div>
+
                     <button type="submit" class="register-btn" id="submitBtn">HESABI OLUŞTUR</button>
                 </form>
 
@@ -521,6 +541,35 @@
     <script src="js/app.js"></script>
 
     <script>
+        let turnstileToken = null;
+
+        window.onTurnstileSuccess = function(token) {
+            turnstileToken = token;
+        };
+
+        window.onTurnstileExpired = function() {
+            turnstileToken = null;
+        };
+
+        window.onTurnstileError = function() {
+            turnstileToken = null;
+        };
+
+        function getTurnstileToken() {
+            if (turnstileToken) return turnstileToken;
+            if (window.turnstile && typeof window.turnstile.getResponse === 'function') {
+                try { return window.turnstile.getResponse('#turnstileWidget') || null; } catch (e) {}
+            }
+            return null;
+        }
+
+        function resetTurnstile() {
+            turnstileToken = null;
+            if (window.turnstile && typeof window.turnstile.reset === 'function') {
+                try { window.turnstile.reset('#turnstileWidget'); } catch (e) {}
+            }
+        }
+
         const documentContents = {
             veli: {
                 title: "VELİ BİLGİLENDİRME VE ONAY METNİ",
@@ -693,6 +742,12 @@
                 return;
             }
 
+            const captchaToken = getTurnstileToken();
+            if (!captchaToken) {
+                showNotification("Lütfen önce güvenlik doğrulamasının tamamlanmasını bekleyin.", "error");
+                return;
+            }
+
             const btn = document.getElementById('submitBtn');
             const originalText = btn.innerText;
             btn.innerText = "LÜTFEN BEKLEYİN...";
@@ -701,7 +756,10 @@
             try {
                 const { error } = await window.supabaseClient.auth.resetPasswordForEmail(
                     emailInput,
-                    { redirectTo: window.location.origin + '/sifre-yenile.html' }
+                    {
+                        redirectTo: window.location.origin + '/sifre-yenile.html',
+                        captchaToken
+                    }
                 );
                 if (error) throw error;
                 showNotification("Şifre sıfırlama bağlantısı e-postanıza gönderildi!", "success");
@@ -709,6 +767,7 @@
                 const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "İşlem şu an gerçekleştirilemiyor.";
                 showNotification(guvenliMesaj, "error");
             } finally {
+                resetTurnstile();
                 btn.innerText = originalText;
                 btn.disabled = false;
             }
@@ -716,13 +775,10 @@
 
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value;
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('mainPass').value;
             const submitBtn = document.getElementById('submitBtn');
             const isRegister = submitBtn.innerText === "HESABI OLUŞTUR";
-
-            submitBtn.disabled = true;
-            submitBtn.innerText = "İŞLEM YAPILIYOR...";
 
             if (isRegister) {
                 const kvkk1Checked = document.getElementById('kvkkCheck1').checked;
@@ -731,38 +787,38 @@
 
                 if (!kvkk1Checked || !kvkk2Checked || !kvkk3Checked) {
                     showNotification("Kayıt olabilmek için (*) ile işaretli tüm zorunlu yasal metinleri onaylamalısınız!", "error");
-                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    return;
                 }
 
                 const veliBoxVisible = document.getElementById('veliOnayBox').style.display === 'flex';
                 const veliChecked = document.getElementById('veliOnayCheck').checked;
                 if (veliBoxVisible && !veliChecked) {
                     showNotification("Yaşınızdan dolayı Veli Onay Metni'ni onaylamanız zorunludur!", "error");
-                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    return;
                 }
 
                 const confirmPass = document.getElementById('confirmPass').value;
                 const usernameInput = document.getElementById('username').value.trim();
 
-                if (password !== confirmPass) { showNotification("Şifreler uyuşmuyor!", "error"); submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return; }
-                if (!usernameInput) { showNotification("Kullanıcı adı boş bırakılamaz!", "error"); submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return; }
+                if (password !== confirmPass) { showNotification("Şifreler uyuşmuyor!", "error"); return; }
+                if (!usernameInput) { showNotification("Kullanıcı adı boş bırakılamaz!", "error"); return; }
 
                 const rawPhone = document.getElementById('phone').value.replace(/\s/g, '');
                 if (rawPhone) {
                     if (rawPhone.length !== 11 || !rawPhone.startsWith('05')) {
                         showNotification("Lütfen geçerli bir cep telefonu numarası girin (Örn: 05XX XXX XX XX).", "error");
-                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                        return;
                     }
                     if (/05(\d)\1{8}/.test(rawPhone)) {
                         showNotification("Geçersiz telefon numarası. Lütfen gerçek bir numara girin.", "error");
-                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                        return;
                     }
                 }
 
                 const dobVal = document.getElementById('dob').value;
                 if (!dobVal) {
                     showNotification("Lütfen doğum tarihinizi giriniz.", "error");
-                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    return;
                 }
 
                 const dobDate = new Date(dobVal);
@@ -773,8 +829,17 @@
 
                 if (age < 15) {
                     showNotification("WE ARE ONE platformuna kayıt olabilmek için en az 15 yaşında olmalısınız.", "error");
-                    submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR"; return;
+                    return;
                 }
+
+                const captchaToken = getTurnstileToken();
+                if (!captchaToken) {
+                    showNotification("Lütfen güvenlik doğrulamasını tamamlayın.", "error");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "İŞLEM YAPILIYOR...";
 
                 try {
                     const { data: existingUsers, error: dbError } = await window.supabaseClient.from('profiles').select('username').ilike('username', usernameInput).limit(1);
@@ -782,7 +847,6 @@
 
                     if (existingUsers && existingUsers.length > 0) {
                         showNotification("Bu kullanıcı adı zaten alınmış!", "error");
-                        submitBtn.disabled = false; submitBtn.innerText = "HESABI OLUŞTUR";
                         return;
                     }
 
@@ -790,6 +854,7 @@
                         email: email,
                         password: password,
                         options: {
+                            captchaToken,
                             data: {
                                 username: usernameInput,
                                 phone: rawPhone,
@@ -812,11 +877,26 @@
                 } catch (err) {
                     const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "Kayıt işlemi şu an gerçekleştirilemiyor.";
                     showNotification(guvenliMesaj, "error");
+                } finally {
+                    resetTurnstile();
                 }
 
             } else {
+                const captchaToken = getTurnstileToken();
+                if (!captchaToken) {
+                    showNotification("Lütfen güvenlik doğrulamasını tamamlayın.", "error");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "İŞLEM YAPILIYOR...";
+
                 try {
-                    const { error } = await window.supabaseClient.auth.signInWithPassword({ email: email, password: password });
+                    const { error } = await window.supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password,
+                        options: { captchaToken }
+                    });
                     if (error) throw error;
 
                     localStorage.setItem('obb_has_registered', 'true');
@@ -826,9 +906,13 @@
                 } catch (err) {
                     if (err.message === "Email not confirmed") {
                         showNotification("Giriş başarısız! Lütfen önce e-postanıza gelen doğrulama linkine tıklayın.", "error");
+                    } else if ((err.message || '').toLowerCase().includes('captcha')) {
+                        showNotification("Güvenlik doğrulaması başarısız oldu. Lütfen tekrar deneyin.", "error");
                     } else {
                         showNotification("Giriş başarısız. Lütfen bilgilerinizi kontrol edin.", "error");
                     }
+                } finally {
+                    resetTurnstile();
                 }
             }
 
