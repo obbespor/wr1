@@ -26,83 +26,148 @@
 
     <style>
         :root {
-            --intro-bg-image: url('img/backgroundmor.webp');
+            --intro-bg-image: url('img/1019.webp');
         }
 
-        .intro-portal {
-            position: relative;
+        /* =========================================================
+           SİBER KAPI / AMBALAJ AÇILIŞ PORTALI (YUKARI-AŞAĞI BÖLÜNME)
+           ========================================================= */
+        body.gate-locked {
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .cyber-gate-overlay {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100vh;
             height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 32px 20px;
+            z-index: 800;
+            pointer-events: auto;
             overflow: hidden;
-            z-index: 20;
-            background-color: var(--wao-bg-void);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+            user-select: none;
         }
 
-        .intro-bg-layer {
+        .cyber-gate-overlay.is-open {
+            pointer-events: none;
+        }
+
+        .gate-half {
             position: absolute;
-            inset: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            will-change: transform;
+            background-color: var(--wao-bg-void);
+        }
+
+        .gate-top {
+            top: 0;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.85);
+        }
+
+        .gate-bottom {
+            bottom: 0;
+            border-top: 1px solid rgba(116, 86, 241, 0.45);
+            box-shadow: 0 -12px 45px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Tek parça arka plan görseli (üst ve alt yarıda birebir hizalı) */
+        .gate-bg-full {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
             background-image: var(--intro-bg-image);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            transform: scale(1.04);
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 0;
+            transform: scale(1.03);
+            will-change: transform;
         }
 
-        body.portal-unlocked .intro-bg-layer {
-            transform: scale(1.12);
-        }
+        .gate-top .gate-bg-full { top: 0; }
+        .gate-bottom .gate-bg-full { bottom: 0; }
 
-        .intro-vignette {
+        .gate-vignette {
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(circle at 50% 42%, rgba(57, 38, 103, 0.34) 0%, rgba(5, 3, 10, 0.84) 72%),
-                linear-gradient(180deg, rgba(5, 3, 10, 0.45) 0%, rgba(5, 3, 10, 0.32) 55%, var(--wao-bg-void) 100%);
-            z-index: 1;
+                radial-gradient(circle at 50% 50%, rgba(57, 38, 103, 0.28) 0%, rgba(5, 3, 10, 0.84) 76%),
+                linear-gradient(180deg, rgba(5, 3, 10, 0.55) 0%, rgba(5, 3, 10, 0.28) 50%, rgba(5, 3, 10, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        /* Siber grid dokusu */
+        .gate-grid-fx {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(116, 86, 241, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            pointer-events: none;
         }
 
         .hud-corner {
             position: absolute;
-            width: 32px;
-            height: 32px;
-            border-color: rgba(0, 240, 255, 0.45);
+            width: 30px;
+            height: 30px;
+            border-color: rgba(0, 240, 255, 0.5);
             border-style: solid;
-            z-index: 3;
+            z-index: 5;
             pointer-events: none;
         }
-        .hud-tl { top: 24px; left: 24px; border-width: 2px 0 0 2px; }
-        .hud-tr { top: 24px; right: 24px; border-width: 2px 2px 0 0; }
+        .hud-tl { top: calc(var(--header-height, 74px) + 18px); left: 24px; border-width: 2px 0 0 2px; }
+        .hud-tr { top: calc(var(--header-height, 74px) + 18px); right: 24px; border-width: 2px 2px 0 0; }
         .hud-bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
         .hud-br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
 
-        .intro-hud-tag {
+        /* Kapak içi içerik yerleşimi */
+        .gate-content-top {
             position: relative;
-            z-index: 3;
+            z-index: 4;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: calc(var(--header-height, 74px) + 16px) 20px 26px;
+            text-align: center;
+        }
+
+        .gate-content-bottom {
+            position: relative;
+            z-index: 4;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 26px 20px 30px;
+            text-align: center;
+        }
+
+        .intro-hud-tag {
             display: inline-flex;
             align-items: center;
             gap: 10px;
             padding: 7px 18px;
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-            background: rgba(9, 6, 20, 0.78);
+            background: rgba(9, 6, 20, 0.8);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 240, 255, 0.32);
+            border: 1px solid rgba(0, 240, 255, 0.35);
             color: var(--wao-cyan);
             font-family: var(--font-display);
             font-size: clamp(9.5px, 1.1vw, 11px);
             font-weight: 700;
             letter-spacing: 2.4px;
             text-transform: uppercase;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .intro-hud-tag .pulse-dot {
@@ -119,43 +184,86 @@
             50% { transform: scale(0.7); opacity: 0.45; }
         }
 
-        .intro-mega-title {
-            position: relative;
-            z-index: 3;
+        /* Yeni nesil tipografi: WE ARE (üst) / ONE (alt) */
+        .gate-word {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 11vw, 9.2rem);
+            font-size: clamp(3.1rem, 11vw, 9.2rem);
             font-weight: 900;
-            line-height: 0.9;
-            letter-spacing: -2px;
+            line-height: 0.88;
+            letter-spacing: clamp(2px, 0.6vw, 8px);
             text-transform: uppercase;
             margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            user-select: none;
+            position: relative;
         }
 
-        .mega-outline {
+        .gate-word-top {
             color: transparent;
-            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
-            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+            text-shadow: 0 0 32px rgba(0, 240, 255, 0.25);
+            filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.78));
         }
 
-        .mega-solid {
-            background: linear-gradient(135deg, #ffffff 15%, var(--wao-accent-bright) 58%, var(--wao-cyan) 100%);
+        .gate-word-top::after {
+            content: "WE ARE";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.08) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 36px rgba(116, 86, 241, 0.5));
+            pointer-events: none;
+        }
+
+        .gate-word-bottom {
+            background: linear-gradient(135deg, #ffffff 10%, var(--wao-accent-bright) 52%, var(--wao-cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 38px rgba(116, 86, 241, 0.58)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+        }
+
+        /* Ortadaki lazer mühür ve kilit rozeti */
+        .gate-seam {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+
+        .gate-seam-line {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(116, 86, 241, 0.85) 20%, #00f0ff 50%, rgba(116, 86, 241, 0.85) 80%, transparent 100%);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.85), 0 0 36px rgba(116, 86, 241, 0.65);
+        }
+
+        .gate-seal-badge {
+            position: relative;
+            z-index: 2;
+            padding: 5px 16px;
+            background: #070411;
+            border: 1px solid rgba(0, 240, 255, 0.75);
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+            color: var(--wao-cyan);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
         }
 
         .intro-subtitle {
-            position: relative;
-            z-index: 3;
-            margin-top: 24px;
+            margin-top: 20px;
             font-family: var(--font-display);
-            font-size: clamp(10.5px, 1.3vw, 13.5px);
+            font-size: clamp(10px, 1.25vw, 13px);
             font-weight: 700;
             letter-spacing: 4px;
             color: var(--wao-silver);
@@ -163,11 +271,7 @@
         }
 
         .scroll-cue {
-            position: absolute;
-            bottom: 34px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 4;
+            margin-top: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -181,10 +285,13 @@
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
-            transition: color 0.25s ease;
+            transition: color 0.25s ease, transform 0.25s ease;
         }
 
-        .scroll-cue:hover { color: var(--wao-cyan); }
+        .scroll-cue:hover {
+            color: var(--wao-cyan);
+            transform: translateY(-2px);
+        }
 
         .mouse-shell {
             width: 24px;
@@ -210,6 +317,12 @@
         @keyframes wheelMove {
             0% { top: 6px; opacity: 1; }
             100% { top: 19px; opacity: 0; }
+        }
+
+        /* Arka plandaki ana sayfa derinlik açılışı (kaymaz, sadece netleşip öne oturur) */
+        .arena-stage-content {
+            will-change: transform, opacity;
+            transform-origin: center top;
         }
 
         .esports-ticker {
@@ -817,181 +930,206 @@
         }
 
         @media (max-width: 680px) {
-            .hud-corner { width: 22px; height: 22px; }
-            .hud-tl { top: 14px; left: 14px; }
-            .hud-tr { top: 14px; right: 14px; }
+            .hud-corner { width: 20px; height: 20px; }
+            .hud-tl { top: calc(var(--header-height, 68px) + 12px); left: 14px; }
+            .hud-tr { top: calc(var(--header-height, 68px) + 12px); right: 14px; }
             .hud-bl { bottom: 14px; left: 14px; }
             .hud-br { bottom: 14px; right: 14px; }
-            .intro-subtitle { letter-spacing: 2.5px; }
+            .gate-content-top { padding-bottom: 18px; }
+            .gate-content-bottom { padding-top: 18px; }
+            .intro-subtitle { letter-spacing: 2.2px; }
             .news-hud-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="has-intro-portal">
+<body class="has-intro-portal gate-locked">
 
     <div id="header-alani"></div>
 
-    <section class="intro-portal" id="introPortal">
-        <div class="intro-bg-layer" id="introBgLayer"></div>
-        <div class="intro-vignette"></div>
+    <!-- YUKARI-AŞAĞI AÇILAN SİBER AMBALAJ PORTALI -->
+    <section class="cyber-gate-overlay" id="introPortal" aria-label="We Are One Giriş Portalı">
+        <!-- ÜST KAPAK -->
+        <div class="gate-half gate-top" id="gateTop">
+            <div class="gate-bg-full"></div>
+            <div class="gate-vignette"></div>
+            <div class="gate-grid-fx"></div>
+            <span class="hud-corner hud-tl"></span>
+            <span class="hud-corner hud-tr"></span>
 
-        <span class="hud-corner hud-tl"></span>
-        <span class="hud-corner hud-tr"></span>
-        <span class="hud-corner hud-bl"></span>
-        <span class="hud-corner hud-br"></span>
-
-        <div class="intro-hud-tag">
-            <span class="pulse-dot"></span>
-            <span>WE ARE ONE • 2026 SEZONU</span>
+            <div class="gate-content-top">
+                <div class="intro-hud-tag">
+                    <span class="pulse-dot"></span>
+                    <span>WE ARE ONE • 2026 SEZONU</span>
+                </div>
+                <h1 class="gate-word gate-word-top">WE ARE</h1>
+            </div>
         </div>
 
-        <h1 class="intro-mega-title">
-            <span class="mega-outline">WE ARE</span>
-            <span class="mega-solid">ONE</span>
-        </h1>
+        <!-- ORTA LAZER MÜHÜR -->
+        <div class="gate-seam" id="gateSeam">
+            <div class="gate-seam-line"></div>
+            <span class="gate-seal-badge">wR1</span>
+        </div>
 
-        <p class="intro-subtitle">TURNUVALAR • FİKSTÜR • CANLI YAYIN</p>
+        <!-- ALT KAPAK -->
+        <div class="gate-half gate-bottom" id="gateBottom">
+            <div class="gate-bg-full"></div>
+            <div class="gate-vignette"></div>
+            <div class="gate-grid-fx"></div>
+            <span class="hud-corner hud-bl"></span>
+            <span class="hud-corner hud-br"></span>
 
-        <button class="scroll-cue" type="button" onclick="enterArena()">
-            <span>AŞAĞI KAYDIR</span>
-            <div class="mouse-shell">
-                <div class="mouse-wheel"></div>
+            <div class="gate-content-bottom">
+                <div class="gate-word gate-word-bottom" aria-hidden="true">ONE</div>
+                <p class="intro-subtitle">TURNUVALAR • FİKSTÜR • CANLI YAYIN</p>
+
+                <button class="scroll-cue" type="button" onclick="enterArena()">
+                    <span>AŞAĞI KAYDIR</span>
+                    <div class="mouse-shell">
+                        <div class="mouse-wheel"></div>
+                    </div>
+                </button>
             </div>
-        </button>
+        </div>
     </section>
 
-    <div class="esports-ticker" id="arenaMainStart">
-        <div class="ticker-track">
-            <span class="ticker-node"><i class="fas fa-bolt"></i> WE ARE ONE 2026 SEZONU</span>
-            <span class="ticker-node"><i class="fas fa-trophy"></i> TOPLULUK TURNUVALARI</span>
-            <span class="ticker-node"><i class="fas fa-broadcast-tower"></i> KICK &amp; YOUTUBE CANLI YAYIN</span>
-            <span class="ticker-node"><i class="fas fa-sitemap"></i> CANLI FİKSTÜR VE İSTATİSTİKLER</span>
-            <span class="ticker-node"><i class="fas fa-bolt"></i> WE ARE ONE 2026 SEZONU</span>
-            <span class="ticker-node"><i class="fas fa-trophy"></i> TOPLULUK TURNUVALARI</span>
-            <span class="ticker-node"><i class="fas fa-broadcast-tower"></i> KICK &amp; YOUTUBE CANLI YAYIN</span>
-            <span class="ticker-node"><i class="fas fa-sitemap"></i> CANLI FİKSTÜR VE İSTATİSTİKLER</span>
+    <!-- AMBALAJIN ALTINDA SABİT DURAN ANA SAYFA -->
+    <div class="arena-stage-content" id="arenaStageContent">
+        <div class="esports-ticker" id="arenaMainStart">
+            <div class="ticker-track">
+                <span class="ticker-node"><i class="fas fa-bolt"></i> WE ARE ONE 2026 SEZONU</span>
+                <span class="ticker-node"><i class="fas fa-trophy"></i> TOPLULUK TURNUVALARI</span>
+                <span class="ticker-node"><i class="fas fa-broadcast-tower"></i> KICK &amp; YOUTUBE CANLI YAYIN</span>
+                <span class="ticker-node"><i class="fas fa-sitemap"></i> CANLI FİKSTÜR VE İSTATİSTİKLER</span>
+                <span class="ticker-node"><i class="fas fa-bolt"></i> WE ARE ONE 2026 SEZONU</span>
+                <span class="ticker-node"><i class="fas fa-trophy"></i> TOPLULUK TURNUVALARI</span>
+                <span class="ticker-node"><i class="fas fa-broadcast-tower"></i> KICK &amp; YOUTUBE CANLI YAYIN</span>
+                <span class="ticker-node"><i class="fas fa-sitemap"></i> CANLI FİKSTÜR VE İSTATİSTİKLER</span>
+            </div>
         </div>
+
+        <main>
+            <section class="arena-section" id="announcementsSection">
+                <div class="section-top-bar">
+                    <div>
+                        <h2 class="section-title">GÜNCEL <span>DUYURULAR</span></h2>
+                        <p class="section-sub">Sezon haberleri, turnuva kuralları ve topluluk bilgilendirmeleri.</p>
+                    </div>
+                    <a href="duyuru.html" class="view-all-hud-btn">
+                        <span>Tüm Duyurular</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <a href="duyuru.html" class="featured-launch-card hud-pulse">
+                    <div class="featured-launch-media">
+                        <img src="img/1020.webp" alt="" onerror="this.style.display='none'">
+                    </div>
+                    <div class="featured-launch-body">
+                        <span class="hud-chip"><i class="fas fa-bullhorn"></i> DUYURU</span>
+                        <h3>WE ARE ONE YENİ SEZON BAŞLIYOR</h3>
+                        <p>Yeni sezonla birlikte çoklu turnuva formatları, güncellenen fikstür sistemi ve canlı yayın takvimimiz yayında. Takımını kur, kuralları incele ve kaydını tamamla.</p>
+                        <span class="hud-cta-inline">Duyuru Detayları <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <div class="news-hud-grid">
+                    <a href="basvuru.html" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">FİKSTÜR</span>
+                            <img src="img/1015.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>FİKSTÜR &amp; EŞLEŞMELER</h4>
+                            <p>Turnuva ağacını, grup puan durumlarını ve oynanan maçların harita skorlarını inceleyin.</p>
+                            <span class="news-hud-link">Fikstüre Git <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="leaderboard.html" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">SIRALAMA</span>
+                            <img src="img/1013.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>LİDERLİK TABLOSU</h4>
+                            <p>Turnuva bazlı ve genel oyuncu sıralamalarını, ortalama ACS, K/D ve ajan istatistiklerini görün.</p>
+                            <span class="news-hud-link">Sıralamayı Gör <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="canli.html" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">CANLI YAYIN</span>
+                            <img src="img/1018.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>CANLI MAÇ YAYINLARI</h4>
+                            <p>Turnuva karşılaşmalarını resmi Kick ve YouTube yayın kanallarımızdan canlı takip edin.</p>
+                            <span class="news-hud-link">Yayını Aç <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="duyuru.html" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">KURALLAR</span>
+                            <img src="img/1016.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>TURNUVA KURALLARI &amp; ÖDÜLLER</h4>
+                            <p>Katılım şartları, kadro kuralları, maç işleyişi ve turnuva ödülleri hakkında tüm detaylar.</p>
+                            <span class="news-hud-link">Detayları İncele <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="takimim.html" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">TAKIM LOBİSİ</span>
+                            <img src="img/1017.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>TAKIMINI KUR &amp; YÖNET</h4>
+                            <p>Takım profilini oluştur, takım arkadaşlarını davet et ve turnuva başvurularını tek yerden yönet.</p>
+                            <span class="news-hud-link">Lobiye Git <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="#" onclick="openSocialModal(); return false;" class="news-hud-card">
+                        <div class="news-hud-img">
+                            <span class="news-hud-tag">TOPLULUK</span>
+                            <img src="img/1012.webp" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="news-hud-body">
+                            <h4>RESMİ KANALLAR</h4>
+                            <p>Turnuva takvimi, canlı yayın bildirimleri ve güncel paylaşımlar için sosyal medya hesaplarımız.</p>
+                            <span class="news-hud-link">Kanalları Gör <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="arena-section last-section" id="tournamentsSection">
+                <div class="section-top-bar">
+                    <div>
+                        <h2 class="section-title"><span>TURNUVALAR</span></h2>
+                        <p class="section-sub">Kayıtları açık turnuvalara başvur veya devam eden maçların fikstürünü aç.</p>
+                    </div>
+                    <a href="turnuvalar.html" class="view-all-hud-btn">
+                        <span>Tüm Turnuvalar</span>
+                        <i class="fas fa-trophy"></i>
+                    </a>
+                </div>
+
+                <div class="tournaments-hud-grid" id="homeTournamentsGrid">
+                    <div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--wao-muted);">
+                        <i class="fas fa-circle-notch fa-spin" style="color:var(--wao-cyan); margin-right:8px;"></i> Turnuvalar yükleniyor...
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="footer-alani"></div>
     </div>
-
-    <main>
-        <section class="arena-section" id="announcementsSection">
-            <div class="section-top-bar">
-                <div>
-                    <h2 class="section-title">GÜNCEL <span>DUYURULAR</span></h2>
-                    <p class="section-sub">Sezon haberleri, turnuva kuralları ve topluluk bilgilendirmeleri.</p>
-                </div>
-                <a href="duyuru.html" class="view-all-hud-btn">
-                    <span>Tüm Duyurular</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <a href="duyuru.html" class="featured-launch-card hud-pulse">
-                <div class="featured-launch-media">
-                    <img src="img/obb4.webp" alt="" onerror="this.style.display='none'">
-                </div>
-                <div class="featured-launch-body">
-                    <span class="hud-chip"><i class="fas fa-bullhorn"></i> DUYURU</span>
-                    <h3>WE ARE ONE YENİ SEZON BAŞLIYOR</h3>
-                    <p>Yeni sezonla birlikte çoklu turnuva formatları, güncellenen fikstür sistemi ve canlı yayın takvimimiz yayında. Takımını kur, kuralları incele ve kaydını tamamla.</p>
-                    <span class="hud-cta-inline">Duyuru Detayları <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </a>
-
-            <div class="news-hud-grid">
-                <a href="bracket.html" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">FİKSTÜR</span>
-                        <img src="img/obb22.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>FİKSTÜR &amp; EŞLEŞMELER</h4>
-                        <p>Turnuva ağacını, grup puan durumlarını ve oynanan maçların harita skorlarını inceleyin.</p>
-                        <span class="news-hud-link">Fikstüre Git <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-
-                <a href="leaderboard.html" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">SIRALAMA</span>
-                        <img src="img/obb2.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>LİDERLİK TABLOSU</h4>
-                        <p>Turnuva bazlı ve genel oyuncu sıralamalarını, ortalama ACS, K/D ve ajan istatistiklerini görün.</p>
-                        <span class="news-hud-link">Sıralamayı Gör <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-
-                <a href="canli.html" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">CANLI YAYIN</span>
-                        <img src="img/obb18.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>CANLI MAÇ YAYINLARI</h4>
-                        <p>Turnuva karşılaşmalarını resmi Kick ve YouTube yayın kanallarımızdan canlı takip edin.</p>
-                        <span class="news-hud-link">Yayını Aç <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-
-                <a href="duyuru.html" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">KURALLAR</span>
-                        <img src="img/supriz.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>TURNUVA KURALLARI &amp; ÖDÜLLER</h4>
-                        <p>Katılım şartları, kadro kuralları, maç işleyişi ve turnuva ödülleri hakkında tüm detaylar.</p>
-                        <span class="news-hud-link">Detayları İncele <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-
-                <a href="takimim.html" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">TAKIM LOBİSİ</span>
-                        <img src="img/obb19.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>TAKIMINI KUR &amp; YÖNET</h4>
-                        <p>Takım profilini oluştur, takım arkadaşlarını davet et ve turnuva başvurularını tek yerden yönet.</p>
-                        <span class="news-hud-link">Lobiye Git <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-
-                <a href="#" onclick="openSocialModal(); return false;" class="news-hud-card">
-                    <div class="news-hud-img">
-                        <span class="news-hud-tag">TOPLULUK</span>
-                        <img src="img/toplulukmor.webp" alt="" onerror="this.style.display='none'">
-                    </div>
-                    <div class="news-hud-body">
-                        <h4>RESMİ KANALLAR</h4>
-                        <p>Turnuva takvimi, canlı yayın bildirimleri ve güncel paylaşımlar için sosyal medya hesaplarımız.</p>
-                        <span class="news-hud-link">Kanalları Gör <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section class="arena-section last-section" id="tournamentsSection">
-            <div class="section-top-bar">
-                <div>
-                    <h2 class="section-title"><span>TURNUVALAR</span></h2>
-                    <p class="section-sub">Kayıtları açık turnuvalara başvur veya devam eden maçların fikstürünü aç.</p>
-                </div>
-                <a href="turnuvalar.html" class="view-all-hud-btn">
-                    <span>Tüm Turnuvalar</span>
-                    <i class="fas fa-trophy"></i>
-                </a>
-            </div>
-
-            <div class="tournaments-hud-grid" id="homeTournamentsGrid">
-                <div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--wao-muted);">
-                    <i class="fas fa-circle-notch fa-spin" style="color:var(--wao-cyan); margin-right:8px;"></i> Turnuvalar yükleniyor...
-                </div>
-            </div>
-        </section>
-    </main>
 
     <div id="socialModal" class="modal" onclick="if(event.target === this) closeSocialModal()">
         <div class="modal-content">
@@ -1010,8 +1148,6 @@
         </div>
     </div>
 
-    <div id="footer-alani"></div>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
     <script src="js/bildirimler.js"></script>
@@ -1019,22 +1155,145 @@
     <script src="js/app.js"></script>
 
     <script>
-        function updateIntroPortalOnScroll() {
-            const scrollY = window.scrollY || window.pageYOffset;
-            if (scrollY > 60) document.body.classList.add('portal-unlocked');
-            else document.body.classList.remove('portal-unlocked');
+        /* =========================================================
+           SİBER KAPI (AMBALAJ AÇILIŞ) KONTROLCÜSÜ — 60FPS
+           ========================================================= */
+        const gateOverlay = document.getElementById('introPortal');
+        const gateTop = document.getElementById('gateTop');
+        const gateBottom = document.getElementById('gateBottom');
+        const gateSeam = document.getElementById('gateSeam');
+        const stageContent = document.getElementById('arenaStageContent');
+
+        let gateProgress = 0;       // 0 = kapalı, 1 = tamamen açık
+        let gateTarget = 0;
+        let gateRafId = null;
+        let touchStartY = 0;
+
+        function clamp(v, min, max) {
+            return Math.min(max, Math.max(min, v));
         }
 
-        window.addEventListener('scroll', updateIntroPortalOnScroll, { passive: true });
+        function renderCyberGate() {
+            // İlk %12'de lazer mühür parlayıp çatlar, ardından kapaklar yukarı-aşağı açılır
+            const crackPhase = clamp(gateProgress / 0.14, 0, 1);
+            const openPhase = clamp((gateProgress - 0.1) / 0.9, 0, 1);
+            const eased = 1 - Math.pow(1 - openPhase, 3); // cubic ease-out
 
-        function enterArena() {
-            document.body.classList.add('portal-unlocked');
-            const target = document.getElementById('arenaMainStart');
-            if (target) {
-                const topPos = target.getBoundingClientRect().top + window.pageYOffset - 74;
-                window.scrollTo({ top: topPos, behavior: 'smooth' });
+            const slidePct = eased * 104;
+            gateTop.style.transform = `translate3d(0, -${slidePct}%, 0)`;
+            gateBottom.style.transform = `translate3d(0, ${slidePct}%, 0)`;
+
+            // Ortadaki lazer çizgisi ve wR1 mührü
+            const seamOpacity = gateProgress < 0.12
+                ? 0.85 + crackPhase * 0.15
+                : clamp(1 - (gateProgress - 0.12) * 3.8, 0, 1);
+            gateSeam.style.opacity = seamOpacity;
+            gateSeam.style.transform = `translateY(-50%) scaleX(${1 + crackPhase * 0.15})`;
+
+            // Alttaki sabit ana sayfa hafifçe netleşip öne oturur (kayma yok)
+            const contentScale = 0.965 + eased * 0.035;
+            const contentOpacity = 0.35 + eased * 0.65;
+            if (gateProgress >= 0.995) {
+                stageContent.style.transform = '';
+                stageContent.style.opacity = '';
+                gateOverlay.classList.add('is-open');
+                gateOverlay.style.visibility = 'hidden';
+                document.body.classList.remove('gate-locked');
+                document.body.classList.add('portal-unlocked');
+            } else {
+                stageContent.style.transform = `scale(${contentScale.toFixed(4)})`;
+                stageContent.style.opacity = contentOpacity.toFixed(3);
+                gateOverlay.classList.remove('is-open');
+                gateOverlay.style.visibility = 'visible';
+                document.body.classList.add('gate-locked');
+                if (gateProgress > 0.25) document.body.classList.add('portal-unlocked');
+                else document.body.classList.remove('portal-unlocked');
             }
         }
+
+        function animateGateLoop() {
+            const diff = gateTarget - gateProgress;
+            if (Math.abs(diff) < 0.0015) {
+                gateProgress = gateTarget;
+                renderCyberGate();
+                gateRafId = null;
+                return;
+            }
+            gateProgress += diff * 0.14;
+            renderCyberGate();
+            gateRafId = requestAnimationFrame(animateGateLoop);
+        }
+
+        function setGateTarget(val) {
+            gateTarget = clamp(val, 0, 1);
+            if (!gateRafId) {
+                gateRafId = requestAnimationFrame(animateGateLoop);
+            }
+        }
+
+        function enterArena() {
+            setGateTarget(1);
+        }
+
+        // Fare tekerleği ile ambalajı aç / en tepedeyken geri kapat
+        window.addEventListener('wheel', (e) => {
+            if (document.getElementById('socialModal').classList.contains('active')) return;
+
+            if (gateTarget < 1 || gateProgress < 0.995) {
+                e.preventDefault();
+                // Hızlı ve tatmin edici açılış (yaklaşık 2-3 tekerlek hareketinde tam açılır)
+                const step = e.deltaY > 0 ? 0.36 : -0.36;
+                const next = clamp(gateTarget + step, 0, 1);
+                setGateTarget(next > 0.72 ? 1 : (next < 0.12 ? 0 : next));
+            } else if (window.scrollY <= 0 && e.deltaY < -35) {
+                // Sayfanın en tepesindeyken yukarı çevrilirse kapıyı geri kapat
+                e.preventDefault();
+                setGateTarget(0);
+            }
+        }, { passive: false });
+
+        // Mobil dokunmatik kaydırma desteği
+        window.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 0) {
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (document.getElementById('socialModal').classList.contains('active')) return;
+            if (!e.touches || e.touches.length === 0) return;
+
+            const currentY = e.touches[0].clientY;
+            const deltaY = touchStartY - currentY;
+
+            if (gateTarget < 1 || gateProgress < 0.995) {
+                e.preventDefault();
+                const next = clamp(gateTarget + deltaY / 260, 0, 1);
+                touchStartY = currentY;
+                setGateTarget(next);
+            } else if (window.scrollY <= 0 && deltaY < -45) {
+                e.preventDefault();
+                setGateTarget(0);
+            }
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+            if (gateTarget > 0 && gateTarget < 1) {
+                setGateTarget(gateTarget > 0.3 ? 1 : 0);
+            }
+        }, { passive: true });
+
+        // Klavye (Aşağı ok, PageDown, Space) desteği
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('socialModal').classList.contains('active')) return;
+            if (gateTarget < 1 && (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ')) {
+                e.preventDefault();
+                setGateTarget(1);
+            } else if (gateTarget >= 1 && window.scrollY <= 0 && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
+                e.preventDefault();
+                setGateTarget(0);
+            }
+        });
 
         function openSocialModal() {
             const modal = document.getElementById('socialModal');
@@ -1158,7 +1417,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            updateIntroPortalOnScroll();
+            // Sayfa bir alt bölüme (#hash) veya kaydırılmış konuma açıldıysa kapıyı direkt açık başlat
+            if (window.location.hash || window.scrollY > 10) {
+                gateProgress = 1;
+                gateTarget = 1;
+            }
+            renderCyberGate();
             loadHomeTournaments();
         });
     </script>
