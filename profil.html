@@ -767,7 +767,7 @@ function selectBannerPreset(url, btn) {
             }
         }
 
-        async function saveProfileDetails(e) {
+       async function saveProfileDetails(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSaveProfile');
             btn.disabled = true;
@@ -777,9 +777,14 @@ function selectBannerPreset(url, btn) {
                 const bio = document.getElementById('bioInput').value.trim();
                 const phone = document.getElementById('phoneInput').value.trim();
 
+                const updatePayload = { bio: bio || null };
+                if (window.bannerChanged && selectedBannerUrl) {
+                    updatePayload.banner_url = selectedBannerUrl;
+                }
+
                 const { error: pErr } = await window.supabaseClient
                     .from('profiles')
-                    .update({ bio: bio || null, banner_url: selectedBannerUrl })
+                    .update(updatePayload)
                     .eq('id', currentUser.id);
 
                 if (pErr) throw pErr;
@@ -792,7 +797,10 @@ function selectBannerPreset(url, btn) {
                 }
 
                 currentProfile.bio = bio;
-                currentProfile.banner_url = selectedBannerUrl;
+                if (updatePayload.banner_url) {
+                    currentProfile.banner_url = updatePayload.banner_url;
+                }
+                window.bannerChanged = false;
                 showNotification('Profil bilgileriniz güncellendi!', 'success');
             } catch (err) {
                 console.error(err);
@@ -802,7 +810,6 @@ function selectBannerPreset(url, btn) {
                 btn.innerHTML = '<i class="fas fa-check"></i> Profil Bilgilerini Kaydet';
             }
         }
-
         async function changePassword(e) {
             e.preventDefault();
             const p1 = document.getElementById('newPass').value;
