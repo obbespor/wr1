@@ -1016,16 +1016,27 @@
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
 
-    <script>
+   <script>
         let allTournaments = [];
         let approvedCounts = {};
         let currentFilter = 'all';
 
+        function esc(str) {
+            if (typeof window.waoEscapeHtml === 'function') return window.waoEscapeHtml(str);
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function splitTitleHighlight(fullName) {
-            const words = (fullName || 'WE ARE ONE TURNUVASI').trim().split(/\s+/);
-            if (words.length <= 2) return fullName;
+            const safeName = (fullName || 'WE ARE ONE TURNUVASI').trim();
+            const words = safeName.split(/\s+/);
+            if (words.length <= 2) return esc(safeName);
             const splitIndex = Math.ceil(words.length / 2);
-            return `${words.slice(0, splitIndex).join(' ')} <span>${words.slice(splitIndex).join(' ')}</span>`;
+            return `${esc(words.slice(0, splitIndex).join(' '))} <span>${esc(words.slice(splitIndex).join(' '))}</span>`;
         }
 
         function getInitials(name) {
@@ -1106,25 +1117,26 @@
 
             const targetCap = Math.max(16, Math.ceil((regCount + 4) / 8) * 8);
             const pct = Math.min(100, Math.max(8, Math.round((regCount / targetCap) * 100)));
+            const safeTid = encodeURIComponent(featured.id);
 
             const primaryBtn = isRegOpen
-                ? `<a href="basvuru.html?tournament=${featured.id}" class="hud-btn-primary"><i class="fas fa-bolt"></i> HEMEN BAŞVUR</a>`
-                : `<a href="bracket.html?tournament=${featured.id}" class="hud-btn-primary"><i class="fas fa-sitemap"></i> FİKSTÜRÜ İNCELE</a>`;
+                ? `<a href="basvuru.html?tournament=${safeTid}" class="hud-btn-primary"><i class="fas fa-bolt"></i> HEMEN BAŞVUR</a>`
+                : `<a href="bracket.html?tournament=${safeTid}" class="hud-btn-primary"><i class="fas fa-sitemap"></i> FİKSTÜRÜ İNCELE</a>`;
 
             const secondaryBtn = isRegOpen
-                ? `<a href="bracket.html?tournament=${featured.id}" class="hud-btn-outline"><i class="fas fa-sitemap"></i> FİKSTÜR</a>`
+                ? `<a href="bracket.html?tournament=${safeTid}" class="hud-btn-outline"><i class="fas fa-sitemap"></i> FİKSTÜR</a>`
                 : `<a href="duyuru.html" class="hud-btn-outline">KURALLAR</a>`;
 
             card.innerHTML = `
                 <div class="card-top-bar">
                     ${statusPill}
-                    <span class="pill-badge pill-prize"><i class="fas fa-trophy"></i> ${featured.prize_pool || 'SÜRPRİZ ÖDÜLLER'}</span>
+                    <span class="pill-badge pill-prize"><i class="fas fa-trophy"></i> ${esc(featured.prize_pool || 'SÜRPRİZ ÖDÜLLER')}</span>
                 </div>
                 <h1 class="hero-tourney-title">${splitTitleHighlight(featured.name)}</h1>
-                <p class="hero-tourney-desc">${featured.description || 'Takımını kur, stratejini belirle ve We Are One sahnesinde adını zirveye yazdır.'}</p>
+                <p class="hero-tourney-desc">${esc(featured.description || 'Takımını kur, stratejini belirle ve We Are One sahnesinde adını zirveye yazdır.')}</p>
                 <div class="fill-bar-wrap">
                     <div class="fill-bar-meta">
-                        <span>ONAYLI TAKIM KATILIMI (${featured.game || 'VALORANT'})</span>
+                        <span>ONAYLI TAKIM KATILIMI (${esc(featured.game || 'VALORANT')})</span>
                         <strong>${regCount} ONAYLI TAKIM</strong>
                     </div>
                     <div class="hud-progress-track">
@@ -1143,8 +1155,6 @@
             const gamePill = document.getElementById('completedGamePill');
 
             const completedTourney = allTournaments.find(t => t.status === 'completed' || t.status === 'finished');
-
-            // Tamamlanmış turnuva varsa onun final maçını ve şampiyonunu çek; yoksa son oynanan final/tamamlanmış maçı göster
             const targetTourney = completedTourney || allTournaments[0];
             if (!targetTourney) {
                 stageEl.innerHTML = `<p style="color:var(--wao-muted); font-size:13px; margin:0;">Henüz tamamlanmış turnuva verisi bulunmuyor.</p>`;
@@ -1182,40 +1192,42 @@
                     const resolveTeam = (tid) => {
                         const snap = (snapApps || []).find(a => a.team_id === tid)?.team_snapshot;
                         const live = (liveTeams || []).find(t => t.id === tid);
+                        const rawLogo = snap?.logo_url || live?.logo_url || '';
                         return {
                             name: snap?.name || live?.name || 'Takım',
-                            logo: snap?.logo_url || live?.logo_url || ''
+                            logo: /^(https?:\/\/|img\/)/i.test(rawLogo) ? rawLogo : ''
                         };
                     };
 
                     const tA = resolveTeam(finalMatch.team_a_id);
                     const tB = resolveTeam(finalMatch.team_b_id);
-                    const scoreA = finalMatch.series_score_a || 0;
-                    const scoreB = finalMatch.series_score_b || 0;
+                    const scoreA = Number(finalMatch.series_score_a) || 0;
+                    const scoreB = Number(finalMatch.series_score_b) || 0;
                     const aWon = scoreA >= scoreB;
+                    const safeRound = esc(finalMatch.round_name || '');
 
                     stageEl.innerHTML = `
-                        <div class="completed-tourney-name">${targetTourney.name}</div>
+                        <div class="completed-tourney-name">${esc(targetTourney.name)}</div>
                         <div class="matchup-row">
                             <div class="team-mini-box">
                                 <div class="team-logo-square ${aWon ? 'champ' : ''}">
-                                    ${tA.logo ? `<img src="${tA.logo}" onerror="this.parentElement.innerText='${getInitials(tA.name)}'">` : getInitials(tA.name)}
+                                    ${tA.logo ? `<img src="${esc(tA.logo)}" onerror="this.parentElement.innerText='${getInitials(tA.name)}'">` : getInitials(tA.name)}
                                 </div>
-                                <span class="team-mini-name" title="${tA.name}">${tA.name}</span>
-                                <span class="team-mini-sub">${aWon ? '<i class="fas fa-crown" style="color:#fbbf24;"></i> Kazanan' : finalMatch.round_name}</span>
+                                <span class="team-mini-name" title="${esc(tA.name)}">${esc(tA.name)}</span>
+                                <span class="team-mini-sub">${aWon ? '<i class="fas fa-crown" style="color:#fbbf24;"></i> Kazanan' : safeRound}</span>
                             </div>
                             <div class="vs-orb">${scoreA} - ${scoreB}</div>
                             <div class="team-mini-box">
                                 <div class="team-logo-square ${!aWon ? 'champ' : ''}">
-                                    ${tB.logo ? `<img src="${tB.logo}" onerror="this.parentElement.innerText='${getInitials(tB.name)}'">` : getInitials(tB.name)}
+                                    ${tB.logo ? `<img src="${esc(tB.logo)}" onerror="this.parentElement.innerText='${getInitials(tB.name)}'">` : getInitials(tB.name)}
                                 </div>
-                                <span class="team-mini-name" title="${tB.name}">${tB.name}</span>
-                                <span class="team-mini-sub">${!aWon ? '<i class="fas fa-crown" style="color:#fbbf24;"></i> Kazanan' : finalMatch.round_name}</span>
+                                <span class="team-mini-name" title="${esc(tB.name)}">${esc(tB.name)}</span>
+                                <span class="team-mini-sub">${!aWon ? '<i class="fas fa-crown" style="color:#fbbf24;"></i> Kazanan' : safeRound}</span>
                             </div>
                         </div>`;
                 } else {
                     stageEl.innerHTML = `
-                        <div class="completed-tourney-name">${targetTourney.name}</div>
+                        <div class="completed-tourney-name">${esc(targetTourney.name)}</div>
                         <div style="color:var(--wao-muted); font-size:13px; line-height:1.6;">
                             <i class="fas fa-trophy" style="color:#fbbf24; font-size:26px; display:block; margin-bottom:10px;"></i>
                             ${completedTourney ? 'Turnuva sonuçlandı! Detaylı skor ve MVP verilerini fikstürden inceleyin.' : 'Henüz sonuçlanan maç yok. İlk şampiyonluk yarışı başlıyor!'}
@@ -1225,9 +1237,9 @@
                 footerEl.innerHTML = `
                     <div class="completed-meta-col">
                         <span>KATILIM • ÖDÜL</span>
-                        <strong>${regCount} Takım • ${targetTourney.prize_pool || 'Ödüllü'}</strong>
+                        <strong>${regCount} Takım • ${esc(targetTourney.prize_pool || 'Ödüllü')}</strong>
                     </div>
-                    <a href="bracket.html?tournament=${targetTourney.id}" class="hud-btn-outline" style="padding:10px 16px; font-size:10px;">
+                    <a href="bracket.html?tournament=${encodeURIComponent(targetTourney.id)}" class="hud-btn-outline" style="padding:10px 16px; font-size:10px;">
                         <i class="fas fa-sitemap"></i> SONUÇLAR
                     </a>`;
             } catch (err) {
@@ -1254,11 +1266,11 @@
                 const maxAcs = Math.max(300, ...top3.map(p => Number(p.avg_acs) || 0));
 
                 container.innerHTML = top3.map((p, idx) => {
-                    const ign = p.ign || p.username || 'Oyuncu';
+                    const ign = esc(p.ign || p.username || 'Oyuncu');
                     const acs = Number(p.avg_acs) || 0;
-                    const kd = p.kd_ratio ?? '0.00';
+                    const kd = esc(p.kd_ratio ?? '0.00');
                     const barPct = Math.min(100, Math.max(12, Math.round((acs / maxAcs) * 100)));
-                    const avatarSrc = window.getSafePlayerAvatar(p.avatar_url);
+                    const avatarSrc = esc(window.getSafePlayerAvatar(p.avatar_url));
 
                     return `
                         <div class="mini-lb-row">
@@ -1281,6 +1293,7 @@
                 container.innerHTML = '<div style="text-align:center; padding:28px 10px; color:var(--wao-muted); font-size:13px;">Sıralama şu an yüklenemedi.</div>';
             }
         }
+
         async function loadUserTeamCard() {
             const card = document.getElementById('userTeamBentoCard');
             try {
@@ -1345,15 +1358,17 @@
                         <span class="pill-badge pill-open">${isCaptain ? 'KAPTAN' : 'ÜYE'}</span>
                     </div>
                     <div class="my-team-banner">
-<img src="${window.getSafeTeamLogo(myTeam.logo_url)}" onerror="applyDefaultLogo(this)" alt="${myTeam.name}">                            <h3 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${myTeam.name}</h3>
-                            <span>[${myTeam.tag}]</span>
+                        <img src="${esc(window.getSafeTeamLogo(myTeam.logo_url))}" onerror="applyDefaultLogo(this)" alt="${esc(myTeam.name)}">
+                        <div style="min-width:0;">
+                            <h3 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(myTeam.name)}</h3>
+                            <span>[${esc(myTeam.tag)}]</span>
                         </div>
                     </div>
                     <p class="team-hub-desc" style="margin-bottom:14px;">Takım kadronu yönetebilir, yeni üye davet edebilir veya kaydı açık turnuvalara başvurabilirsin.</p>
                     <div class="mini-feature-grid">
                         <div class="mini-feature-tile">
                             <span>KADRO</span>
-                            <strong>${memberCount || 1} / 7 Üye</strong>
+                            <strong>${memberCount || 1} / 10 Üye</strong>
                         </div>
                         <div class="mini-feature-tile">
                             <span>DURUM</span>
@@ -1406,27 +1421,28 @@
                     ? new Date(t.start_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
                     : 'Duyurulacak';
 
+                const safeTid = encodeURIComponent(t.id);
                 const primaryAction = isRegOpen
-                    ? `<a href="basvuru.html?tournament=${t.id}" class="hud-btn-primary"><i class="fas fa-bolt"></i> BAŞVUR</a>`
-                    : `<a href="bracket.html?tournament=${t.id}" class="hud-btn-primary"><i class="fas fa-sitemap"></i> FİKSTÜR</a>`;
+                    ? `<a href="basvuru.html?tournament=${safeTid}" class="hud-btn-primary"><i class="fas fa-bolt"></i> BAŞVUR</a>`
+                    : `<a href="bracket.html?tournament=${safeTid}" class="hud-btn-primary"><i class="fas fa-sitemap"></i> FİKSTÜR</a>`;
 
-                const secondaryAction = `<a href="leaderboard.html?tournament=${t.id}" class="hud-btn-outline"><i class="fas fa-crown"></i> MVP</a>`;
+                const secondaryAction = `<a href="leaderboard.html?tournament=${safeTid}" class="hud-btn-outline"><i class="fas fa-crown"></i> MVP</a>`;
 
                 return `
                     <article class="t-wide-card">
                         <div class="t-image">
-                            <img src="${t.image_url || 'img/minivalo.webp'}" onerror="this.src='img/minivalo.webp'" alt="${t.name}">
+                            <img src="${esc(t.image_url || 'img/minivalo.webp')}" onerror="this.src='img/minivalo.webp'" alt="${esc(t.name)}">
                         </div>
                         <div class="t-details">
                             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                                 ${badge}
-                                <span class="pill-badge pill-prize">${t.game || 'VALORANT'}</span>
+                                <span class="pill-badge pill-prize">${esc(t.game || 'VALORANT')}</span>
                             </div>
-                            <h3>${t.name}</h3>
-                            <p>${t.description || 'Takımını kur, stratejini belirle ve şampiyonluk sahnesinde yerini al.'}</p>
+                            <h3>${esc(t.name)}</h3>
+                            <p>${esc(t.description || 'Takımını kur, stratejini belirle ve şampiyonluk sahnesinde yerini al.')}</p>
                             <div class="t-meta-inline">
-                                <span><i class="fas fa-gift"></i> ${t.prize_pool || 'Sürpriz Ödüller'}</span>
-                                <span><i class="fas fa-calendar"></i> ${dateText}</span>
+                                <span><i class="fas fa-gift"></i> ${esc(t.prize_pool || 'Sürpriz Ödüller')}</span>
+                                <span><i class="fas fa-calendar"></i> ${esc(dateText)}</span>
                                 <span><i class="fas fa-users"></i> <strong style="color:var(--wao-cyan);">${regCount}</strong> Onaylı Takım</span>
                             </div>
                         </div>
