@@ -313,10 +313,23 @@
     <script src="js/bildirimler.js"></script>
     <script src="js/auth.js"></script>
 
-    <script>
+   <script>
         let allTeams = [];
         let contactsMap = {};
         let appCountMap = {};
+
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            return /^(https?:\/\/|img\/)/i.test(String(url || '').trim()) ? url.trim() : fallback;
+        }
 
         async function initPage() {
             try {
@@ -383,14 +396,15 @@
                 const members = t.team_members || [];
                 const acceptedCount = members.filter(m => m.status === 'accepted' || m.user_id === t.captain_id).length;
                 const tourneyApps = appCountMap[t.id] || 0;
+                const logo = safeImgUrl(t.logo_url, 'img/unknown.webp');
 
                 return `
-                    <article class="team-card" onclick="openTeamDetail('${t.id}')">
+                    <article class="team-card" data-id="${esc(t.id)}" onclick="openTeamDetail(this.dataset.id)">
                         <div class="tc-head">
-                            <img src="${t.logo_url || 'img/unknown.webp'}" onerror="this.src='img/unknown.webp'" alt="${t.name}">
+                            <img src="${esc(logo)}" onerror="this.src='img/unknown.webp'" alt="${esc(t.name)}">
                             <div class="tc-title">
-                                <h3>${t.name}</h3>
-                                <span>[${t.tag}]</span>
+                                <h3>${esc(t.name)}</h3>
+                                <span>[${esc(t.tag)}]</span>
                             </div>
                         </div>
                         <div class="tc-meta">
@@ -408,13 +422,14 @@
 
             const capContact = contactsMap[team.captain_id] || {};
             const members = (team.team_members || []).sort((a, b) => (a.user_id === team.captain_id ? -1 : b.user_id === team.captain_id ? 1 : 0));
+            const logo = safeImgUrl(team.logo_url, 'img/unknown.webp');
 
             const membersHtml = members.map(m => {
                 const isCap = m.user_id === team.captain_id;
-                const uname = m.profiles?.username || 'Bilinmiyor';
-                const ign = m.profiles?.ign ? ` (${m.profiles.ign})` : '';
+                const uname = esc(m.profiles?.username || 'Bilinmiyor');
+                const ign = m.profiles?.ign ? ` (${esc(m.profiles.ign)})` : '';
                 const kickBtn = !isCap
-                    ? `<button type="button" class="btn-kick-mini" onclick="removeMember('${m.id}', '${team.id}')"><i class="fas fa-times"></i> Çıkar</button>`
+                    ? `<button type="button" class="btn-kick-mini" data-member-id="${esc(m.id)}" data-team-id="${esc(team.id)}" onclick="removeMember(this.dataset.memberId, this.dataset.teamId)"><i class="fas fa-times"></i> Çıkar</button>`
                     : '<span style="color:#fbbf24; font-family:var(--font-display); font-size:10px;"><i class="fas fa-crown"></i> KAPTAN</span>';
 
                 return `
@@ -426,24 +441,24 @@
 
             document.getElementById('teamDetailBody').innerHTML = `
                 <div class="tc-head" style="padding-right:38px;">
-                    <img src="${team.logo_url || 'img/unknown.webp'}" onerror="this.src='img/unknown.webp'" alt="${team.name}">
+                    <img src="${esc(logo)}" onerror="this.src='img/unknown.webp'" alt="${esc(team.name)}">
                     <div class="tc-title">
-                        <h3>${team.name}</h3>
-                        <span>[${team.tag}] • Kaptan Tel: ${capContact.phone || '-'} • ${capContact.email || '-'}</span>
+                        <h3>${esc(team.name)}</h3>
+                        <span>[${esc(team.tag)}] • Kaptan Tel: ${esc(capContact.phone || '-')} • ${esc(capContact.email || '-')}</span>
                     </div>
                 </div>
 
                 <div class="edit-row">
-                    <input type="text" id="edTeamName" value="${team.name}" placeholder="Takım Adı">
-                    <input type="text" id="edTeamTag" value="${team.tag}" placeholder="TAG" maxlength="4">
+                    <input type="text" id="edTeamName" value="${esc(team.name)}" placeholder="Takım Adı">
+                    <input type="text" id="edTeamTag" value="${esc(team.tag)}" placeholder="TAG" maxlength="4">
                 </div>
 
                 <h4 style="font-family:var(--font-display); font-size:11px; color:var(--wao-cyan); letter-spacing:1.2px; text-transform:uppercase; margin:0;">GÜNCEL KADRO (${members.length})</h4>
                 <ul class="member-list">${membersHtml || '<li style="color:var(--wao-muted);">Üye kaydı bulunamadı.</li>'}</ul>
 
                 <div class="modal-actions">
-                    <button type="button" class="hud-btn btn-save" onclick="saveTeamInfo('${team.id}')"><i class="fas fa-save"></i> Adı / Tag'ı Kaydet</button>
-                    <button type="button" class="hud-btn btn-del" onclick="deleteTeam('${team.id}', '${team.name.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i> Takımı Sil</button>
+                    <button type="button" class="hud-btn btn-save" data-id="${esc(team.id)}" onclick="saveTeamInfo(this.dataset.id)"><i class="fas fa-save"></i> Adı / Tag'ı Kaydet</button>
+                    <button type="button" class="hud-btn btn-del" data-id="${esc(team.id)}" data-name="${esc(team.name)}" onclick="deleteTeam(this.dataset.id, this.dataset.name)"><i class="fas fa-trash"></i> Takımı Sil</button>
                 </div>`;
 
             document.getElementById('teamDetailModal').classList.add('active');

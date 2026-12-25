@@ -380,7 +380,7 @@
     <script src="js/app.js"></script>
 
     <script>
-const BANNER_PRESETS = [
+      const BANNER_PRESETS = [
             'img/banner1.webp',
             'img/banner2.webp',
             'img/banner3.webp',
@@ -767,7 +767,7 @@ function selectBannerPreset(url, btn) {
             }
         }
 
-       async function saveProfileDetails(e) {
+        async function saveProfileDetails(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSaveProfile');
             btn.disabled = true;
@@ -810,6 +810,7 @@ function selectBannerPreset(url, btn) {
                 btn.innerHTML = '<i class="fas fa-check"></i> Profil Bilgilerini Kaydet';
             }
         }
+
         async function changePassword(e) {
             e.preventDefault();
             const p1 = document.getElementById('newPass').value;

@@ -318,7 +318,21 @@
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
 
-    <script>
+   <script>
+        function esc(str) {
+            if (typeof window.waoEscapeHtml === 'function') return window.waoEscapeHtml(str);
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            return /^(https?:\/\/|img\/)/i.test(String(url || '').trim()) ? url.trim() : fallback;
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
             const emptyState = document.getElementById('empty-state');
             const historyList = document.getElementById('historyList');
@@ -360,7 +374,7 @@
                     const { data: snapshotApps } = await db
                         .from('tournament_applications')
                         .select('id, status, created_at, team_id, tournament_id, team_snapshot, roster_snapshot, tournaments(id, name, status, game, prize_pool, start_date, image_url), teams(id, name, tag, logo_url, captain_id)')
-                        .contains('roster_snapshot', JSON.stringify([{ user_id: user.id }]))                        
+                        .contains('roster_snapshot', JSON.stringify([{ user_id: userId }]))
                         .order('created_at', { ascending: false });
 
                     (snapshotApps || []).forEach(a => appMap.set(a.id, a));
@@ -384,9 +398,9 @@
                     const liveTeam = Array.isArray(app.teams) ? app.teams[0] : app.teams;
                     const teamSnap = app.team_snapshot || liveTeam || {};
 
-                    const teamName = teamSnap.name || liveTeam?.name || 'İsimsiz Takım';
-                    const teamTag = teamSnap.tag || liveTeam?.tag || '-';
-                    const bgImg = teamSnap.logo_url || tourney?.image_url || 'img/minivalo.webp';
+                    const teamName = esc(teamSnap.name || liveTeam?.name || 'İsimsiz Takım');
+                    const teamTag = esc(teamSnap.tag || liveTeam?.tag || '-');
+                    const bgImg = esc(safeImgUrl(teamSnap.logo_url || tourney?.image_url, 'img/minivalo.webp'));
 
                     let statusClass = 'st-pending';
                     let statusText = 'İncelemede';
@@ -411,12 +425,14 @@
                             const roleLabel = isCap
                                 ? '<span class="roster-role role-captain"><i class="fas fa-crown"></i> Kaptan</span>'
                                 : `<span class="roster-role">${m.status === 'pending' ? 'Bekliyor' : 'Üye'}</span>`;
+                            const displayNick = esc(m.ign || m.username || 'Oyuncu');
+                            const avatarSrc = esc(safeImgUrl(m.avatar_url, 'img/wao-logo.png'));
 
                             return `
                                 <div class="roster-item ${isMe ? 'is-me' : ''}">
                                     <div class="roster-user">
-                                        <img src="${m.avatar_url || 'img/wao-logo.png'}" onerror="this.src='img/wao-logo.png'">
-                                        <span class="nick" title="${m.ign || m.username}">${m.ign || m.username || 'Oyuncu'}</span>
+                                        <img src="${avatarSrc}" onerror="this.src='img/wao-logo.png'" alt="${displayNick}">
+                                        <span class="nick" title="${displayNick}">${displayNick}</span>
                                     </div>
                                     ${roleLabel}
                                 </div>`;
@@ -424,6 +440,7 @@
                         : '<p style="color:var(--wao-muted); font-size:12.5px; margin:0;">Kadro fotoğrafı kaydedilmemiş.</p>';
 
                     const tId = tourney?.id || app.tournament_id;
+                    const safeTid = tId ? encodeURIComponent(tId) : '';
 
                     return `
                         <article class="showcase-card ${isActiveGlow}">
@@ -431,14 +448,14 @@
                             <div class="showcase-content">
                                 <div class="badges-row">
                                     <span class="status-badge ${statusClass}">${statusText}</span>
-                                    <span class="status-badge st-tourney">${tourneyStatusLabel} • ${tourney?.game || 'VALORANT'}</span>
+                                    <span class="status-badge st-tourney">${tourneyStatusLabel} • ${esc(tourney?.game || 'VALORANT')}</span>
                                 </div>
 
-                                <h2 class="tourney-title">${tourney?.name || 'We Are One Turnuvası'}</h2>
+                                <h2 class="tourney-title">${esc(tourney?.name || 'We Are One Turnuvası')}</h2>
 
                                 <div class="tourney-meta">
-                                    <span><i class="fas fa-calendar-alt"></i> ${dateText}</span>
-                                    <span><i class="fas fa-trophy"></i> ${tourney?.prize_pool || 'Sürpriz Ödüller'}</span>
+                                    <span><i class="fas fa-calendar-alt"></i> ${esc(dateText)}</span>
+                                    <span><i class="fas fa-trophy"></i> ${esc(tourney?.prize_pool || 'Sürpriz Ödüller')}</span>
                                 </div>
 
                                 <div class="team-section">
@@ -449,10 +466,10 @@
                                     <div class="roster-list">${rosterHtml}</div>
                                 </div>
 
-                                ${tId ? `
+                                ${safeTid ? `
                                     <div class="card-links">
-                                        <a href="bracket.html?tournament=${tId}" class="link-primary"><i class="fas fa-sitemap"></i> Fikstürü Gör</a>
-                                        <a href="leaderboard.html?tournament=${tId}" class="link-secondary"><i class="fas fa-crown"></i> Turnuva MVP'leri</a>
+                                        <a href="bracket.html?tournament=${safeTid}" class="link-primary"><i class="fas fa-sitemap"></i> Fikstürü Gör</a>
+                                        <a href="leaderboard.html?tournament=${safeTid}" class="link-secondary"><i class="fas fa-crown"></i> Turnuva MVP'leri</a>
                                     </div>
                                 ` : ''}
                             </div>

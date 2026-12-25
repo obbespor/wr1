@@ -245,11 +245,24 @@
     <script src="js/bildirimler.js"></script>
     <script src="js/auth.js"></script>
 
-    <script>
+<script>
         let currentAdminId = null;
         let allUsers = [];
         let contactsMap = {};
         let activeRoleFilter = 'all';
+
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            return /^(https?:\/\/|img\/)/i.test(String(url || '').trim()) ? url.trim() : fallback;
+        }
 
         async function initPage() {
             try {
@@ -317,21 +330,23 @@
                 const isAdmin = u.role === 'admin';
                 const isSelf = u.id === currentAdminId;
                 const email = contactsMap[u.id] || 'E-posta gizli';
-                const avatar = u.avatar_url || 'img/wao-logo.png';
+                const avatar = safeImgUrl(u.avatar_url, 'img/wao-logo.png');
+                const safeName = esc(u.username || 'İsimsiz');
+                const safeId = esc(u.id);
 
                 const actionBtn = isSelf
                     ? '<span class="role-pill pill-admin"><i class="fas fa-shield-alt"></i> SEN (AKTİF OTURUM)</span>'
                     : (isAdmin
-                        ? `<button type="button" class="btn-toggle-role btn-revoke-admin" onclick="changeRole('${u.id}', 'player', '${(u.username || '').replace(/'/g, "\\'")}')"><i class="fas fa-user-minus"></i> Adminliği Al</button>`
-                        : `<button type="button" class="btn-toggle-role btn-make-admin" onclick="changeRole('${u.id}', 'admin', '${(u.username || '').replace(/'/g, "\\'")}')"><i class="fas fa-user-shield"></i> Admin Yap</button>`);
+                        ? `<button type="button" class="btn-toggle-role btn-revoke-admin" data-id="${safeId}" data-uname="${safeName}" onclick="changeRole(this.dataset.id, 'player', this.dataset.uname)"><i class="fas fa-user-minus"></i> Adminliği Al</button>`
+                        : `<button type="button" class="btn-toggle-role btn-make-admin" data-id="${safeId}" data-uname="${safeName}" onclick="changeRole(this.dataset.id, 'admin', this.dataset.uname)"><i class="fas fa-user-shield"></i> Admin Yap</button>`);
 
                 return `
                     <div class="user-row ${isAdmin ? 'is-admin' : ''}">
                         <div class="user-ident">
-                            <img src="${avatar}" onerror="this.src='img/wao-logo.png'" alt="${u.username}">
+                            <img src="${esc(avatar)}" onerror="this.src='img/wao-logo.png'" alt="${safeName}">
                             <div class="user-meta">
-                                <strong>${u.username || 'İsimsiz'} ${u.ign ? `<span style="display:inline; color:var(--wao-cyan); font-size:11px;">(${u.ign})</span>` : ''}</strong>
-                                <span>${email}</span>
+                                <strong>${safeName} ${u.ign ? `<span style="display:inline; color:var(--wao-cyan); font-size:11px;">(${esc(u.ign)})</span>` : ''}</strong>
+                                <span>${esc(email)}</span>
                             </div>
                         </div>
                         <span class="role-pill ${isAdmin ? 'pill-admin' : 'pill-player'}">${isAdmin ? 'ADMIN' : 'OYUNCU'}</span>

@@ -475,10 +475,22 @@
     <script src="js/config.js"></script>
     <script src="js/bildirimler.js"></script>
     <script src="js/auth.js"></script>
-
-    <script>
+<script>
         let selectedTournamentId = 'all';
         let contactsMap = {};
+
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            return /^(https?:\/\/|img\/)/i.test(String(url || '').trim()) ? url.trim() : fallback;
+        }
 
         async function initAdminPage() {
             try {
@@ -530,7 +542,7 @@
                 let html = '<option value="all">Tüm Turnuvalar</option>';
                 (tourneys || []).forEach(t => {
                     const st = t.status === 'ongoing' ? 'Canlı' : (t.status === 'completed' ? 'Bitti' : 'Aktif');
-                    html += `<option value="${t.id}">${t.name} (${st})</option>`;
+                    html += `<option value="${esc(t.id)}">${esc(t.name)} (${st})</option>`;
                 });
                 select.innerHTML = html;
 
@@ -659,38 +671,39 @@
                         ? '<i class="fas fa-check-circle" style="color:#34d399;"></i>'
                         : '<i class="fas fa-clock" style="color:var(--mavi-onay);"></i>';
                     const roleText = m.role === 'captain' ? 'Kaptan' : (m.role === 'sub' ? 'Yedek' : 'Üye');
-                    const ignSub = m.ign ? `<span class="p-ign">${m.ign}</span>` : '';
-                    playersHtml += `<li><span>${roleText}</span> <span class="p-name">${m.username}${ignSub}</span> ${icon}</li>`;
+                    const ignSub = m.ign ? `<span class="p-ign">${esc(m.ign)}</span>` : '';
+                    playersHtml += `<li><span>${roleText}</span> <span class="p-name">${esc(m.username)}${ignSub}</span> ${icon}</li>`;
                 });
 
-                const safeTourneyName = (team.tournament_name || '').replace(/'/g, "\\'");
+                const safeLogo = esc(safeImgUrl(team.logo_url, 'img/unknown.webp'));
+                const safeTourney = esc(team.tournament_name);
                 const dateText = team.created_at ? new Date(team.created_at).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
                 grid.innerHTML += `
                     <div class="team-card">
                         <div class="team-logo-area">
-                            <span class="tourney-chip" title="${team.tournament_name}">${team.tournament_name}</span>
-                            <img src="${team.logo_url}" onerror="this.src='img/unknown.webp'" alt="${team.team_name}">
+                            <span class="tourney-chip" title="${safeTourney}">${safeTourney}</span>
+                            <img src="${safeLogo}" onerror="this.src='img/unknown.webp'" alt="${esc(team.team_name)}">
                         </div>
                         <div class="team-card-body">
                             <div class="team-card-title">
-                                <span class="team-card-tag">[${team.team_tag}]</span>
-                                <span>${team.team_name}</span>
+                                <span class="team-card-tag">[${esc(team.team_tag)}]</span>
+                                <span>${esc(team.team_name)}</span>
                             </div>
                             <div class="app-meta-line">
-                                <span><i class="far fa-clock"></i> ${dateText}</span>
+                                <span><i class="far fa-clock"></i> ${esc(dateText)}</span>
                                 ${team.isSnapshot ? '<span class="snapshot-tag"><i class="fas fa-camera"></i> Dondurulmuş Kadro</span>' : ''}
                             </div>
                             <div class="captain-contact-strip">
-                                <span><i class="fas fa-phone"></i> ${team.captain_phone}</span>
-                                <span><i class="fas fa-envelope"></i> ${team.captain_email}</span>
+                                <span><i class="fas fa-phone"></i> ${esc(team.captain_phone)}</span>
+                                <span><i class="fas fa-envelope"></i> ${esc(team.captain_email)}</span>
                             </div>
                             <ul class="player-list-mini">${playersHtml}</ul>
                             <div class="action-buttons">
-                                <button class="btn-approve" onclick="updateTeamStatus('${team.id}', 'approved', '${team.captain_id || ''}', '', '${safeTourneyName}')">
+                                <button class="btn-approve" data-id="${esc(team.id)}" data-captain="${esc(team.captain_id || '')}" data-tourney="${safeTourney}" onclick="updateTeamStatus(this.dataset.id, 'approved', this.dataset.captain, '', this.dataset.tourney)">
                                     <i class="fas fa-check"></i> ONAYLA
                                 </button>
-                                <button class="btn-reject" onclick="rejectTeam('${team.id}', '${team.captain_id || ''}', '${safeTourneyName}')">
+                                <button class="btn-reject" data-id="${esc(team.id)}" data-captain="${esc(team.captain_id || '')}" data-tourney="${safeTourney}" onclick="rejectTeam(this.dataset.id, this.dataset.captain, this.dataset.tourney)">
                                     <i class="fas fa-times"></i> REDDET
                                 </button>
                             </div>

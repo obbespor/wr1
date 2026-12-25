@@ -646,11 +646,30 @@
     <script src="js/bildirimler.js"></script>
     <script src="js/auth.js"></script>
 
-    <script>
+  <script>
         let allTournaments = [];
         let selectedTournamentId = 'all';
         let globalApprovedTeams = [];
         let contactsMap = {};
+
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            return /^(https?:\/\/|img\/)/i.test(String(url || '').trim()) ? url.trim() : fallback;
+        }
+
+        function safeExcelCell(val) {
+            const s = String(val ?? '');
+            if (/^\+?\d[\d\s()-]+$/.test(s.trim())) return s;
+            return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+        }
 
         async function initAdminPage() {
             try {
@@ -703,7 +722,7 @@
                 let html = '<option value="all">Tüm Turnuvalar</option>';
                 allTournaments.forEach(t => {
                     const st = t.status === 'ongoing' ? 'Canlı' : (t.status === 'completed' ? 'Bitti' : 'Aktif');
-                    html += `<option value="${t.id}">${t.name} (${st})</option>`;
+                    html += `<option value="${esc(t.id)}">${esc(t.name)} (${st})</option>`;
                 });
                 select.innerHTML = html;
 
@@ -839,16 +858,16 @@
                     : (team.group_name === 'B' ? '<span class="group-pill grp-b">B GRUBU</span>' : '');
 
                 list.innerHTML += `
-                    <div class="approved-item" onclick="openTeamModalById('${team.id}')">
+                    <div class="approved-item" data-id="${esc(team.id)}" onclick="openTeamModalById(this.dataset.id)">
                         <div class="approved-number">${index + 1}</div>
                         <div class="approved-main">
                             <div class="approved-name">
-                                <span>${team.team_name.toUpperCase()}</span>
-                                <span class="approved-tag">[${team.team_tag}]</span>
+                                <span>${esc(team.team_name.toUpperCase())}</span>
+                                <span class="approved-tag">[${esc(team.team_tag)}]</span>
                                 ${grpBadge}
                             </div>
                             <div class="approved-sub">
-                                <span><i class="fas fa-trophy" style="color:var(--wao-accent-bright);"></i> ${team.tournament_name}</span>
+                                <span><i class="fas fa-trophy" style="color:var(--wao-accent-bright);"></i> ${esc(team.tournament_name)}</span>
                                 <span><i class="fas fa-users"></i> ${team.members.length} Oyuncu</span>
                             </div>
                         </div>
@@ -861,7 +880,7 @@
             const team = globalApprovedTeams.find(t => t.id === appId);
             if (!team) return;
 
-            document.getElementById('modalLogo').src = team.logo_url || 'img/unknown.webp';
+            document.getElementById('modalLogo').src = safeImgUrl(team.logo_url, 'img/unknown.webp');
             document.getElementById('modalTeamName').innerText = team.team_name;
             document.getElementById('modalTeamTag').innerText = `[${team.team_tag}]`;
             document.getElementById('modalTourneyName').innerText = team.tournament_name;
@@ -888,11 +907,11 @@
                 let color = 'var(--wao-silver)';
                 if (m.role === 'captain') { roleText = 'Kaptan'; color = '#fbbf24'; }
                 else if (m.role === 'sub') { roleText = 'Yedek'; color = 'var(--wao-muted)'; }
-                const ignText = m.ign ? `<span style="color:var(--wao-muted); font-size:12px;">(${m.ign})</span>` : '';
+                const ignText = m.ign ? `<span style="color:var(--wao-muted); font-size:12px;">(${esc(m.ign)})</span>` : '';
                 rl.innerHTML += `
                     <li>
                         <span style="color:${color}; font-weight:700; width:72px; display:inline-block;">${roleText}:</span>
-                        <span style="color:var(--wao-white); font-weight:600; flex:1;">${m.username} ${ignText}</span>
+                        <span style="color:var(--wao-white); font-weight:600; flex:1;">${esc(m.username)} ${ignText}</span>
                     </li>`;
             });
 
@@ -972,13 +991,13 @@
 
                 return {
                     "No": index + 1,
-                    "Turnuva": team.tournament_name,
-                    "Grup": team.group_name || "-",
-                    "Takım Adı": team.team_name.toUpperCase(),
-                    "Kısaltma (TAG)": team.team_tag,
-                    "Kaptan": captData ? captData.username : "Bilinmiyor",
-                    "Kaptan Telefon": capContact.phone || captData?.phone || "Belirtilmemiş",
-                    "Turnuva Kadrosu (Snapshot)": kadroListesi
+                    "Turnuva": safeExcelCell(team.tournament_name),
+                    "Grup": safeExcelCell(team.group_name || "-"),
+                    "Takım Adı": safeExcelCell(team.team_name.toUpperCase()),
+                    "Kısaltma (TAG)": safeExcelCell(team.team_tag),
+                    "Kaptan": safeExcelCell(captData ? captData.username : "Bilinmiyor"),
+                    "Kaptan Telefon": safeExcelCell(capContact.phone || captData?.phone || "Belirtilmemiş"),
+                    "Turnuva Kadrosu (Snapshot)": safeExcelCell(kadroListesi)
                 };
             });
 
