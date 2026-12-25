@@ -360,7 +360,7 @@
                     const { data: snapshotApps } = await db
                         .from('tournament_applications')
                         .select('id, status, created_at, team_id, tournament_id, team_snapshot, roster_snapshot, tournaments(id, name, status, game, prize_pool, start_date, image_url), teams(id, name, tag, logo_url, captain_id)')
-                        .contains('roster_snapshot', [{ user_id: userId }])
+                        .contains('roster_snapshot', JSON.stringify([{ user_id: user.id }]))                        
                         .order('created_at', { ascending: false });
 
                     (snapshotApps || []).forEach(a => appMap.set(a.id, a));
