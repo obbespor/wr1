@@ -118,15 +118,11 @@ window.getSafePlayerAvatar = function(url) {
 };
 
 window.getSafeBannerUrl = function(url) {
-    if (!url || typeof url !== 'string') return 'img/banner1.webp';
+    if (!url || typeof url !== 'string') return 'img/banner1001.webp';
     const trimmed = url.trim();
-    if (!trimmed || /["'<>()]/.test(trimmed)) return 'img/banner1.webp';
+    if (!trimmed || /["'<>()]/.test(trimmed)) return 'img/banner1001.webp';
     if (/^https:\/\//i.test(trimmed) || /^img\//i.test(trimmed)) return trimmed;
-    return 'img/banner1.webp';
-};
-
-window.clearPlayerCardCache = function() {
-    _playerCardCache.clear();
+    return 'img/banner1001.webp';
 };
 
 window.applyDefaultLogo = function(img) {

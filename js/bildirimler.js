@@ -1,3 +1,11 @@
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 window.myNotifications = [];
 
 function initNotifications() {
@@ -31,8 +39,7 @@ window.showNotification = function(message, type = 'info') {
     toast.className = `custom-toast toast-${type}`;
     let iconClass = type === 'success' ? 'fas fa-check-circle' : type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-info-circle';
 
-    toast.innerHTML = `<i class="${iconClass} toast-icon"></i><span>${turkceMesaj}</span>`;
-    container.appendChild(toast);
+toast.innerHTML = `<i class="${iconClass} toast-icon"></i><span>${escapeHtml(turkceMesaj)}</span>`;    container.appendChild(toast);
 
     requestAnimationFrame(() => toast.classList.add('show'));
     setTimeout(() => {
@@ -111,8 +118,8 @@ window.renderNotifications = function() {
             <div class="notif-item" ${onClickAttr} style="${targetUrl !== "javascript:void(0)" ? 'cursor:pointer' : 'cursor:default'}">
                 <i class="fas ${notif.icon}" style="color: ${notif.color};"></i>
                 <div class="notif-item-content">
-                    <strong>${notif.title}</strong>
-                    <span>${notif.text}</span>
+<strong>${escapeHtml(notif.title)}</strong>
+<span>${escapeHtml(notif.text)}</span>
                 </div>
             </div>`;
     });
