@@ -380,18 +380,20 @@
     <script src="js/app.js"></script>
 
     <script>
-        const BANNER_PRESETS = [
-            'img/banner1001.webp',
-            'img/backgroundmor.webp',
-            'img/minivalo.webp',
-            'img/toplulukmor.webp'
+const BANNER_PRESETS = [
+            'img/banner1.webp',
+            'img/banner2.webp',
+            'img/banner3.webp',
+            'img/banner4.webp',
+            'img/banner5.webp'
         ];
 
         let currentUser = null;
         let currentProfile = null;
         let currentContact = null;
         let currentCardData = null;
-        let selectedBannerUrl = 'img/banner1001.webp';
+        let selectedBannerUrl = 'img/banner1.webp';
+        let bannerChanged = false;
 
         async function initProfilePage() {
             try {
