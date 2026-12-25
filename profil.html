@@ -422,8 +422,8 @@ const BANNER_PRESETS = [
                 currentProfile = profile;
                 currentContact = contact || {};
                 currentCardData = cardData || null;
-                selectedBannerUrl = profile.banner_url || 'img/banner1001.webp';
-
+                selectedBannerUrl = profile.banner_url || 'img/banner1.webp';
+                bannerChanged = false;
                 renderProfileUI();
             } catch (err) {
                 console.error('Profil yükleme hatası:', err);
@@ -639,8 +639,9 @@ const BANNER_PRESETS = [
                     </section>
                 </div>`;
         }
-        function selectBannerPreset(url, btn) {
+function selectBannerPreset(url, btn) {
             selectedBannerUrl = url;
+            bannerChanged = true;
             document.getElementById('heroBannerEl').style.backgroundImage = `url('${url}')`;
             document.querySelectorAll('.banner-opt').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
