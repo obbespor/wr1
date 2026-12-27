@@ -6,6 +6,7 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
+
 window.myNotifications = [];
 
 function initNotifications() {
@@ -16,30 +17,68 @@ function initNotifications() {
 function cevirSupabaseHatasi(hataMesaji) {
     if (!hataMesaji) return "Bilinmeyen bir hata oluştu.";
 
-    const msg = hataMesaji.toLowerCase();
-    const saniyeElesmesi = msg.match(/after (\d+) seconds/i);
-    if (saniyeElesmesi) return `Güvenlik gereği, yeni bir istek yapmadan önce ${saniyeElesmesi[1]} saniye beklemelisiniz.`;
+    const msg = String(hataMesaji).toLowerCase();
+    const saniyeEslesmesi = msg.match(/after (\d+) seconds/i);
+    if (saniyeEslesmesi) return `Güvenlik gereği, yeni bir istek yapmadan önce ${saniyeEslesmesi[1]} saniye beklemelisiniz.`;
 
     if (msg.includes("invalid login credentials")) return "E-posta adresi veya şifre hatalı.";
-    if (msg.includes("email not confirmed")) return "Giriş yapmadan önce e-postayı onaylamalısınız.";
-    if (msg.includes("user already registered")) return "Bu e-posta zaten kayıtlı.";
-    if (msg.includes("too many requests")) return "Çok fazla deneme yaptınız. Lütfen bekleyin.";
-    if (msg.includes("network error")) return "Bağlantı hatası oluştu.";
+    if (msg.includes("email not confirmed")) return "Giriş yapmadan önce e-postanızı onaylamalısınız.";
+    if (msg.includes("user already registered")) return "Bu e-posta adresi zaten kayıtlı.";
+    if (msg.includes("too many requests") || msg.includes("rate limit")) return "Çok fazla deneme yaptınız. Lütfen biraz bekleyin.";
+    if (msg.includes("captcha")) return "Güvenlik doğrulaması başarısız oldu. Lütfen tekrar deneyin.";
+    if (msg.includes("network error") || msg.includes("failed to fetch")) return "Bağlantı hatası oluştu. İnternetinizi kontrol edin.";
     if (msg.includes("uq_active_team_tournament_app") || msg.includes("duplicate key")) return "Bu turnuvaya zaten aktif bir başvurunuz bulunuyor.";
 
-    return hataMesaji.replace('Hata: ', '').replace('Error: ', '');
+    return String(hataMesaji).replace(/^Hata:\s*/i, '').replace(/^Error:\s*/i, '');
+}
+
+function getOrCreateToastContainer() {
+    let container = document.getElementById('toast-container');
+    if (!container && document.body) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        document.body.appendChild(container);
+    }
+    return container;
 }
 
 window.showNotification = function(message, type = 'info') {
-    const container = document.getElementById('toast-container');
+    const container = getOrCreateToastContainer();
     if (!container) return;
 
-    const turkceMesaj = cevirSupabaseHatasi(message);
+    let gosterilecekMesaj = String(message ?? '').trim();
+    if (!gosterilecekMesaj) return;
+
+    // Yalnızca hata toast'larında bilinen İngilizce Supabase mesajlarını Türkçeleştir;
+    // başarı/bilgi ve zaten Türkçe yazılmış uyarı mesajlarına asla dokunma.
+    if (type === 'error') {
+        const lower = gosterilecekMesaj.toLowerCase();
+        const isKnownRawSupabaseError =
+            lower.includes('invalid login credentials') ||
+            lower.includes('email not confirmed') ||
+            lower.includes('user already registered') ||
+            lower.includes('too many requests') ||
+            lower.includes('network error') ||
+            lower.includes('failed to fetch') ||
+            lower.includes('uq_active_team_tournament_app') ||
+            lower.includes('duplicate key') ||
+            /after \d+ seconds/i.test(lower);
+
+        if (isKnownRawSupabaseError) {
+            gosterilecekMesaj = cevirSupabaseHatasi(gosterilecekMesaj);
+        }
+    }
+
     const toast = document.createElement('div');
     toast.className = `custom-toast toast-${type}`;
-    let iconClass = type === 'success' ? 'fas fa-check-circle' : type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-info-circle';
+    const iconClass = type === 'success'
+        ? 'fas fa-check-circle'
+        : type === 'error'
+            ? 'fas fa-exclamation-circle'
+            : 'fas fa-info-circle';
 
-toast.innerHTML = `<i class="${iconClass} toast-icon"></i><span>${escapeHtml(turkceMesaj)}</span>`;    container.appendChild(toast);
+    toast.innerHTML = `<i class="${iconClass} toast-icon"></i><span>${escapeHtml(gosterilecekMesaj)}</span>`;
+    container.appendChild(toast);
 
     requestAnimationFrame(() => toast.classList.add('show'));
     setTimeout(() => {
@@ -63,7 +102,10 @@ window.fetchRealNotifications = async function() {
         const { data: { user } } = await window.supabaseClient.auth.getUser();
         if (!user) return;
 
-        const { data: kisiselData } = await window.supabaseClient.from('bildirimler').select('*').eq('kullanici_id', user.id);
+        const { data: kisiselData } = await window.supabaseClient
+            .from('bildirimler')
+            .select('*')
+            .eq('kullanici_id', user.id);
 
         let harmanlanmisList = [];
         if (kisiselData) {
@@ -71,35 +113,51 @@ window.fetchRealNotifications = async function() {
                 if (item.baslik && item.baslik.toLowerCase().includes("davet")) return;
 
                 harmanlanmisList.push({
-                    id: item.id, tablo: 'bildirimler', tip: item.tip,
-                    title: item.baslik, text: item.mesaj, created_at: item.created_at
+                    id: item.id,
+                    tablo: 'bildirimler',
+                    tip: item.tip,
+                    title: item.baslik,
+                    text: item.mesaj,
+                    created_at: item.created_at
                 });
             });
         }
         initGlobalInviteSystem(user.id, harmanlanmisList);
-    } catch (err) { console.error("Bildirim çekilemedi:", err); }
+    } catch (err) {
+        console.error("Bildirim çekilemedi:", err);
+    }
 };
 
 window.listenRealtimeNotifications = async function() {
     const { data: { user } } = await window.supabaseClient.auth.getUser();
     if (!user) return;
 
-    window.supabaseClient.channel('kisisel-bildirimler-' + user.id)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'bildirimler', filter: `kullanici_id=eq.${user.id}` },
-        (payload) => {
-            const yeni = payload.new;
-            if (yeni.baslik && yeni.baslik.toLowerCase().includes("davet")) return;
+    if (window.personalNotifChannel) {
+        window.supabaseClient.removeChannel(window.personalNotifChannel);
+    }
 
-            const styleObj = getIconForType(yeni.tip);
-            window.myNotifications.unshift({
-                id: yeni.id, tablo: 'bildirimler', tip: yeni.tip, icon: styleObj.icon, color: styleObj.color,
-                title: yeni.baslik, text: yeni.mesaj, created_at: yeni.created_at
-            });
-            window.myNotifications.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-            renderNotifications();
-            showNotification(yeni.baslik, "info");
-        }
-      ).subscribe();
+    window.personalNotifChannel = window.supabaseClient.channel('kisisel-bildirimler-' + user.id)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'bildirimler', filter: `kullanici_id=eq.${user.id}` },
+            (payload) => {
+                const yeni = payload.new;
+                if (yeni.baslik && yeni.baslik.toLowerCase().includes("davet")) return;
+
+                const styleObj = getIconForType(yeni.tip);
+                window.myNotifications.unshift({
+                    id: yeni.id,
+                    tablo: 'bildirimler',
+                    tip: yeni.tip,
+                    icon: styleObj.icon,
+                    color: styleObj.color,
+                    title: yeni.baslik,
+                    text: yeni.mesaj,
+                    created_at: yeni.created_at
+                });
+                window.myNotifications.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                renderNotifications();
+                showNotification(yeni.baslik, "info");
+            }
+        ).subscribe();
 };
 
 window.renderNotifications = function() {
@@ -108,18 +166,20 @@ window.renderNotifications = function() {
     const deskBadge = document.getElementById("badge-desktop");
     const mobBadge = document.getElementById("badge-mobile");
 
-    let htmlContent = window.myNotifications.length === 0 ? `<div class="notif-empty">Şu an yeni bir bildiriminiz yok.</div>` : "";
+    let htmlContent = window.myNotifications.length === 0
+        ? `<div class="notif-empty">Şu an yeni bir bildiriminiz yok.</div>`
+        : "";
 
     window.myNotifications.forEach(notif => {
-        let targetUrl = (notif.tip === 'davet' || notif.tip === 'onay' || notif.tip === 'red') ? "takimim.html" : "javascript:void(0)";
-        let onClickAttr = targetUrl !== "javascript:void(0)" ? `onclick="window.location.href='${targetUrl}'"` : "";
+        const targetUrl = (notif.tip === 'davet' || notif.tip === 'onay' || notif.tip === 'red') ? "takimim.html" : "javascript:void(0)";
+        const onClickAttr = targetUrl !== "javascript:void(0)" ? `onclick="window.location.href='${targetUrl}'"` : "";
 
         htmlContent += `
             <div class="notif-item" ${onClickAttr} style="${targetUrl !== "javascript:void(0)" ? 'cursor:pointer' : 'cursor:default'}">
                 <i class="fas ${notif.icon}" style="color: ${notif.color};"></i>
                 <div class="notif-item-content">
-<strong>${escapeHtml(notif.title)}</strong>
-<span>${escapeHtml(notif.text)}</span>
+                    <strong>${escapeHtml(notif.title)}</strong>
+                    <span>${escapeHtml(notif.text)}</span>
                 </div>
             </div>`;
     });
@@ -149,11 +209,19 @@ window.clearNotifications = async function(event) {
     try {
         const { data: { user } } = await window.supabaseClient.auth.getUser();
         if (!user) return;
-        await window.supabaseClient.from('bildirimler').delete().eq('kullanici_id', user.id);
+        const { error } = await window.supabaseClient
+            .from('bildirimler')
+            .delete()
+            .eq('kullanici_id', user.id);
+        if (error) throw error;
+
         window.myNotifications = [];
         renderNotifications();
         showNotification("Tüm bildirimler temizlendi.", "success");
-    } catch (err) { console.error("Temizleme hatası:", err); }
+    } catch (err) {
+        console.error("Temizleme hatası:", err);
+        showNotification("Bildirimler temizlenemedi. Lütfen tekrar deneyin.", "error");
+    }
 };
 
 window.initGlobalInviteSystem = async function(userId, mevcutHarmanlanmisList = []) {
@@ -175,8 +243,11 @@ window.initGlobalInviteSystem = async function(userId, mevcutHarmanlanmisList = 
                 newAlertsFound = true;
             }
             mevcutHarmanlanmisList.push({
-                id: invite.id, tablo: 'team_members', tip: 'davet',
-                title: 'Yeni Takım Daveti!', text: `${teamName} seni takıma çağırıyor.`,
+                id: invite.id,
+                tablo: 'team_members',
+                tip: 'davet',
+                title: 'Yeni Takım Daveti!',
+                text: `${teamName} seni takıma çağırıyor.`,
                 created_at: invite.created_at || new Date().toISOString()
             });
         });
@@ -211,16 +282,26 @@ window.initGlobalInviteSystem = async function(userId, mevcutHarmanlanmisList = 
                 sessionStorage.setItem('alertedInvites', JSON.stringify(alerted));
 
                 window.myNotifications.unshift({
-                    id: payload.new.id, tablo: 'team_members', tip: 'davet', icon: 'fa-envelope-open-text', color: '#fbbf24',
-                    title: 'Yeni Davet!', text: `${teamName} seni takıma çağırıyor.`,
+                    id: payload.new.id,
+                    tablo: 'team_members',
+                    tip: 'davet',
+                    icon: 'fa-envelope-open-text',
+                    color: '#fbbf24',
+                    title: 'Yeni Davet!',
+                    text: `${teamName} seni takıma çağırıyor.`,
                     created_at: payload.new.created_at || new Date().toISOString()
                 });
             } else if (status === 'accepted') {
                 showNotification(`BAŞARILI: ${teamName} takımınız kuruldu!`, "success");
 
                 window.myNotifications.unshift({
-                    id: payload.new.id, tablo: 'team_members', tip: 'onay', icon: 'fa-check-circle', color: '#34d399',
-                    title: 'Takım Kuruldu!', text: `${teamName} takımınız başarıyla oluşturuldu.`,
+                    id: payload.new.id,
+                    tablo: 'team_members',
+                    tip: 'onay',
+                    icon: 'fa-check-circle',
+                    color: '#34d399',
+                    title: 'Takım Kuruldu!',
+                    text: `${teamName} takımınız başarıyla oluşturuldu.`,
                     created_at: payload.new.created_at || new Date().toISOString()
                 });
             }
@@ -398,19 +479,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
     if (isVerified || isSupabaseSignup) {
         setTimeout(() => {
-            if (typeof showNotification === 'function') {
-                showNotification("E-postanız başarıyla onaylandı ve giriş yapıldı!", "success");
-            }
-        }, 500);
-        window.history.replaceState({}, document.title, window.location.pathname);
+            showNotification("E-postanız başarıyla onaylandı! Artık giriş yapabilirsiniz.", "success");
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }, 800);
     }
 
     if (isPasswordRecovery) {
         setTimeout(() => {
-            if (typeof showNotification === 'function') {
-                showNotification("Lütfen yeni şifrenizi belirleyin.", "success");
-            }
-        }, 500);
-        window.history.replaceState({}, document.title, window.location.pathname);
+            showNotification("Lütfen yeni şifrenizi belirleyin.", "success");
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }, 1200);
     }
 });
