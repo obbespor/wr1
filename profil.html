@@ -379,8 +379,8 @@
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
 
-    <script>
-      const BANNER_PRESETS = [
+  <script>
+        const BANNER_PRESETS = [
             'img/banner1.webp',
             'img/banner2.webp',
             'img/banner3.webp',
@@ -432,7 +432,7 @@
             }
         }
 
-      function renderProfileUI() {
+        function renderProfileUI() {
             const esc = window.waoEscapeHtml;
             const p = currentProfile;
             const ga = p.game_accounts || {};
@@ -441,7 +441,11 @@
             const fifaNick = (ga.fifa || '').trim();
             const lolNick = (ga.lol || '').trim();
 
-            const avatarUrl = esc(window.getSafePlayerAvatar(p.avatar_url));
+            const rawAvatar = window.getSafePlayerAvatar(p.avatar_url);
+            const avatarSrc = (typeof rawAvatar === 'string' && rawAvatar.includes('/avatars/') && !rawAvatar.includes('?'))
+                ? `${rawAvatar}?t=${Date.now()}`
+                : rawAvatar;
+            const avatarUrl = esc(avatarSrc);
             const bannerUrl = esc(window.getSafeBannerUrl(selectedBannerUrl));
             const joinYear = p.created_at ? new Date(p.created_at).getFullYear() : 2026;
 
@@ -499,7 +503,7 @@
                         <div class="hero-left">
                             <div class="avatar-upload-wrap">
                                 <img id="userAvatar" src="${avatarUrl}" onerror="applyDefaultAvatar(this)" alt="${esc(p.username)}">
-                                <button type="button" class="avatar-cam-btn" title="Profil Fotoğrafını Değiştir" onclick="document.getElementById('avatarFileInput').click()">
+                                <button type="button" id="avatarCamBtn" class="avatar-cam-btn" title="Profil Fotoğrafını Değiştir" onclick="document.getElementById('avatarFileInput').click()">
                                     <i class="fas fa-camera"></i>
                                 </button>
                                 <input type="file" id="avatarFileInput" accept="image/png, image/jpeg, image/webp" style="display:none;" onchange="handleAvatarUpload(this)">
@@ -639,7 +643,8 @@
                     </section>
                 </div>`;
         }
-function selectBannerPreset(url, btn) {
+
+        function selectBannerPreset(url, btn) {
             selectedBannerUrl = url;
             bannerChanged = true;
             document.getElementById('heroBannerEl').style.backgroundImage = `url('${url}')`;
@@ -662,7 +667,8 @@ function selectBannerPreset(url, btn) {
                             h = Math.round(h * ratio);
                         }
                         const canvas = document.createElement('canvas');
-                        canvas.width = w; canvas.height = h;
+                        canvas.width = w;
+                        canvas.height = h;
                         canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                         canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Görsel işlenemedi.')), 'image/webp', 0.85);
                     };
@@ -675,20 +681,37 @@ function selectBannerPreset(url, btn) {
         async function handleAvatarUpload(input) {
             const file = input.files[0];
             if (!file) return;
+
+            const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                showNotification('Sadece PNG, JPG veya WebP formatında görsel yükleyebilirsiniz.', 'error');
+                input.value = '';
+                return;
+            }
             if (file.size > 5 * 1024 * 1024) {
                 showNotification('Profil fotoğrafı en fazla 5 MB olabilir.', 'error');
                 input.value = '';
                 return;
             }
 
+            const camBtn = document.getElementById('avatarCamBtn');
+            if (camBtn) {
+                camBtn.disabled = true;
+                camBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            }
+
             try {
                 showNotification('Profil fotoğrafı yükleniyor...', 'info');
                 const blob = await compressImageToBlob(file, 400);
-                const path = `${currentUser.id}/avatar-${Date.now()}.webp`;
+                const path = `${currentUser.id}/avatar.webp`;
 
                 const { error: upErr } = await window.supabaseClient.storage
                     .from('avatars')
-                    .upload(path, blob, { contentType: 'image/webp', upsert: true });
+                    .upload(path, blob, {
+                        contentType: 'image/webp',
+                        cacheControl: '0',
+                        upsert: true
+                    });
 
                 if (upErr) throw upErr;
 
@@ -713,6 +736,10 @@ function selectBannerPreset(url, btn) {
                 showNotification('Fotoğraf yüklenemedi: ' + err.message, 'error');
             } finally {
                 input.value = '';
+                if (camBtn) {
+                    camBtn.disabled = false;
+                    camBtn.innerHTML = '<i class="fas fa-camera"></i>';
+                }
             }
         }
 
@@ -778,7 +805,7 @@ function selectBannerPreset(url, btn) {
                 const phone = document.getElementById('phoneInput').value.trim();
 
                 const updatePayload = { bio: bio || null };
-                if (window.bannerChanged && selectedBannerUrl) {
+                if (bannerChanged && selectedBannerUrl) {
                     updatePayload.banner_url = selectedBannerUrl;
                 }
 
@@ -790,9 +817,10 @@ function selectBannerPreset(url, btn) {
                 if (pErr) throw pErr;
 
                 if (phone || currentContact.phone) {
-                    await window.supabaseClient
+                    const { error: cErr } = await window.supabaseClient
                         .from('user_contacts')
                         .upsert([{ user_id: currentUser.id, email: currentUser.email, phone: phone || null }], { onConflict: 'user_id' });
+                    if (cErr) throw cErr;
                     currentContact.phone = phone;
                 }
 
@@ -800,7 +828,8 @@ function selectBannerPreset(url, btn) {
                 if (updatePayload.banner_url) {
                     currentProfile.banner_url = updatePayload.banner_url;
                 }
-                window.bannerChanged = false;
+                bannerChanged = false;
+                localStorage.removeItem('obb_profile_cache');
                 showNotification('Profil bilgileriniz güncellendi!', 'success');
             } catch (err) {
                 console.error(err);
