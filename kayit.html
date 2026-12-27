@@ -178,6 +178,11 @@
             background: rgba(8, 6, 18, 0.98);
         }
 
+        .input-group input.input-invalid {
+            border-color: #ff3b6b !important;
+            box-shadow: 0 0 0 2px rgba(255, 59, 107, 0.22) !important;
+        }
+
         input[type="date"] { color-scheme: dark; }
 
         .forgot-pass-link {
@@ -207,6 +212,67 @@
 
         .spam-info-box i { color: var(--wao-cyan); margin-right: 4px; }
         .spam-info-box b { color: var(--wao-white); }
+
+        /* --- SAYFA İÇİ DURUM & HATA UYARI KUTUSU --- */
+        .auth-alert {
+            display: none;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px 15px;
+            margin: 14px 0 6px;
+            font-size: 13px;
+            line-height: 1.55;
+            border-radius: 4px;
+            animation: alertPop 0.22s ease-out;
+        }
+
+        .auth-alert.visible {
+            display: flex;
+        }
+
+        .auth-alert i {
+            font-size: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .auth-alert-content strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 11px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .auth-alert.error {
+            background: rgba(255, 30, 86, 0.14);
+            border: 1px solid rgba(255, 59, 107, 0.55);
+            border-left: 4px solid #ff3b6b;
+            color: #ffd5df;
+        }
+        .auth-alert.error i, .auth-alert.error strong { color: #ff6b8b; }
+
+        .auth-alert.success {
+            background: rgba(0, 240, 175, 0.11);
+            border: 1px solid rgba(0, 240, 175, 0.45);
+            border-left: 4px solid #00f0af;
+            color: #d7fff3;
+        }
+        .auth-alert.success i, .auth-alert.success strong { color: #00f0af; }
+
+        .auth-alert.warning {
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.45);
+            border-left: 4px solid #ffc107;
+            color: #fff3cd;
+        }
+        .auth-alert.warning i, .auth-alert.warning strong { color: #ffd54f; }
+
+        @keyframes alertPop {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         .kvkk-group {
             display: flex;
@@ -398,7 +464,6 @@
                 clip-path: var(--hud-cut-sm);
                 padding: 24px 18px;
             }
-            /* iOS Safari otomatik zoom engelleme */
             .input-group input { font-size: 16px; padding: 12px 13px; }
             .modal-content { clip-path: var(--hud-cut-sm); }
             .modal-body { padding: 18px; }
@@ -412,6 +477,7 @@
 </head>
 <body>
     <div id="header-alani"></div>
+    <div id="toast-container"></div>
 
     <main class="auth-wrapper">
         <div class="main-layout">
@@ -424,7 +490,7 @@
                     <p id="authSubtext">Profilini oluştur ve rekabete dahil ol.</p>
                 </div>
 
-                <form id="authForm">
+                <form id="authForm" novalidate>
                     <div class="input-group" id="userGroup">
                         <label for="username">Kullanıcı Adı</label>
                         <input type="text" id="username" placeholder="gamer123" autocomplete="username">
@@ -432,7 +498,7 @@
 
                     <div class="input-group" id="emailGroup">
                         <label for="email">E-posta</label>
-                        <input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email" required>
+                        <input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email">
                     </div>
 
                     <div class="input-row">
@@ -449,11 +515,11 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="mainPass">Şifre</label>
-                            <input type="password" id="mainPass" placeholder="••••••••" required minlength="6">
+                            <input type="password" id="mainPass" placeholder="En az 6 karakter">
                         </div>
                         <div class="input-group" id="confirmPassGroup">
                             <label for="confirmPass">Şifre Tekrar</label>
-                            <input type="password" id="confirmPass" placeholder="••••••••" required>
+                            <input type="password" id="confirmPass" placeholder="••••••••">
                         </div>
                     </div>
 
@@ -509,6 +575,15 @@
                              data-error-callback="onTurnstileError"></div>
                     </div>
 
+                    <!-- SAYFA İÇİ BELİRGİN UYARI & DOĞRULAMA KUTUSU -->
+                    <div id="authAlertBox" class="auth-alert" role="alert" aria-live="polite">
+                        <i id="authAlertIcon" class="fas fa-circle-exclamation"></i>
+                        <div class="auth-alert-content">
+                            <strong id="authAlertTitle">UYARI</strong>
+                            <span id="authAlertText"></span>
+                        </div>
+                    </div>
+
                     <button type="submit" class="register-btn" id="submitBtn">HESABI OLUŞTUR</button>
                 </form>
 
@@ -541,6 +616,7 @@
     <script src="js/app.js"></script>
 
     <script>
+        let isRegisterMode = true;
         let turnstileToken = null;
 
         window.onTurnstileSuccess = function(token) {
@@ -568,6 +644,87 @@
             if (window.turnstile && typeof window.turnstile.reset === 'function') {
                 try { window.turnstile.reset('#turnstileWidget'); } catch (e) {}
             }
+        }
+
+        function clearInputHighlights() {
+            document.querySelectorAll('#authForm input.input-invalid').forEach(el => {
+                el.classList.remove('input-invalid');
+            });
+        }
+
+        function markInvalidField(inputId) {
+            if (!inputId) return;
+            const el = document.getElementById(inputId);
+            if (el) {
+                el.classList.add('input-invalid');
+                el.focus();
+            }
+        }
+
+        function clearAuthAlert() {
+            const box = document.getElementById('authAlertBox');
+            if (box) box.className = 'auth-alert';
+        }
+
+        function showAuthMessage(message, type = 'error', title = '', focusInputId = null) {
+            clearInputHighlights();
+            if (focusInputId) markInvalidField(focusInputId);
+
+            const box = document.getElementById('authAlertBox');
+            const icon = document.getElementById('authAlertIcon');
+            const titleEl = document.getElementById('authAlertTitle');
+            const textEl = document.getElementById('authAlertText');
+
+            const defaults = {
+                error: { icon: 'fas fa-circle-exclamation', title: 'HATA' },
+                success: { icon: 'fas fa-circle-check', title: 'BAŞARILI' },
+                warning: { icon: 'fas fa-triangle-exclamation', title: 'DİKKAT' }
+            };
+            const cfg = defaults[type] || defaults.error;
+
+            if (box && icon && titleEl && textEl) {
+                box.className = `auth-alert visible ${type}`;
+                icon.className = cfg.icon;
+                titleEl.textContent = title || cfg.title;
+                textEl.textContent = message;
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Varsa sağ üst toast bildirimini de güvenle tetikle
+            try {
+                if (typeof window.showNotification === 'function') {
+                    window.showNotification(message, type === 'warning' ? 'error' : type);
+                }
+            } catch (e) {}
+        }
+
+        function translateAuthError(msg) {
+            const m = String(msg || '').toLowerCase();
+            if (m.includes('already registered') || m.includes('already exists') || m.includes('user already')) {
+                return 'Bu e-posta adresi zaten kullanılıyor! Giriş yapmayı veya "Şifremi Unuttum?" seçeneğini deneyin.';
+            }
+            if (m.includes('email not confirmed')) {
+                return 'E-posta adresiniz henüz doğrulanmamış! Lütfen gelen kutunuzdaki (Spam/Gereksiz dahil) doğrulama linkine tıklayın.';
+            }
+            if (m.includes('invalid login') || m.includes('invalid credentials')) {
+                return 'E-posta veya şifre hatalı. Bilgilerinizi kontrol edip tekrar deneyin.';
+            }
+            if (m.includes('captcha')) {
+                return 'Güvenlik doğrulaması (Cloudflare) başarısız oldu veya süresi doldu. Kutunun yeniden onaylanmasını bekleyip tekrar deneyin.';
+            }
+            if (m.includes('rate limit') || m.includes('too many requests') || m.includes('for security purposes')) {
+                return 'Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.';
+            }
+            if (m.includes('password') && (m.includes('least') || m.includes('short') || m.includes('weak'))) {
+                return 'Şifreniz en az 6 karakter olmalıdır.';
+            }
+            if (m.includes('invalid email') || m.includes('unable to validate email')) {
+                return 'Lütfen geçerli bir e-posta adresi girin.';
+            }
+            if (m.includes('duplicate key') && m.includes('username')) {
+                return 'Bu kullanıcı adı zaten alınmış! Lütfen başka bir kullanıcı adı seçin.';
+            }
+            return 'İşlem şu an gerçekleştirilemiyor. Bilgilerinizi kontrol edip tekrar deneyin.';
         }
 
         const documentContents = {
@@ -625,6 +782,11 @@
             }
         };
 
+        // Kullanıcı yazı yazmaya başlayınca kırmızı çerçeveyi temizle
+        document.querySelectorAll('#authForm input').forEach(inp => {
+            inp.addEventListener('input', () => inp.classList.remove('input-invalid'));
+        });
+
         const phoneInput = document.getElementById('phone');
         if (phoneInput) {
             phoneInput.addEventListener('input', function () {
@@ -661,90 +823,105 @@
             }
         });
 
-        document.getElementById('dob').addEventListener('change', function() {
-            const dobVal = this.value;
-            const veliBox = document.getElementById('veliOnayBox');
-            const veliCheck = document.getElementById('veliOnayCheck');
-            const submitBtn = document.getElementById('submitBtn');
-            const isReg = submitBtn.innerText === "HESABI OLUŞTUR";
-
-            if (!dobVal || !isReg) {
-                veliBox.style.display = 'none';
-                veliCheck.required = false;
-                return;
-            }
-
+        function calculateAge(dobVal) {
             const dobDate = new Date(dobVal);
+            if (Number.isNaN(dobDate.getTime())) return -1;
             const today = new Date();
             let age = today.getFullYear() - dobDate.getFullYear();
             const m = today.getMonth() - dobDate.getMonth();
-            if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) { age--; }
+            if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) age--;
+            return age;
+        }
 
-            if (age < 15) {
-                showNotification("15 yaşından küçükler kayıt olamaz.", "error");
+        document.getElementById('dob').addEventListener('change', function() {
+            const dobVal = this.value;
+            const veliBox = document.getElementById('veliOnayBox');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!dobVal || !isRegisterMode) {
                 veliBox.style.display = 'none';
-                veliCheck.required = false;
+                return;
+            }
+
+            const age = calculateAge(dobVal);
+            if (age < 15) {
+                showAuthMessage("15 yaşından küçükler platforma kayıt olamaz.", "error", "YAŞ SINIRI", "dob");
+                veliBox.style.display = 'none';
                 submitBtn.disabled = true;
             } else if (age >= 15 && age < 18) {
+                clearAuthAlert();
                 veliBox.style.display = 'flex';
-                veliCheck.required = true;
                 submitBtn.disabled = false;
             } else {
+                clearAuthAlert();
                 veliBox.style.display = 'none';
-                veliCheck.required = false;
                 submitBtn.disabled = false;
             }
         });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const hasRegistered = localStorage.getItem('obb_has_registered');
-            if (hasRegistered === 'true') {
-                toggleAuth(true);
-            }
-        });
+        function setAuthMode(toLogin, keepAlert = false) {
+            isRegisterMode = !toLogin;
+            if (!keepAlert) clearAuthAlert();
+            clearInputHighlights();
 
-        function toggleAuth(forceLogin = false) {
-            let isReg = forceLogin ? true : (document.getElementById('submitBtn').innerText === "HESABI OLUŞTUR");
-
-            document.querySelector('#authHeader h1').innerHTML = isReg ? 'HOŞ <span class="purple-neon">GELDİN</span>' : 'ARENAYA <span class="purple-neon">KATIL</span>';
-            document.getElementById('authSubtext').innerText = isReg ? 'Bilgilerini gir ve arenaya dön.' : 'Profilini oluştur ve rekabete dahil ol.';
-            document.getElementById('submitBtn').innerText = isReg ? "GİRİŞ YAP" : "HESABI OLUŞTUR";
-            document.getElementById('switchBtn').innerText = isReg ? "KAYIT OL" : "GİRİŞ YAP";
-            document.getElementById('toggleText').innerText = isReg ? "Henüz bir hesabın yok mu?" : "Zaten bir hesabın var mı?";
+            document.querySelector('#authHeader h1').innerHTML = toLogin
+                ? 'HOŞ <span class="purple-neon">GELDİN</span>'
+                : 'ARENAYA <span class="purple-neon">KATIL</span>';
+            document.getElementById('authSubtext').innerText = toLogin
+                ? 'Bilgilerini gir ve arenaya dön.'
+                : 'Profilini oluştur ve rekabete dahil ol.';
+            document.getElementById('submitBtn').innerText = toLogin ? "GİRİŞ YAP" : "HESABI OLUŞTUR";
+            document.getElementById('switchBtn').innerText = toLogin ? "KAYIT OL" : "GİRİŞ YAP";
+            document.getElementById('toggleText').innerText = toLogin ? "Henüz bir hesabın yok mu?" : "Zaten bir hesabın var mı?";
 
             ['userGroup', 'phoneGroup', 'dobGroup', 'confirmPassGroup', 'kvkkBox1', 'kvkkBox2', 'kvkkBox3', 'kvkkBox4', 'spamWarningBox'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.style.display = isReg ? "none" : (id.includes('kvkk') ? "flex" : "block");
+                if (el) el.style.display = toLogin ? "none" : (id.includes('kvkk') ? "flex" : "block");
             });
 
             const veliBox = document.getElementById('veliOnayBox');
             if (veliBox) veliBox.style.display = 'none';
-            if (!isReg) {
+            if (!toLogin) {
                 const dobInput = document.getElementById('dob');
                 if (dobInput.value) dobInput.dispatchEvent(new Event('change'));
             }
 
-            document.getElementById('forgotPassBtn').style.display = isReg ? "block" : "none";
-            document.getElementById('confirmPass').required = !isReg;
-            document.getElementById('dob').required = !isReg;
-            document.getElementById('kvkkCheck1').required = !isReg;
-            document.getElementById('kvkkCheck2').required = !isReg;
-            document.getElementById('kvkkCheck3').required = !isReg;
-            document.getElementById('kvkkCheck4').required = false;
+            document.getElementById('forgotPassBtn').style.display = toLogin ? "block" : "none";
             document.getElementById('submitBtn').disabled = false;
         }
 
+        function toggleAuth(forceLogin = false) {
+            setAuthMode(forceLogin ? true : isRegisterMode, false);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('verified') === 'true') {
+                setAuthMode(true, true);
+                showAuthMessage(
+                    "E-posta adresiniz başarıyla doğrulandı! Şimdi e-posta ve şifrenizle giriş yapabilirsiniz.",
+                    "success",
+                    "E-POSTA DOĞRULANDI"
+                );
+                return;
+            }
+
+            const hasRegistered = localStorage.getItem('obb_has_registered');
+            if (hasRegistered === 'true') {
+                setAuthMode(true, false);
+            }
+        });
+
         async function sifremiUnuttum() {
             const emailInput = document.getElementById('email').value.trim();
-            if (!emailInput) {
-                showNotification("Lütfen önce yukarıdaki e-posta alanını doldurun ve tekrar tıklayın.", "error");
-                document.getElementById('email').focus();
+            if (!emailInput || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
+                showAuthMessage("Lütfen önce yukarıdaki alana geçerli bir e-posta adresi yazıp tekrar tıklayın.", "error", "E-POSTA GEREKLİ", "email");
                 return;
             }
 
             const captchaToken = getTurnstileToken();
             if (!captchaToken) {
-                showNotification("Lütfen önce güvenlik doğrulamasının tamamlanmasını bekleyin.", "error");
+                showAuthMessage("Lütfen önce aşağıdaki Cloudflare güvenlik doğrulamasının yeşil tik olmasını bekleyin.", "warning", "GÜVENLİK DOĞRULAMASI");
                 return;
             }
 
@@ -762,10 +939,13 @@
                     }
                 );
                 if (error) throw error;
-                showNotification("Şifre sıfırlama bağlantısı e-postanıza gönderildi!", "success");
+                showAuthMessage(
+                    `${emailInput} adresine şifre sıfırlama bağlantısı gönderildi. Spam/Gereksiz klasörünü de kontrol etmeyi unutmayın.`,
+                    "success",
+                    "BAĞLANTI GÖNDERİLDİ"
+                );
             } catch (err) {
-                const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "İşlem şu an gerçekleştirilemiyor.";
-                showNotification(guvenliMesaj, "error");
+                showAuthMessage(translateAuthError(err.message), "error", "İŞLEM BAŞARISIZ");
             } finally {
                 resetTurnstile();
                 btn.innerText = originalText;
@@ -775,66 +955,88 @@
 
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            clearAuthAlert();
+            clearInputHighlights();
+
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('mainPass').value;
             const submitBtn = document.getElementById('submitBtn');
-            const isRegister = submitBtn.innerText === "HESABI OLUŞTUR";
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            if (isRegister) {
+            if (isRegisterMode) {
+                const usernameInput = document.getElementById('username').value.trim();
+                const confirmPass = document.getElementById('confirmPass').value;
+                const rawPhone = document.getElementById('phone').value.replace(/\s/g, '');
+                const dobVal = document.getElementById('dob').value;
+
+                if (!usernameInput) {
+                    showAuthMessage("Lütfen bir kullanıcı adı girin.", "error", "EKSİK BİLGİ", "username");
+                    return;
+                }
+                if (usernameInput.length < 3 || usernameInput.length > 24) {
+                    showAuthMessage("Kullanıcı adı en az 3, en fazla 24 karakter olmalıdır.", "error", "GEÇERSİZ KULLANICI ADI", "username");
+                    return;
+                }
+                if (/[<>]/.test(usernameInput)) {
+                    showAuthMessage("Kullanıcı adı geçersiz karakter (< veya >) içeremez.", "error", "GEÇERSİZ KULLANICI ADI", "username");
+                    return;
+                }
+
+                if (!email || !emailRegex.test(email)) {
+                    showAuthMessage("Lütfen geçerli bir e-posta adresi girin (Örn: ad@mail.com).", "error", "GEÇERSİZ E-POSTA", "email");
+                    return;
+                }
+
+                if (rawPhone) {
+                    if (rawPhone.length !== 11 || !rawPhone.startsWith('05')) {
+                        showAuthMessage("Telefon numarası geçersiz! 05XX XXX XX XX formatında 11 haneli cep telefonu girin.", "error", "GEÇERSİZ TELEFON", "phone");
+                        return;
+                    }
+                    if (/^05(\d)\1{8}$/.test(rawPhone)) {
+                        showAuthMessage("Geçersiz telefon numarası. Lütfen gerçek bir cep telefonu numarası girin.", "error", "GEÇERSİZ TELEFON", "phone");
+                        return;
+                    }
+                }
+
+                if (!dobVal) {
+                    showAuthMessage("Lütfen doğum tarihinizi seçin.", "error", "EKSİK BİLGİ", "dob");
+                    return;
+                }
+
+                const age = calculateAge(dobVal);
+                if (age < 15) {
+                    showAuthMessage("WE ARE ONE platformuna kayıt olabilmek için en az 15 yaşında olmalısınız.", "error", "YAŞ SINIRI", "dob");
+                    return;
+                }
+
+                if (!password || password.length < 6) {
+                    showAuthMessage("Şifreniz en az 6 karakter olmalıdır.", "error", "ZAYIF ŞİFRE", "mainPass");
+                    return;
+                }
+
+                if (password !== confirmPass) {
+                    showAuthMessage("Girdiğiniz şifreler birbiriyle eşleşmiyor! Lütfen kontrol edin.", "error", "ŞİFRELER EŞLEŞMİYOR", "confirmPass");
+                    return;
+                }
+
                 const kvkk1Checked = document.getElementById('kvkkCheck1').checked;
                 const kvkk2Checked = document.getElementById('kvkkCheck2').checked;
                 const kvkk3Checked = document.getElementById('kvkkCheck3').checked;
-
                 if (!kvkk1Checked || !kvkk2Checked || !kvkk3Checked) {
-                    showNotification("Kayıt olabilmek için (*) ile işaretli tüm zorunlu yasal metinleri onaylamalısınız!", "error");
+                    showAuthMessage("Kayıt olabilmek için (*) ile işaretli tüm zorunlu yasal metinleri onaylamalısınız.", "error", "ONAY GEREKLİ");
                     return;
                 }
 
-                const veliBoxVisible = document.getElementById('veliOnayBox').style.display === 'flex';
+                const veliBoxVisible = age >= 15 && age < 18;
                 const veliChecked = document.getElementById('veliOnayCheck').checked;
                 if (veliBoxVisible && !veliChecked) {
-                    showNotification("Yaşınızdan dolayı Veli Onay Metni'ni onaylamanız zorunludur!", "error");
-                    return;
-                }
-
-                const confirmPass = document.getElementById('confirmPass').value;
-                const usernameInput = document.getElementById('username').value.trim();
-
-                if (password !== confirmPass) { showNotification("Şifreler uyuşmuyor!", "error"); return; }
-                if (!usernameInput) { showNotification("Kullanıcı adı boş bırakılamaz!", "error"); return; }
-
-                const rawPhone = document.getElementById('phone').value.replace(/\s/g, '');
-                if (rawPhone) {
-                    if (rawPhone.length !== 11 || !rawPhone.startsWith('05')) {
-                        showNotification("Lütfen geçerli bir cep telefonu numarası girin (Örn: 05XX XXX XX XX).", "error");
-                        return;
-                    }
-                    if (/05(\d)\1{8}/.test(rawPhone)) {
-                        showNotification("Geçersiz telefon numarası. Lütfen gerçek bir numara girin.", "error");
-                        return;
-                    }
-                }
-
-                const dobVal = document.getElementById('dob').value;
-                if (!dobVal) {
-                    showNotification("Lütfen doğum tarihinizi giriniz.", "error");
-                    return;
-                }
-
-                const dobDate = new Date(dobVal);
-                const today = new Date();
-                let age = today.getFullYear() - dobDate.getFullYear();
-                const m = today.getMonth() - dobDate.getMonth();
-                if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) { age--; }
-
-                if (age < 15) {
-                    showNotification("WE ARE ONE platformuna kayıt olabilmek için en az 15 yaşında olmalısınız.", "error");
+                    showAuthMessage("18 yaşından küçük olduğunuz için Veli İzin Metni kutucuğunu onaylamanız zorunludur.", "error", "VELİ ONAYI GEREKLİ");
                     return;
                 }
 
                 const captchaToken = getTurnstileToken();
                 if (!captchaToken) {
-                    showNotification("Lütfen güvenlik doğrulamasını tamamlayın.", "error");
+                    showAuthMessage("Lütfen güvenlik doğrulamasının (Cloudflare) tamamlanmasını bekleyin.", "warning", "GÜVENLİK DOĞRULAMASI");
                     return;
                 }
 
@@ -842,18 +1044,24 @@
                 submitBtn.innerText = "İŞLEM YAPILIYOR...";
 
                 try {
-                    const { data: existingUsers, error: dbError } = await window.supabaseClient.from('profiles').select('username').ilike('username', usernameInput).limit(1);
+                    const { data: existingUsers, error: dbError } = await window.supabaseClient
+                        .from('profiles')
+                        .select('username')
+                        .ilike('username', usernameInput)
+                        .limit(1);
+
                     if (dbError) throw dbError;
 
                     if (existingUsers && existingUsers.length > 0) {
-                        showNotification("Bu kullanıcı adı zaten alınmış!", "error");
+                        showAuthMessage("Bu kullanıcı adı zaten alınmış! Lütfen farklı bir kullanıcı adı deneyin.", "error", "KULLANICI ADI KULLANILIYOR", "username");
                         return;
                     }
 
-                    const { error } = await window.supabaseClient.auth.signUp({
+                    const { data, error } = await window.supabaseClient.auth.signUp({
                         email: email,
                         password: password,
                         options: {
+                            emailRedirectTo: window.location.origin + '/kayit.html?verified=true',
                             captchaToken,
                             data: {
                                 username: usernameInput,
@@ -870,26 +1078,51 @@
 
                     if (error) throw error;
 
+                    // Supabase'de e-posta zaten kayıtlıysa hata yerine boş identities döner
+                    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+                        showAuthMessage(
+                            "Bu e-posta adresi zaten kayıtlı! Giriş yapmayı veya şifrenizi unuttuysanız sıfırlamayı deneyin.",
+                            "error",
+                            "E-POSTA ZATEN KULLANILIYOR",
+                            "email"
+                        );
+                        return;
+                    }
+
                     localStorage.setItem('obb_has_registered', 'true');
-                    showNotification("Kayıt başarılı! Lütfen e-postanıza (Gereksiz/Spam kutusu dahil) gelen linke tıklayarak hesabınızı doğrulayın.", "success");
-                    setTimeout(() => toggleAuth(false), 2500);
+                    setAuthMode(true, true);
+                    showAuthMessage(
+                        `Kayıt başarılı! Giriş yapabilmeniz için ${email} adresine gelen doğrulama linkine tıklamanız gerekiyor. Lütfen Spam/Gereksiz klasörünü de kontrol edin.`,
+                        "success",
+                        "E-POSTANIZI DOĞRULAYIN"
+                    );
 
                 } catch (err) {
-                    const guvenliMesaj = typeof cevirSupabaseHatasi === 'function' ? cevirSupabaseHatasi(err.message) : "Kayıt işlemi şu an gerçekleştirilemiyor.";
-                    showNotification(guvenliMesaj, "error");
+                    showAuthMessage(translateAuthError(err.message), "error", "KAYIT BAŞARISIZ");
                 } finally {
                     resetTurnstile();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = isRegisterMode ? "HESABI OLUŞTUR" : "GİRİŞ YAP";
                 }
 
             } else {
+                if (!email || !emailRegex.test(email)) {
+                    showAuthMessage("Lütfen geçerli bir e-posta adresi girin.", "error", "GEÇERSİZ E-POSTA", "email");
+                    return;
+                }
+                if (!password) {
+                    showAuthMessage("Lütfen şifrenizi girin.", "error", "EKSİK BİLGİ", "mainPass");
+                    return;
+                }
+
                 const captchaToken = getTurnstileToken();
                 if (!captchaToken) {
-                    showNotification("Lütfen güvenlik doğrulamasını tamamlayın.", "error");
+                    showAuthMessage("Lütfen güvenlik doğrulamasının (Cloudflare) tamamlanmasını bekleyin.", "warning", "GÜVENLİK DOĞRULAMASI");
                     return;
                 }
 
                 submitBtn.disabled = true;
-                submitBtn.innerText = "İŞLEM YAPILIYOR...";
+                submitBtn.innerText = "GİRİŞ YAPILIYOR...";
 
                 try {
                     const { error } = await window.supabaseClient.auth.signInWithPassword({
@@ -900,24 +1133,17 @@
                     if (error) throw error;
 
                     localStorage.setItem('obb_has_registered', 'true');
-                    showNotification("Giriş yapıldı!", "success");
-                    setTimeout(() => window.location.href = "index.html", 1000);
+                    showAuthMessage("Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...", "success", "HOŞ GELDİNİZ");
+                    setTimeout(() => { window.location.href = "index.html"; }, 900);
 
                 } catch (err) {
-                    if (err.message === "Email not confirmed") {
-                        showNotification("Giriş başarısız! Lütfen önce e-postanıza gelen doğrulama linkine tıklayın.", "error");
-                    } else if ((err.message || '').toLowerCase().includes('captcha')) {
-                        showNotification("Güvenlik doğrulaması başarısız oldu. Lütfen tekrar deneyin.", "error");
-                    } else {
-                        showNotification("Giriş başarısız. Lütfen bilgilerinizi kontrol edin.", "error");
-                    }
+                    showAuthMessage(translateAuthError(err.message), "error", "GİRİŞ BAŞARISIZ");
                 } finally {
                     resetTurnstile();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = isRegisterMode ? "HESABI OLUŞTUR" : "GİRİŞ YAP";
                 }
             }
-
-            submitBtn.disabled = false;
-            submitBtn.innerText = isRegister ? "HESABI OLUŞTUR" : "GİRİŞ YAP";
         });
     </script>
 </body>
